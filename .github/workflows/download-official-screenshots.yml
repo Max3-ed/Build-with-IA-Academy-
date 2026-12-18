@@ -52,7 +52,7 @@ jobs:
           for f in "${expected[@]}"; do
             test -s "$f"
             mime=$(file --brief --mime-type "$f")
-            echo "$f : $mime ($(stat -c%s "$f") octets)"
+            echo "$f : $mime"
             test "$mime" = "image/png"
           done
 
