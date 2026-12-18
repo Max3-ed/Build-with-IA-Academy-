@@ -16,7 +16,7 @@ Manuel de formation de **100 pages A4**, couverture comprise. 33 chapitres, 7 pa
 - `images/tikz/` : les schémas TikZ. `images/` : vos captures d'écran.
 
 ## Insérer les captures d'écran
-12 emplacements existent (voir `IMAGES_A_FOURNIR.md`). Déposez le fichier PNG dans `images/` avec le **nom exact** : le cadre repère « IMAGE À INSÉRER » est remplacé automatiquement à la compilation. Les captures sont affichées à 5,3 cm de hauteur : la pagination ne change pas.
+12 emplacements existent (voir `IMAGES_A_FOURNIR.md`) : trois maquettes BoutiqueFacile et neuf captures des interfaces GitHub, Vercel et Render. Les captures officielles déjà fournies peuvent être remplacées par des captures plus récentes. Déposez chaque fichier PNG dans `images/` avec le **nom exact** : le cadre repère « IMAGE À INSÉRER » est remplacé automatiquement à la compilation. Les images sont affichées à 5,3 cm de hauteur : la pagination ne change pas.
 
 ## Maintenir les 100 pages
 Chaque chapitre démarre sur une nouvelle page et dispose d'un budget de pages fixe (voir le sommaire). Si vous ajoutez du texte, vérifiez que la dernière page du chapitre ne déborde pas, sinon le total dépasse 100.
