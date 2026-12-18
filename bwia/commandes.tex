@@ -114,7 +114,13 @@
 % \figureimage{fichier.png}{largeur (ex. 0.6)}{légende}{étiquette}{description de l'image à fournir}
 \newcommand{\figureimage}[5]{%
   \begin{figure}[H]\centering
-  \IfFileExists{images/#1}{\includegraphics[width=#2\linewidth]{images/#1}}{%
+  \IfFileExists{images/#1}{%
+    \ifdim #2\linewidth>\linewidth
+      \includegraphics[width=\linewidth,height=.58\textheight,keepaspectratio]{images/#1}%
+    \else
+      \includegraphics[width=#2\linewidth,height=.58\textheight,keepaspectratio]{images/#1}%
+    \fi
+  }{%
     \begin{tcolorbox}[enhanced,width=#2\linewidth,colback=grisdoux,colframe=anthracite!40,boxrule=0.5pt,
       frame style={dashed},arc=2pt,halign=center,valign=center,height=4.2cm]
       {\sffamily\bfseries\small IMAGE À INSÉRER}\\[2pt]
@@ -171,7 +177,7 @@
 % \figureecrans{f1.png}{légende 1}{f2.png}{légende 2}{f3.png}{légende 3}{légende générale}{étiquette}
 \newcommand{\phoneshot}[2]{%
   \begin{minipage}[t]{0.3\linewidth}\centering
-  \IfFileExists{images/#1}{\includegraphics[height=5.3cm]{images/#1}}{%
+  \IfFileExists{images/#1}{\includegraphics[width=\linewidth,height=5.3cm,keepaspectratio]{images/#1}}{%
     \begin{tcolorbox}[enhanced,width=\linewidth,height=5.3cm,colback=grisdoux,colframe=anthracite!40,frame style={dashed},
       boxrule=0.5pt,arc=2pt,halign=center,valign=center,left=2pt,right=2pt,before skip=0pt,after skip=0pt]
       {\sffamily\bfseries\scriptsize IMAGE À INSÉRER}\\[2pt]{\ttfamily\tiny\detokenize{#1}}\\[2pt]{\sffamily\tiny #2}
