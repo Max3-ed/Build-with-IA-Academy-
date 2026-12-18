@@ -1,0 +1,31 @@
+name: Extraire les sources LaTeX
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier et extraire l'archive
+        run: |
+          test -f build_with_ia_academy_github_ready.zip || {
+            echo "Archive absente. Téléversez build_with_ia_academy_github_ready.zip à la racine du dépôt."
+            exit 1
+          }
+          unzip -o build_with_ia_academy_github_ready.zip -d .
+          rm build_with_ia_academy_github_ready.zip
+
+      - name: Enregistrer les fichiers sources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ajouter les sources complètes du manuel LaTeX"
+          git push
