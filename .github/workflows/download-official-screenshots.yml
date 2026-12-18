@@ -32,6 +32,7 @@ jobs:
 
           curl -fL --retry 3 -A "Mozilla/5.0" "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/deployments/git/index/repo-list-light.png" -o vercel_importer_projet.png
           curl -fL --retry 3 -A "Mozilla/5.0" "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/projects/environment-variables/env-var-section-light.png" -o vercel_variables_env.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/deployments/deploy-outputs-light.png" -o vercel_deploiement_reussi.png
 
           curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/aa6d1f6bcf1c6b275030fa53559f98eb6f3f19d6d6f3cf9c4f8aaff81a0318d1/new-menu.png" -o render_nouveau_service.png
           curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/bfa2c8f8594e356d1f5b657c3ec3bd98238d7fc71634dea157a8679907bd6e00/env-vars-dashboard.png" -o render_variables_env.png
@@ -45,6 +46,7 @@ jobs:
             github_valider_commit.png
             vercel_importer_projet.png
             vercel_variables_env.png
+            vercel_deploiement_reussi.png
             render_nouveau_service.png
             render_variables_env.png
             render_logs.png
