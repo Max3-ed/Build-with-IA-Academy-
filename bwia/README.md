@@ -20,7 +20,7 @@ Manuel de formation structuré en **36 chapitres, 8 parties et 4 annexes**. La p
 Le projet prévoit **18 emplacements** : 12 pour les chapitres 28, 29 et 31, puis 6 pour le chapitre 35. Les captures déjà présentes sont listées dans IMAGES_A_FOURNIR.md. Les six captures du chapitre 35 restent à fournir. Déposez chaque PNG dans images/ avec le nom exact indiqué dans ce fichier ; masquez systématiquement les mots de passe, clés API, jetons et données personnelles.
 
 ## Pagination et contrôle
-Chaque chapitre démarre sur une nouvelle page. Après toute modification, compilez trois fois avec XeLaTeX, vérifiez le sommaire, les renvois, les images et le nombre total de pages. Contrôlez également que la dernière page de chaque chapitre n'est pas presque vide et que le document reste sous 120 pages.
+Chaque chapitre démarre sur une nouvelle page. Après toute modification, compilez trois fois avec XeLaTeX, vérifiez le sommaire, les renvois, les images et le nombre total de pages. Les images sont contraintes à la largeur disponible et à une hauteur maximale de 58 % de la zone de texte, sans recadrage ni déformation. Les captures en triptyque restent dans leur colonne. Le workflow GitHub Actions contrôle automatiquement que le PDF final ne dépasse pas 120 pages et bloque la publication de l'artefact si cette limite est dépassée. Contrôlez également que la dernière page de chaque chapitre n'est pas presque vide.
 
 ## Charte
 Ivoire #F6F2E9, anthracite #292B28, terre cuite #A9573D, olive #73785A, ocre #C19A55, gris doux #E8E4DB.
