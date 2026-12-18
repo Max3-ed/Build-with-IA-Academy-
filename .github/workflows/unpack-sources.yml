@@ -3,6 +3,8 @@ name: Extraire les sources LaTeX
 on:
   push:
     branches: [main]
+    paths:
+      - '*.zip'
   workflow_dispatch:
 
 permissions:
