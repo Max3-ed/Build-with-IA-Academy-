@@ -1,25 +1,26 @@
 # De l'idée à l'application : projet LaTeX (Build with IA Academy)
 
-Manuel de formation d'environ **108 pages A4** (limite fixée : 120), couverture comprise. 36 chapitres, 8 parties, 4 annexes. La partie VIII (atelier avancé : relier ChatGPT à ses services) est facultative.
+Manuel de formation structuré en **36 chapitres, 8 parties et 4 annexes**. La partie VIII (atelier avancé : connecter ChatGPT à GitHub, Vercel, Render et Supabase) est facultative. La pagination doit être vérifiée après compilation de cette version complète ; la cible éditoriale est de rester sous 120 pages A4, couverture comprise.
 
 ## Compilation
-- **Moteur** : XeLaTeX (c'est avec lui que les 100 pages ont été vérifiées). LuaLaTeX devrait fonctionner (même préambule, `fontspec` + `polyglossia`), mais n'a pas pu être testé : si vous l'utilisez, contrôlez le nombre de pages.
-- **Overleaf** : Menu > Compilateur > XeLaTeX. Compiler au moins trois fois (sommaire et renvois).
+- **Moteur** : XeLaTeX. LuaLaTeX devrait fonctionner (fontspec + polyglossia), mais n'a pas été vérifié.
+- **Overleaf** : Menu > Compilateur > XeLaTeX. Compiler au moins trois fois pour actualiser le sommaire et les renvois.
 - **Polices** : TeX Gyre Pagella, TeX Gyre Heros, Latin Modern Mono (fournies avec TeX Live).
-- **Pas de `minted`** : le code est affiché avec `listings`, sans option `-shell-escape`.
+- **Pas de minted** : le code est affiché avec listings, sans option shell-escape.
 
 ## Structure
-- `main.tex` : fichier principal (appelle préambule, commandes et chapitres).
-- `preambule.tex` : packages, polices, couleurs, marges.
-- `commandes.tex` : titres, en-têtes, encadrés (objectifs, à retenir, erreur fréquente, exercice, prompt, méthode smartphone/ordinateur...).
-- `chapters/` : `00_preliminaires.tex`, `ch01` à `ch33`, `annexe_a` à `annexe_d`.
-- `images/tikz/` : les schémas TikZ. `images/` : vos captures d'écran.
+- main.tex : fichier principal (appelle le préambule, les commandes et les chapitres).
+- preambule.tex : packages, polices, couleurs et marges.
+- commandes.tex : titres, en-têtes, encadrés (objectifs, à retenir, erreur fréquente, exercice, prompt, méthode smartphone/ordinateur...).
+- chapters/ : préliminaires, chapitres ch01 à ch36, puis les annexes annexe_a à annexe_d.
+- images/tikz/ : schémas TikZ éditables.
+- images/ : captures PNG déjà intégrées au dépôt et captures restant à fournir.
 
-## Insérer les captures d'écran
-12 emplacements existent (voir `IMAGES_A_FOURNIR.md`). Déposez le fichier PNG dans `images/` avec le **nom exact** : le cadre repère « IMAGE À INSÉRER » est remplacé automatiquement à la compilation. Les captures sont affichées à 5,3 cm de hauteur : la pagination ne change pas.
+## Captures d'écran
+Le projet prévoit **18 emplacements** : 12 pour les chapitres 28, 29 et 31, puis 6 pour le chapitre 35. Les captures déjà présentes sont listées dans IMAGES_A_FOURNIR.md. Les six captures du chapitre 35 restent à fournir. Déposez chaque PNG dans images/ avec le nom exact indiqué dans ce fichier ; masquez systématiquement les mots de passe, clés API, jetons et données personnelles.
 
-## Maintenir la pagination
-Chaque chapitre démarre sur une nouvelle page. Le total actuel est de 108 pages ; si vous ajoutez du texte, vérifiez que le total reste sous 120 et que la dernière page de chaque chapitre n'est pas presque vide.
+## Pagination et contrôle
+Chaque chapitre démarre sur une nouvelle page. Après toute modification, compilez trois fois avec XeLaTeX, vérifiez le sommaire, les renvois, les images et le nombre total de pages. Contrôlez également que la dernière page de chaque chapitre n'est pas presque vide et que le document reste sous 120 pages.
 
 ## Charte
 Ivoire #F6F2E9, anthracite #292B28, terre cuite #A9573D, olive #73785A, ocre #C19A55, gris doux #E8E4DB.
