@@ -1,0 +1,101 @@
+% =====================================================================
+%  Chapitre 35 : Connecter GitHub, Vercel, Render et Supabase
+% =====================================================================
+\chapter{Connecter GitHub, Vercel, Render et Supabase}\label{ch:atelier-connexions}
+
+Deux voies existent. La première relie l'assistant de programmation Codex à votre dépôt GitHub. La seconde ajoute à ChatGPT des \emph{serveurs MCP}, qui lui donnent accès à vos services. Les deux se complètent : l'une écrit du code, l'autre observe et pilote les déploiements.
+
+\begin{objectifs}
+\begin{itemize}
+\item Connecter un dépôt GitHub à Codex et obtenir une demande de fusion.
+\item Ajouter les serveurs MCP de Vercel, Render et Supabase à ChatGPT.
+\item Vérifier qu'une connexion fonctionne, et la dépanner.
+\end{itemize}
+\end{objectifs}
+
+\section{Voie A : Codex et GitHub}
+Codex est l'agent de programmation d'OpenAI. Dans sa version cloud, il travaille sur votre dépôt GitHub dans un environnement isolé, puis vous propose des changements sous forme de différences à relire, que vous transformez en demande de fusion.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Ouvrez la page de Codex dans ChatGPT (adresse \texttt{chatgpt.com/codex}).
+\item Connectez votre compte GitHub quand l'outil le propose, et autorisez-le à accéder à \emph{un seul dépôt}, celui du projet de démonstration.
+\item Créez un \emph{environnement} pour ce dépôt : il définit le dépôt, les étapes d'installation et les outils que Codex utilise.
+\item Donnez une tâche courte et précise (chapitre~\chapref{ch:atelier-scenarios}).
+\item Lisez les différences proposées et demandez des corrections si nécessaire.
+\item Créez la demande de fusion, ouvrez-la sur GitHub et relisez-la vous-même avant de fusionner.
+\item Une fois fusionnée, vérifiez que Vercel ou Render redéploie bien l'application (chapitre~\chapref{ch:deploiement}).
+\end{enumerate}
+
+\figureecrans{codex_connecter_github.png}{Connexion de GitHub}{codex_environnement.png}{Environnement du dépôt}{codex_pull_request.png}{Demande de fusion}{Les trois étapes clés de la voie A. Illustrations à remplacer par vos captures.}{fig:voie-a}
+
+\begin{conseil}
+Pour poursuivre un travail, mentionnez \texttt{@codex} dans un commentaire de demande de fusion sur GitHub : l'agent propose alors des corrections dans cette même demande.
+\end{conseil}
+
+\begin{attention}
+Protégez la branche \texttt{main} (règle de protection de branche dans les réglages du dépôt) pour qu'aucune modification n'y entre sans demande de fusion relue. C'est ce qui vous garde maître du résultat, même si l'assistant se trompe.
+\end{attention}
+
+\section{Voie B : les serveurs MCP}
+Le \terme{MCP} (Model Context Protocol) est le standard qui permet à ChatGPT d'utiliser les outils d'un service. Dans ChatGPT, on ajoute un \emph{serveur MCP personnalisé} : c'est une fonction du mode développeur, disponible sur le web.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Dans ChatGPT, ouvrez les réglages et activez le mode développeur (selon la version de l'interface, sous « Connecteurs » ou « Plugins »).
+\item Ajoutez un serveur personnalisé et saisissez son nom, son adresse et son mode d'authentification (\cref{tab:mcp}).
+\item Autorisez la connexion depuis le service concerné.
+\item Ouvrez une nouvelle conversation, activez le connecteur dans l'outil de saisie, puis demandez d'abord une action \emph{en lecture seule}.
+\end{enumerate}
+
+\begin{table}[H]\centering
+\caption{Paramètres des serveurs MCP d'après les documentations officielles.}\label{tab:mcp}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Service} & \textbf{Adresse du serveur} & \textbf{Authentification} & \textbf{Exemples d'actions}\\
+\midrule
+Vercel & {\ttfamily\footnotesize https://mcp.vercel.com} & OAuth & Projets, déploiements, documentation\\
+Render & {\ttfamily\footnotesize https://mcp.render.com/mcp} & Clé d'API Render & Services, déploiements, journaux, métriques\\
+Supabase & {\ttfamily\footnotesize https://mcp.supabase.com/mcp} & Connexion au compte & Tables, requêtes, projet\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\figureecrans{mcp_mode_developpeur.png}{Mode développeur}{mcp_vercel_connecteur.png}{Connecteur Vercel}{mcp_render_connecteur.png}{Connecteur Render}{Ajout d'un serveur MCP dans ChatGPT. Illustrations à remplacer par vos captures (clés masquées).}{fig:voie-b}
+
+Pour Render, la clé d'API se crée dans les réglages du compte Render : elle donne accès à vos espaces de travail et à vos services, donc traitez-la comme un mot de passe. Pour Supabase, ajoutez dans l'adresse l'identifiant du projet et l'option de lecture seule, comme l'explique le dépôt officiel. Cloudinary mentionne un serveur MCP de gestion de médias : consultez sa documentation avant tout essai.
+
+\begin{methodemobile}
+Ces réglages se font sur la version web de ChatGPT. Si vous n'avez pas d'ordinateur, empruntez-en un le temps de l'installation, puis vérifiez dans votre application mobile quels connecteurs sont disponibles : cela dépend de votre offre.
+\end{methodemobile}
+
+\section{Vérifier, puis dépanner}
+Un test sûr pour chaque service : avec Render, demandez la liste de vos espaces de travail ; avec Vercel, la liste de vos projets ; avec Codex, une tâche qui \emph{explique} un fichier sans rien modifier. Si l'assistant répond avec vos vraies informations, la connexion fonctionne.
+
+\begin{table}[H]\centering
+\caption{Quand une connexion ne fonctionne pas.}\label{tab:depannage-mcp}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Symptôme} & \textbf{Piste}\\
+\midrule
+L'option « mode développeur » est absente & L'offre ou l'espace de travail ne l'autorise pas, ou l'interface a changé : lire le guide officiel du jour\\
+L'autorisation échoue & Reprendre depuis le service concerné, vérifier le compte connecté\\
+L'assistant ne propose pas l'outil & Activer le connecteur dans la conversation en cours\\
+Clé Render refusée & Créer une nouvelle clé dans les réglages du compte et la coller de nouveau\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{erreurfrequente}
+Coller une clé d'API dans le message de la conversation au lieu de la saisir dans le champ prévu du connecteur. Une clé écrite dans un message doit être considérée comme perdue : supprimez-la et créez-en une nouvelle.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Voie A pour écrire du code avec relecture, voie B pour observer et piloter les services. Un projet de démonstration, une autorisation à la fois, un premier test en lecture seule.
+\end{aretenir}
+
+\begin{exercice}
+Connectez un dépôt de démonstration à Codex, puis ajoutez le serveur MCP de Vercel. Demandez à l'assistant la liste de vos projets, puis de résumer, sans rien modifier, le dernier déploiement. Notez chaque écran rencontré : ce sera votre guide personnel.
+\end{exercice}
+
+\transition{Les connexions sont établies. Reste à les utiliser sans danger : scénarios, règles et séance d'entraînement.}

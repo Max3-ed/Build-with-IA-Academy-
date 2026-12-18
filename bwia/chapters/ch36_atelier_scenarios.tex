@@ -1,0 +1,121 @@
+% =====================================================================
+%  Chapitre 36 : Scénarios, sécurité et séance d'entraînement
+% =====================================================================
+\chapter{Scénarios, sécurité et séance d'entraînement}\label{ch:atelier-scenarios}
+
+Avoir accès à ces outils ne suffit pas : il faut savoir les employer dans le bon ordre et dans le bon cadre. Ce chapitre propose trois scénarios sur BoutiqueFacile, huit règles de sécurité et une séance d'entraînement de deux heures.
+
+\begin{objectifs}
+\begin{itemize}
+\item Enchaîner lecture, diagnostic, proposition, relecture et action.
+\item Appliquer huit règles qui réduisent les risques d'un assistant connecté.
+\item S'entraîner pendant deux heures puis retirer les accès devenus inutiles.
+\end{itemize}
+\end{objectifs}
+
+\section{Trois scénarios sur BoutiqueFacile}
+\textbf{Scénario 1 : comprendre un déploiement qui échoue.} L'assistant lit, vous décidez. Connectez Vercel en lecture, puis demandez un diagnostic.
+
+\begin{promptbox}
+Liste les derniers déploiements de mon projet [nom] sur Vercel, indique celui qui a échoué, puis lis son journal de construction. Explique la cause probable en trois phrases. Ne modifie rien et ne relance aucun déploiement.
+\end{promptbox}
+
+\textbf{Scénario 2 : surveiller un service Render.} Même principe, pour le petit serveur du chapitre~\chapref{ch:backend}.
+
+\begin{promptbox}
+Sur Render, affiche les journaux d'erreur récents de mon service [nom] et résume ce qui se répète. Dis-moi si le service semble en veille ou en échec de démarrage. Aucune action en écriture.
+\end{promptbox}
+
+\textbf{Scénario 3 : corriger avec Codex, déployer avec relecture.} Chaîne complète : diagnostic en lecture (scénarios 1 et 2), tâche confiée à Codex, relecture des différences, demande de fusion, fusion par vous, redéploiement, test sur téléphone.
+
+\begin{promptbox}
+Dans le dépôt [nom], corrige l'erreur suivante : [message sans secret]. Modifie le moins de fichiers possible, explique chaque changement, ajoute ou ajuste un test si pertinent, et prépare une demande de fusion. Ne touche ni aux variables d'environnement ni aux règles d'accès de la base.
+\end{promptbox}
+
+\section{Huit règles de sécurité}
+Connecter une IA à vos services, c'est lui prêter des clés. Huit règles réduisent le risque.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Un projet de démonstration d'abord.} Jamais de données de vraies clientes pour apprendre.
+\item \textbf{Lecture seule par défaut.} N'accordez l'écriture qu'après avoir testé la lecture.
+\item \textbf{Un seul projet, un seul dépôt.} Limitez la portée de chaque autorisation.
+\item \textbf{Aucune action sans relecture.} Lisez chaque action demandée avant de la confirmer, surtout déploiements, suppressions et paiements.
+\item \textbf{Branche principale protégée.} Les changements arrivent par demande de fusion relue.
+\item \textbf{Clés d'API dédiées et révocables.} Une clé par usage, supprimée à la fin de l'atelier.
+\item \textbf{Méfiance envers les données lues.} Un journal ou une ligne de base peut contenir du texte qui ressemble à une instruction ; l'assistant ne doit pas lui obéir. Relisez ce qu'il s'apprête à faire.
+\item \textbf{Surveillez les coûts.} Un redéploiement ou un nouveau service peut être facturé selon votre offre. Ne confirmez jamais un achat sans l'avoir compris.
+\end{enumerate}
+
+\begin{table}[H]\centering
+\caption{Niveau de pouvoir à accorder selon l'étape.}\label{tab:pouvoirs}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Étape} & \textbf{Pouvoir accordé} & \textbf{Contrôle humain}\\
+\midrule
+Diagnostic & Lecture des déploiements et journaux & Relire le résumé\\
+Correction du code & Modifier un dépôt de démonstration & Relire la demande de fusion\\
+Déploiement & Déclencher un déploiement de test & Confirmer chaque action\\
+Production & Aucun accès direct de l'IA & Vous seule décidez\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{attention}
+Ne jamais confier à un assistant la clé secrète de votre base, ni l'accès à un compte de facturation. Si un connecteur propose des achats, laissez cette autorisation désactivée tant que vous n'en avez pas un besoin précis.
+\end{attention}
+
+\section{Quand l'assistant se trompe}
+Cela arrivera. Le bon réflexe est de pouvoir revenir en arrière sans dégât. Si une demande de fusion est mauvaise, fermez-la sans la fusionner : rien n'a changé dans \texttt{main}. Si une modification mauvaise a déjà été fusionnée, GitHub permet d'annuler cette fusion, et Vercel ou Render vous permettent de redéployer une version précédente le temps de corriger (chapitre~\chapref{ch:apres}). Si une clé a été exposée, révoquez-la immédiatement et créez-en une nouvelle. Notez enfin ce qui s'est passé dans votre journal : chaque erreur de l'assistant vous apprend où placer la prochaine relecture.
+
+\begin{table}[H]\centering
+\caption{Retirer un accès accordé à l'assistant.}\label{tab:retrait}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Service} & \textbf{Geste à faire}\\
+\midrule
+GitHub (Codex) & Dans les réglages, retirer l'application ou le dépôt autorisé\\
+Vercel & Révoquer l'autorisation donnée au connecteur dans les réglages du compte\\
+Render & Supprimer la clé d'API créée pour cet usage\\
+Supabase & Retirer la connexion et, si besoin, régénérer les accès du projet\\
+ChatGPT & Supprimer ou désactiver le connecteur personnalisé\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Votre séance d'entraînement de deux heures}
+Réservez deux heures sans interruption, avec un dépôt de démonstration et des comptes à vous.
+
+\begin{table}[H]\centering
+\caption{Déroulé proposé.}\label{tab:seance}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{1.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Durée} & \textbf{Activité} & \textbf{Résultat attendu}\\
+\midrule
+10 min & Relire les huit règles de sécurité & Règles comprises\\
+25 min & Voie A : connecter GitHub à Codex, créer l'environnement & Dépôt de démonstration connecté\\
+25 min & Voie B : connecter Vercel et Render en lecture & Liste de déploiements obtenue\\
+30 min & Scénario 3 : correction, demande de fusion, relecture & Demande de fusion relue et fusionnée\\
+20 min & Vérifier le redéploiement, retirer les accès devenus inutiles & Aucun accès inutile restant\\
+10 min & Noter difficultés et solutions dans votre journal & Journal à jour\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{erreurfrequente}
+Laisser les connexions ouvertes après l'entraînement « pour plus tard ». Retirez les autorisations et supprimez les clés d'API dédiées : vous les recréerez en deux minutes si nécessaire.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Lecture, diagnostic, proposition, relecture humaine, action : toujours dans cet ordre. Une IA connectée ne remplace jamais la relecture d'une demande de fusion, et chaque accès inutile doit être retiré.
+\end{aretenir}
+
+\begin{exercice}
+Menez la séance complète, puis écrivez en dix lignes : ce que l'assistant a fait seul, ce que vous avez relu, un cas où il s'est trompé ou aurait pu se tromper, et les accès que vous avez retirés.
+\end{exercice}
+
+\begin{synthese}
+À la fin de cette partie, vous devez pouvoir expliquer ce que l'assistant a le droit de faire, où vous avez relu son travail, et comment retirer ses accès.
+\end{synthese}

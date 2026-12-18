@@ -48,9 +48,9 @@ Observez le rythme : une demande précise, une vérification, puis la suite. Les
 
 \textbf{Niveau 1 : le copier-coller.} C'est la méthode de ce manuel. ChatGPT écrit un fichier, vous le relisez, vous le collez dans GitHub, et l'hébergeur le publie. Cela fonctionne avec toutes les offres, y compris gratuite, depuis un navigateur Android, et vous contrôlez chaque ligne avant qu'elle n'agisse.
 
-\textbf{Niveau 2 : les connecteurs intégrés.} ChatGPT propose de se connecter à certains services pour interroger vos contenus. Pour GitHub, OpenAI explique que l'on peut l'utiliser pour analyser, chercher et citer le code d'un dépôt, mais que la disponibilité varie selon l'offre, l'espace de travail et le mode utilisé (conversation, recherche approfondie ou agent). Il s'agit de lecture et d'analyse : le connecteur ne publie rien à votre place.
+\textbf{Niveau 2 : les connecteurs intégrés.} ChatGPT propose de se connecter à certains services pour interroger vos contenus. Pour GitHub, OpenAI explique que l'on peut l'utiliser pour analyser, chercher et citer le code d'un dépôt, mais que la disponibilité varie selon l'offre, l'espace de travail et le mode utilisé (conversation, recherche approfondie ou agent). Il s'agit de lecture et d'analyse : le connecteur ne publie rien à votre place. Pour qu'un assistant propose de vraies modifications, OpenAI propose Codex : sa version cloud se connecte à GitHub et prépare des demandes de fusion que vous relisez. Elle est incluse avec les offres Plus, Pro, Business, Edu et Enterprise, mais pas avec Free ni Go.
 
-\textbf{Niveau 3 : les serveurs MCP personnalisés.} Le \terme{MCP} (Model Context Protocol) est un standard qui permet à un assistant d'utiliser les outils d'un service : lire une base, consulter des journaux, gérer des fichiers. Des services comme Supabase, Vercel ou GitHub proposent un serveur MCP distant, et Cloudinary mentionne un serveur pour gérer ses médias. Mais dans ChatGPT, ajouter un serveur personnalisé suppose d'activer le mode développeur, réservé aux offres payantes et, d'après les guides de services qui l'utilisent, disponible sur la version web seulement. La version gratuite ne permet pas d'ajouter de connecteur personnalisé.
+\textbf{Niveau 3 : les serveurs MCP personnalisés.} Le \terme{MCP} (Model Context Protocol) est un standard qui permet à un assistant d'utiliser les outils d'un service : lire une base, consulter des journaux, gérer des fichiers. Des services comme Supabase, Vercel ou GitHub proposent un serveur MCP distant, et Cloudinary mentionne un serveur pour gérer ses médias. Mais dans ChatGPT, ajouter un serveur personnalisé suppose d'activer le mode développeur, réservé à certaines offres payantes (Plus et Pro d'après la documentation de Vercel) et à la version web. La partie~VIII détaille ces connexions pas à pas. La version gratuite ne permet pas d'ajouter de connecteur personnalisé.
 
 \begin{table}[H]\centering
 \caption{Trois façons de faire travailler ChatGPT avec vos outils (vérifié en décembre 2026).}\label{tab:niveaux-chatgpt}
@@ -61,7 +61,7 @@ Observez le rythme : une demande précise, une vérification, puis la suite. Les
 \midrule
 Copier-coller & Tout le parcours du manuel & Toutes, dont gratuite & Oui\\
 Connecteur GitHub & Interroger le code d'un dépôt & Variable selon l'offre & Selon l'interface\\
-Serveur MCP personnalisé & Agir sur Supabase, Vercel, GitHub & Offre payante, mode développeur & Web seulement\\
+Serveur MCP personnalisé & Agir sur Supabase, Vercel, Render & Offre payante (Plus, Pro), mode développeur & Web seulement\\
 \bottomrule
 \end{tabularx}
 \end{table}

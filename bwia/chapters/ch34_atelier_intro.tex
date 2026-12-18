@@ -1,0 +1,56 @@
+% =====================================================================
+%  Chapitre 34 : Quand l'assistant agit
+% =====================================================================
+\setpartie{VIII}{Atelier avancé : relier ChatGPT à vos services}{ch:atelier-intro}
+\chapter{Quand l'assistant agit : ce que cela change}\label{ch:atelier-intro}
+
+Jusqu'ici, ChatGPT \emph{propose} et vous \emph{collez}. Cette partie, réservée aux lecteurs qui veulent aller plus loin, présente une autre façon de travailler : l'assistant est relié à vos services, il lit l'état de vos déploiements, consulte des journaux, prépare des modifications et ouvre des demandes de fusion sur GitHub. Pour Mariam, cela signifie pouvoir demander « pourquoi le dernier déploiement a-t-il échoué ? » et obtenir une réponse fondée sur le vrai journal, sans copier-coller.
+
+Le gain de temps est réel. Mais le risque change de nature : une IA qui peut agir peut aussi se tromper \emph{en agissant}. Cette partie présente les connexions possibles, leurs conditions réelles et surtout les garde-fous à mettre en place avant de les utiliser.
+
+\begin{objectifs}
+\begin{itemize}
+\item Distinguer ce que l'assistant lit, ce qu'il propose et ce qu'il exécute.
+\item Connaître les conditions réelles (offre, interface) de chaque connexion.
+\item Décider quels pouvoirs accorder, et dans quel ordre.
+\end{itemize}
+\end{objectifs}
+
+\section{Ce qui change par rapport au manuel}
+Dans la méthode des parties précédentes, chaque ligne de code passait par vos yeux avant d'exister. Avec un assistant connecté, une partie du travail se fait entre deux écrans : l'assistant interroge Vercel, lit les journaux de Render, modifie des fichiers dans une copie de votre dépôt. Votre contrôle se déplace : il ne porte plus sur chaque ligne copiée, mais sur chaque \emph{autorisation} accordée et sur chaque \emph{résultat} relu avant publication. La méthode reste la même : demander peu, vérifier beaucoup, enregistrer chaque progrès.
+
+\section{Ce qu'il faut}
+Quatre éléments. Un compte ChatGPT dont l'offre permet ces fonctions (voir le tableau). L'interface web, de préférence sur ordinateur, car c'est là que se règlent les connecteurs. Les comptes GitHub, Vercel, Render et Supabase du manuel. Et surtout un \textbf{projet de démonstration} : n'utilisez jamais ces connexions sur les données de vraies clientes pour apprendre.
+
+\begin{table}[H]\centering
+\caption{Quatre connexions et leurs conditions (documentations officielles, décembre 2026).}\label{tab:voies}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Connexion} & \textbf{Ce que l'assistant peut faire} & \textbf{Condition annoncée}\\
+\midrule
+Codex et GitHub & Lire le code du dépôt, proposer des modifications, ouvrir une demande de fusion que vous relisez & Codex cloud : offres Plus, Pro, Business, Edu, Enterprise ; non inclus avec Free et Go\\
+MCP Vercel & Consulter et gérer projets et déploiements, interroger la documentation & Connecteur personnalisé sur ChatGPT web (Pro et Plus d'après Vercel) ; MCP Vercel disponible sur tous les plans Vercel\\
+MCP Render & Lister les services, déclencher et suivre les déploiements, lire journaux et métriques & Connecteur personnalisé ; authentification par clé d'API Render\\
+MCP Supabase & Interroger et administrer un projet de base de données & Connecteur personnalisé ; à restreindre à un projet, en lecture seule\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{attention}
+Les noms des menus de ChatGPT changent souvent (« Connecteurs », « Plugins », « mode développeur »), et l'accès peut dépendre des règles de votre espace de travail. Suivez toujours le guide officiel du jour (annexe~D). Si vous n'avez pas l'offre requise, ne renoncez pas : la méthode des parties précédentes fonctionne avec la version gratuite.
+\end{attention}
+
+\begin{erreurfrequente}
+Connecter d'emblée tous ses dépôts, son compte de production et ses clés « pour gagner du temps ». Chaque accès accordé est un pouvoir prêté : commencez par un seul projet de démonstration, en lecture.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un assistant connecté lit, propose, puis agit : accordez ces pouvoirs dans cet ordre, un à la fois, sur un projet de démonstration. Votre contrôle porte désormais sur les autorisations et sur la relecture des résultats.
+\end{aretenir}
+
+\begin{exercice}
+Avant de connecter quoi que ce soit, dressez la liste de vos services (GitHub, Vercel, Render, Supabase). Pour chacun, écrivez le pouvoir que vous accorderiez en premier (lecture) et celui que vous refusez pour l'instant (écriture, suppression, achat). Gardez cette liste : elle servira au chapitre~\chapref{ch:atelier-scenarios}.
+\end{exercice}
+
+\transition{Voyons maintenant, pas à pas, comment établir chaque connexion.}
