@@ -2,6 +2,9 @@ name: Télécharger les captures officielles
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/download-official-screenshots.yml"
 
 permissions:
   contents: write
