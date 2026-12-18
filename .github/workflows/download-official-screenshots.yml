@@ -44,7 +44,7 @@ jobs:
             echo "$f : $mime ($(stat -c%s "$f") octets)"
             test "$mime" = "image/png"
           done
-          test "$(find . -maxdepth 1 -name '*.png' | wc -l)" -eq 9
+          test "$(find . -maxdepth 1 \\( -name 'github_*.png' -o -name 'vercel_*.png' -o -name 'render_*.png' \\) | wc -l)" -eq 9
 
       - name: Enregistrer les images dans GitHub
         run: |
