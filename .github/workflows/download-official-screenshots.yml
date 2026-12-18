@@ -1,0 +1,52 @@
+name: Télécharger les captures officielles
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Créer le dossier des images
+        run: mkdir -p bwia/images
+
+      - name: Télécharger les captures PNG officielles
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bwia/images
+
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.github.com/assets/cb-29762/images/help/repository/repo-create-global-nav-update.png" -o github_creer_depot.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.github.com/assets/cb-89988/images/help/repository/create-repository-name.png" -o github_nom_depot.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.github.com/assets/cb-54037/images/help/repository/upload-files-button.png" -o github_ajouter_fichier.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.github.com/assets/cb-27122/images/help/repository/choose-commit-branch.png" -o github_valider_commit.png
+
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/deployments/git/index/repo-list-light.png" -o vercel_importer_projet.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://7nyt0uhk7sse4zvn.public.blob.vercel-storage.com/docs-assets/static/docs/concepts/projects/environment-variables/env-var-section-light.png" -o vercel_variables_env.png
+
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/aa6d1f6bcf1c6b275030fa53559f98eb6f3f19d6d6f3cf9c4f8aaff81a0318d1/new-menu.png" -o render_nouveau_service.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/bfa2c8f8594e356d1f5b657c3ec3bd98238d7fc71634dea157a8679907bd6e00/env-vars-dashboard.png" -o render_variables_env.png
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/7473e5151aa94709fc26425483095c391c148df1ac169c8293394557ded7b795/log-explorer.png" -o render_logs.png
+
+          echo "Vérification des fichiers téléchargés :"
+          for f in *.png; do
+            test -s "$f"
+            mime=$(file --brief --mime-type "$f")
+            echo "$f : $mime ($(stat -c%s "$f") octets)"
+            test "$mime" = "image/png"
+          done
+          test "$(find . -maxdepth 1 -name '*.png' | wc -l)" -eq 9
+
+      - name: Enregistrer les images dans GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bwia/images/*.png
+          git commit -m "Add official GitHub, Vercel and Render screenshots"
+          git push
