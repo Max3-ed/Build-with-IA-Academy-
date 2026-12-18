@@ -77,21 +77,13 @@ jobs:
           # du mode développeur et le formulaire générique de création d'un connecteur.
           # Elles ne contiennent aucune clé ni donnée personnelle.
           sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils imagemagick
           curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.atominvest.co/hubfs/Atominvest%20MCP%20Guide%20for%20Portfolio%20Management%202026.pdf?hsLang=en" -o mcp-chatgpt-guide.pdf
-          mkdir -p mcp-extract
-          pdfimages -f 9 -l 10 -png mcp-chatgpt-guide.pdf mcp-extract/capture
-          mapfile -t extracted < <(find mcp-extract -type f -print0 | while IFS= read -r -d '' f; do
-            dims=$(identify -format '%w %h' "$f" 2>/dev/null || true)
-            read -r w h <<< "$dims"
-            if [[ "${w:-0}" -ge 500 && "${h:-0}" -ge 300 ]]; then
-              area=$((w*h))
-              printf '%s %s\n' "$area" "$f"
-            fi
-          done | sort -nr | awk '{print $2}')
-          test "${#extracted[@]}" -ge 2
-          cp "${extracted[0]}" mcp_mode_developpeur.png
-          cp "${extracted[1]}" mcp_vercel_connecteur.png
+          pdftoppm -f 9 -l 10 -png -r 180 mcp-chatgpt-guide.pdf mcp-guide
+          test -s mcp-guide-09.png
+          test -s mcp-guide-10.png
+          cp mcp-guide-09.png mcp_mode_developpeur.png
+          cp mcp-guide-10.png mcp_vercel_connecteur.png
 
           # Conversion des trois visuels Codex en PNG pour les commandes LaTeX.
           for f in codex_connecter_github codex_environnement codex_pull_request; do
@@ -99,7 +91,7 @@ jobs:
             rm "$f.jpg"
           done
 
-          rm -rf mcp-extract mcp-chatgpt-guide.pdf
+          rm -f mcp-guide-09.png mcp-guide-10.png mcp-chatgpt-guide.pdf
           for f in codex_connecter_github.png codex_environnement.png codex_pull_request.png mcp_mode_developpeur.png mcp_vercel_connecteur.png mcp_render_connecteur.png; do
             test -s "$f"
             echo "$f : $(file --brief --mime-type "$f")"
