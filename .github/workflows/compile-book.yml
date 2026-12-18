@@ -1,0 +1,38 @@
+name: Compiler le manuel PDF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'bwia/**'
+      - '.github/workflows/compile-book.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v4
+
+      - name: Compiler avec XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: bwia
+          latexmk_use_xelatex: true
+          latexmk_shell_escape: true
+          args: -interaction=nonstopmode -file-line-error
+
+      - name: Publier le PDF
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-with-IA-Academy-PDF
+          path: bwia/main.pdf
+          if-no-files-found: error
+          retention-days: 14
