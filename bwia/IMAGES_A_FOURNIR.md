@@ -1,6 +1,13 @@
-# Images réelles à fournir (12 emplacements)
+# Images à intégrer (12 emplacements)
 
-Faites ces captures depuis votre téléphone Android, en mode portrait. **Aucun mot de passe, clé, adresse e-mail personnelle ni donnée client ne doit être visible** : utilisez un compte et des données de démonstration, masquez les valeurs sensibles. Rognez la barre d'état. Format PNG, largeur d'au moins 1000 px. Chaque image est affichée à 5,3 cm de hauteur, trois par figure.
+Les trois visuels de BoutiqueFacile sont des **maquettes illustratives** fournies séparément :
+- `application_catalogue.png`
+- `application_panier.png`
+- `application_admin.png`
+
+Placez-les dans ce dossier `bwia/images/`. Elles illustrent le projet fil rouge et ne représentent pas une application réellement déployée.
+
+Les neuf autres images doivent être de vraies captures réalisées depuis votre téléphone Android ou navigateur, avec des comptes de démonstration. **Aucun mot de passe, clé, adresse e-mail personnelle ni donnée client ne doit être visible**. Masquez les valeurs sensibles et rognez les éléments personnels. Format PNG, largeur d'au moins 1000 px.
 
 | Fichier (dans `images/`) | Chapitre | Ce que la capture doit montrer |
 |---|---|---|
@@ -13,6 +20,6 @@ Faites ces captures depuis votre téléphone Android, en mode portrait. **Aucun 
 | render_nouveau_service.png | 29 | Création d'un service web (commandes de construction et de démarrage) |
 | render_variables_env.png | 29 | Variables d'environnement du service (valeurs masquées) |
 | render_logs.png | 29 | Page des journaux d'un service |
-| application_catalogue.png | 31 | Catalogue de BoutiqueFacile sur téléphone |
-| application_panier.png | 31 | Panier et formulaire de commande |
-| application_admin.png | 31 | Espace administrateur (liste des commandes) |
+| application_catalogue.png | 31 | Maquette illustrative du catalogue BoutiqueFacile |
+| application_panier.png | 31 | Maquette illustrative du panier et de la commande |
+| application_admin.png | 31 | Maquette illustrative de l'espace administrateur |
