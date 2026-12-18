@@ -14,7 +14,7 @@ Deux voies existent. La première relie l'assistant de programmation Codex à vo
 \end{objectifs}
 
 \section{Voie A : Codex et GitHub}
-Codex est l'agent de programmation d'OpenAI. Dans sa version cloud, il travaille sur votre dépôt GitHub dans un environnement isolé, puis vous propose des changements sous forme de différences à relire, que vous transformez en demande de fusion.
+Codex est l'agent de programmation d'OpenAI. Dans Codex, vous choisissez un projet ou un dépôt GitHub, puis un environnement de travail. L'agent travaille dans cet environnement et présente les changements sous forme de différences à relire avant de les intégrer.
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
 \item Ouvrez la page de Codex dans ChatGPT (adresse \texttt{chatgpt.com/codex}).
@@ -26,7 +26,7 @@ Codex est l'agent de programmation d'OpenAI. Dans sa version cloud, il travaille
 \item Une fois fusionnée, vérifiez que Vercel ou Render redéploie bien l'application (chapitre~\chapref{ch:deploiement}).
 \end{enumerate}
 
-\figureecrans{codex_connecter_github.png}{Connexion de GitHub}{codex_environnement.png}{Environnement du dépôt}{codex_pull_request.png}{Demande de fusion}{Les trois étapes clés de la voie A. Illustrations à remplacer par vos captures.}{fig:voie-a}
+\figureecrans{codex_connecter_github.png}{Sélection d'un projet dans Codex}{codex_environnement.png}{Choix du dépôt et de l'environnement}{codex_pull_request.png}{Relecture des modifications}{Visuels officiels OpenAI montrant la sélection du projet, le choix de l'environnement et la revue des changements.}{fig:voie-a}
 
 \begin{conseil}
 Pour poursuivre un travail, mentionnez \texttt{@codex} dans un commentaire de demande de fusion sur GitHub : l'agent propose alors des corrections dans cette même demande.
@@ -40,7 +40,7 @@ Protégez la branche \texttt{main} (règle de protection de branche dans les ré
 Le \terme{MCP} (Model Context Protocol) est le standard qui permet à ChatGPT d'utiliser les outils d'un service. Dans ChatGPT, on ajoute un \emph{serveur MCP personnalisé} : c'est une fonction du mode développeur, disponible sur le web.
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-\item Dans ChatGPT, ouvrez les réglages et activez le mode développeur (selon la version de l'interface, sous « Connecteurs » ou « Plugins »).
+\item Dans la version web de ChatGPT, ouvrez Paramètres, puis Connecteurs, et accédez aux paramètres avancés pour activer le mode développeur. L'intitulé peut évoluer selon la version de l'interface et les règles de votre espace de travail.
 \item Ajoutez un serveur personnalisé et saisissez son nom, son adresse et son mode d'authentification (\cref{tab:mcp}).
 \item Autorisez la connexion depuis le service concerné.
 \item Ouvrez une nouvelle conversation, activez le connecteur dans l'outil de saisie, puis demandez d'abord une action \emph{en lecture seule}.
@@ -60,9 +60,9 @@ Supabase & {\ttfamily\footnotesize https://mcp.supabase.com/mcp} & Connexion au 
 \end{tabularx}
 \end{table}
 
-\figureecrans{mcp_mode_developpeur.png}{Mode développeur}{mcp_vercel_connecteur.png}{Connecteur Vercel}{mcp_render_connecteur.png}{Connecteur Render}{Ajout d'un serveur MCP dans ChatGPT. Illustrations à remplacer par vos captures (clés masquées).}{fig:voie-b}
+\figureecrans{mcp_mode_developpeur.png}{Activation du mode développeur}{mcp_vercel_connecteur.png}{Exemple de formulaire de connecteur}{mcp_render_connecteur.png}{Fonctionnement du serveur MCP Render}{Capture du réglage Developer mode et exemple de formulaire ChatGPT issus d'une documentation MCP ; schéma officiel Render montrant le trajet entre l'assistant, le serveur MCP et l'API.}{fig:voie-b}
 
-Pour Render, la clé d'API se crée dans les réglages du compte Render : elle donne accès à vos espaces de travail et à vos services, donc traitez-la comme un mot de passe. Pour Supabase, ajoutez dans l'adresse l'identifiant du projet et l'option de lecture seule, comme l'explique le dépôt officiel. Cloudinary mentionne un serveur MCP de gestion de médias : consultez sa documentation avant tout essai.
+Pour Render, privilégiez OAuth lorsque votre client le propose : la connexion s'effectue alors dans le navigateur. Certains clients ou environnements non interactifs utilisent encore une clé API, à créer dans les réglages du compte Render. Cette clé peut donner accès à vos espaces de travail et à vos services : traitez-la comme un mot de passe. Pour Supabase, ajoutez dans l'adresse l'identifiant du projet et l'option de lecture seule, comme l'explique le dépôt officiel. Cloudinary mentionne un serveur MCP de gestion de médias : consultez sa documentation avant tout essai.
 
 \begin{methodemobile}
 Ces réglages se font sur la version web de ChatGPT. Si vous n'avez pas d'ordinateur, empruntez-en un le temps de l'installation, puis vérifiez dans votre application mobile quels connecteurs sont disponibles : cela dépend de votre offre.
