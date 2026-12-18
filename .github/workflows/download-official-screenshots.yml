@@ -58,6 +58,54 @@ jobs:
             test "$mime" = "image/png"
           done
 
+      - name: Télécharger les illustrations officielles Codex et MCP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bwia/images
+          cd bwia/images
+
+          # Visuels officiels OpenAI : sélection du projet, environnement et revue des changements.
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://developers.openai.com/images/blog/mastering-codex-remote-for-engineering.jpg" -o codex_connecter_github.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://developers.openai.com/images/blog/mastering-codex-remote-worktree-branch.jpg" -o codex_environnement.jpg
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://developers.openai.com/images/blog/mastering-codex-remote-inline-review.jpg" -o codex_pull_request.jpg
+
+          # Diagramme officiel Render illustrant le fonctionnement du serveur MCP.
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/7c45df4811b46c14585978e04f55abb97eea2bf635cb086d7d444408c1732b24/mcp-flow-diagram.png" -o mcp_render_connecteur.png
+
+          # Les trois captures ChatGPT du guide MCP d'Atominvest illustrent l'activation
+          # du mode développeur et le formulaire générique de création d'un connecteur.
+          # Elles ne contiennent aucune clé ni donnée personnelle.
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          curl -fL --retry 3 -A "Mozilla/5.0" "https://docs.atominvest.co/hubfs/Atominvest%20MCP%20Guide%20for%20Portfolio%20Management%202026.pdf?hsLang=en" -o mcp-chatgpt-guide.pdf
+          mkdir -p mcp-extract
+          pdfimages -f 9 -l 10 -png mcp-chatgpt-guide.pdf mcp-extract/capture
+          mapfile -t extracted < <(find mcp-extract -type f -print0 | while IFS= read -r -d '' f; do
+            dims=$(identify -format '%w %h' "$f" 2>/dev/null || true)
+            read -r w h <<< "$dims"
+            if [[ "${w:-0}" -ge 500 && "${h:-0}" -ge 300 ]]; then
+              area=$((w*h))
+              printf '%s %s\n' "$area" "$f"
+            fi
+          done | sort -nr | awk '{print $2}')
+          test "${#extracted[@]}" -ge 2
+          cp "${extracted[0]}" mcp_mode_developpeur.png
+          cp "${extracted[1]}" mcp_vercel_connecteur.png
+
+          # Conversion des trois visuels Codex en PNG pour les commandes LaTeX.
+          for f in codex_connecter_github codex_environnement codex_pull_request; do
+            magick "$f.jpg" "$f.png"
+            rm "$f.jpg"
+          done
+
+          rm -rf mcp-extract mcp-chatgpt-guide.pdf
+          for f in codex_connecter_github.png codex_environnement.png codex_pull_request.png mcp_mode_developpeur.png mcp_vercel_connecteur.png mcp_render_connecteur.png; do
+            test -s "$f"
+            echo "$f : $(file --brief --mime-type "$f")"
+            test "$(file --brief --mime-type "$f")" = "image/png"
+          done
+
       - name: Enregistrer les images dans GitHub
         run: |
           git config user.name "github-actions[bot]"
