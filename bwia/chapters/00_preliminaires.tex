@@ -17,21 +17,9 @@
   \node[anchor=north west,text=anthracite,font=\bfseries\fontsize{48}{52}\selectfont,inner sep=0,align=left] at ([xshift=4.4cm,yshift=-6.2cm]current page.north west) {De l'idée\\[2pt]à l'application};
   \node[anchor=north west,text=anthracite!80,font=\fontsize{14}{19}\selectfont,inner sep=0,text width=10.2cm] at ([xshift=4.4cm,yshift=-12.2cm]current page.north west) {Maîtriser le développement assisté par l'intelligence artificielle, de la conception au déploiement.};
   \node[anchor=north west,text=terre,font=\sffamily\bfseries\large,inner sep=0] at ([xshift=4.4cm,yshift=-15.0cm]current page.north west) {Auteur : Houansou Maxime J.};
-  % téléphone : du croquis à l'interface
-  \begin{scope}[shift={([xshift=12.2cm,yshift=-27.0cm]current page.north west)}]
-    \draw[anthracite,line width=1.3pt,rounded corners=7mm] (0,0) rectangle (5.2,9.8);
-    \draw[anthracite!70,line width=0.6pt,rounded corners=1mm] (1.9,9.25) -- (3.3,9.25);
-    % partie croquis (pointillés)
-    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (0.5,7.6) rectangle (4.7,8.7);
-    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (0.5,5.9) rectangle (2.4,7.2);
-    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (2.8,5.9) rectangle (4.7,7.2);
-    % partie interface (pleine)
-    \fill[olive!80,rounded corners=1mm] (0.5,4.4) rectangle (4.7,5.5);
-    \fill[terre,rounded corners=1mm] (0.5,2.7) rectangle (2.4,4.0);
-    \fill[ocre,rounded corners=1mm] (2.8,2.7) rectangle (4.7,4.0);
-    \fill[anthracite,rounded corners=1.5mm] (0.5,0.9) rectangle (4.7,2.1);
-    \node[text=ivoire,font=\sffamily\bfseries\scriptsize] at (2.6,1.5) {Commander};
-  \end{scope}
+  % maquette réaliste de l'application Boutique Facile
+  \node[anchor=north west,inner sep=0] at ([xshift=11.8cm,yshift=-17.0cm]current page.north west)
+    {\includegraphics[width=5.3cm,height=9.2cm,keepaspectratio]{images/boutiquefacile_phone_mockup.jpg}};
   % pied de couverture
   \fill[terre] ([xshift=4.4cm,yshift=3.3cm]current page.south west) rectangle ++(0.1cm,1.1cm);
   \node[anchor=south west,text=anthracite,font=\sffamily\bfseries\small,inner sep=0] at ([xshift=4.8cm,yshift=3.75cm]current page.south west) {Édition 2026};
@@ -59,7 +47,6 @@ Collection Build with IA Academy. Édition 1.0, décembre 2026.
 \textbf{Avertissement.} Ce manuel est un support de formation. Il ne constitue ni un conseil juridique, ni un audit de sécurité, ni une garantie de résultat. Une application générée avec l'aide d'une IA n'est pas automatiquement sécurisée ni prête pour un usage professionnel : elle doit être relue, testée et vérifiée.
 
 \vspace{8pt}
-\textbf{Auteur.} Houansou Maxime J.\\
 \textbf{Réalisation.} Composition en \LaTeX{} (moteur XeLaTeX ou LuaLaTeX). Polices : TeX Gyre Pagella, TeX Gyre Heros et Latin Modern Mono.}
 \clearpage
 
