@@ -1,0 +1,68 @@
+% =====================================================================
+%  BUILD WITH IA ACADEMY : « De l'idée à l'application »
+%  main.tex : fichier principal. Compiler avec XeLaTeX ou LuaLaTeX
+%  (deux passes minimum, trois si le sommaire change).
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{book}
+\input{preambule}
+\input{commandes}
+
+\begin{document}
+
+% ---- Préliminaires (pages 1 à 7) : lot 2 ----
+\IfFileExists{chapters/00_preliminaires.tex}{\input{chapters/00_preliminaires}}{\setcounter{page}{8}}
+
+% ---- Partie I : Comprendre le développement assisté par l'IA ----
+\input{chapters/ch01_ia_generative}
+\input{chapters/ch02_outils}
+\input{chapters/ch03_architecture}
+\input{chapters/ch04_methode}
+
+% ---- Partie II : Trouver et structurer son idée ----
+\input{chapters/ch05_probleme}
+\input{chapters/ch06_idee}
+\input{chapters/ch07_utilisateurs}
+\input{chapters/ch08_fonctionnalites}
+\input{chapters/ch09_cahier}
+
+% ---- Partie III : Maîtriser l'art du prompting ----
+\input{chapters/ch10_prompting}
+\input{chapters/ch11_prompt_efficace}
+\input{chapters/ch12_contexte}
+\input{chapters/ch13_etape_par_etape}
+\input{chapters/ch14_corriger}
+\input{chapters/ch15_bibliotheque}
+
+% ---- Partie IV : Construire son application ----
+\input{chapters/ch16_environnement}
+\input{chapters/ch17_interface}
+\input{chapters/ch18_frontend}
+\input{chapters/ch19_backend}
+\input{chapters/ch20_fonctionnalites}
+\input{chapters/ch21_fichiers}
+
+% ---- Partie V : Données, sécurité et fonctionnalités avancées ----
+\input{chapters/ch22_bdd}
+\input{chapters/ch23_bdd_connexion}
+\input{chapters/ch24_auth}
+\input{chapters/ch25_securite}
+
+% ---- Partie VI : Tester, corriger et déployer ----
+\input{chapters/ch26_tests}
+\input{chapters/ch27_erreurs}
+\input{chapters/ch28_github}
+\input{chapters/ch29_deploiement}
+\input{chapters/ch30_apres_deploiement}
+
+% ---- Partie VII : Projet final, autonomie et évolution ----
+\input{chapters/ch31_projet_final}
+\input{chapters/ch32_pratique}
+\input{chapters/ch33_economie}
+
+% ---- Annexes ----
+\input{chapters/annexe_a_glossaire}
+\input{chapters/annexe_b_prompts}
+\input{chapters/annexe_c_checklist}
+\input{chapters/annexe_d_ressources}
+
+\end{document}

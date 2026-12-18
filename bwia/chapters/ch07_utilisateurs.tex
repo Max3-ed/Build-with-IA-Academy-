@@ -1,0 +1,61 @@
+% =====================================================================
+%  Chapitre 7 : Définir les utilisateurs et leurs besoins
+% =====================================================================
+\chapter{Définir les utilisateurs et leurs besoins}\label{ch:utilisateurs}
+
+Une application ne sert pas « tout le monde ». Elle sert des personnes précises, qui n'ont ni les mêmes besoins ni les mêmes droits. La cliente qui passe commande ne doit pas pouvoir modifier les prix ; la gérante doit pouvoir le faire. Décider cela dès maintenant évite des erreurs coûteuses plus tard, surtout en matière de sécurité.
+
+\begin{objectifs}
+\begin{itemize}
+\item Identifier les utilisateurs d'une application et leurs rôles.
+\item Construire une matrice de permissions : qui peut faire quoi.
+\item Décrire un parcours utilisateur et rédiger des cas d'utilisation courts.
+\end{itemize}
+\end{objectifs}
+
+\section{Utilisateurs, rôles et permissions}
+Un \terme{utilisateur} est toute personne qui se sert de l'application. Un \terme{rôle} regroupe les utilisateurs qui ont les mêmes droits (par exemple : visiteur, cliente, administratrice). Une \terme{permission} est une action autorisée à un rôle : consulter les produits, créer une commande, modifier un prix.
+
+La matrice ci-dessous est l'outil le plus utile de ce chapitre. Elle tient sur une page et évite des heures de confusion lorsque vous demanderez à l'IA de construire les écrans et les règles d'accès.
+
+\begin{table}[H]\centering
+\caption{Matrice des permissions de BoutiqueFacile (version 1).}\label{tab:matrice}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Action} & \textbf{Visiteuse} & \textbf{Cliente} & \textbf{Administratrice}\\
+\midrule
+Consulter les produits & Oui & Oui & Oui\\
+Passer une commande & Oui & Oui & Oui\\
+Voir toutes les commandes & Non & Non & Oui\\
+Modifier le statut d'une commande & Non & Non & Oui\\
+Ajouter ou modifier un produit & Non & Non & Oui\\
+Voir le tableau de bord & Non & Non & Oui\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Le parcours utilisateur}
+Un \terme{parcours utilisateur} décrit, étape par étape, ce que fait une personne pour atteindre un but. Il révèle les points où elle risque d'abandonner. Celui de la cliente de BoutiqueFacile est court (\cref{fig:parcours}), mais chaque étape devra fonctionner sur un petit écran et une connexion parfois lente.
+
+\begin{figure}[H]\centering
+\input{images/tikz/parcours_utilisateur}
+\caption{Le parcours d'une cliente, de la découverte à la validation de sa commande.}\label{fig:parcours}
+\end{figure}
+
+\section{Les cas d'utilisation}
+Un \terme{cas d'utilisation} décrit un besoin en une phrase : \emph{En tant que [rôle], je veux [action] afin de [but].} Par exemple : « En tant que cliente, je veux ajouter plusieurs articles à mon panier afin de commander en une seule fois. » Cette forme est précieuse pour deux raisons : elle force à relier chaque fonctionnalité à une personne, et elle se transforme directement en consigne pour l'IA et en test pour vous.
+
+\begin{erreurfrequente}
+Oublier l'administratrice. On pense à la cliente, on dessine la boutique, et personne ne décide comment la gérante modifie un prix ou voit les commandes. Autre piège : croire que masquer un bouton à la cliente l'empêche de faire l'action. Une permission doit être appliquée là où sont les données, pas seulement à l'écran (chapitre~\chapref{ch:securite}).
+\end{erreurfrequente}
+
+\begin{aretenir}
+Listez les rôles, remplissez la matrice des permissions, décrivez le parcours principal et écrivez vos besoins sous forme de cas d'utilisation. Ces trois documents guideront tout le reste.
+\end{aretenir}
+
+\begin{exercice}
+Pour votre projet personnel : (1) listez les rôles (au moins deux) ; (2) construisez une matrice de permissions avec huit actions ; (3) dessinez le parcours du rôle principal en cinq étapes ; (4) rédigez cinq cas d'utilisation au format « en tant que… ».
+\end{exercice}
+
+\transition{Nous savons qui utilisera l'application. Reste à décider ce qu'elle fera, et surtout ce qu'elle ne fera pas dans sa première version.}

@@ -1,0 +1,72 @@
+% =====================================================================
+%  Chapitre 17 : Concevoir l'interface utilisateur
+% =====================================================================
+\chapter{Concevoir l'interface utilisateur}\label{ch:interface}
+
+Une application peut fonctionner parfaitement et être inutilisable : boutons trop petits, texte illisible au soleil, parcours qui s'égare. L'interface est ce que la cliente voit et touche. Ce chapitre apprend à la concevoir avant de la faire construire, et à demander à l'IA un résultat cohérent plutôt qu'un assemblage de styles.
+
+\begin{objectifs}
+\begin{itemize}
+\item Distinguer interface utilisateur (UI) et expérience utilisateur (UX).
+\item Définir une charte simple : couleurs, typographie, composants.
+\item Concevoir une navigation, un affichage adaptatif et une accessibilité de base.
+\end{itemize}
+\end{objectifs}
+
+\section{UI et UX : l'apparence et l'usage}
+L'\terme{interface utilisateur} (UI) désigne ce qui s'affiche : couleurs, textes, boutons. L'\terme{expérience utilisateur} (UX) désigne ce que l'on ressent en s'en servant : est-ce rapide, clair, sans erreur ? Une belle UI avec une mauvaise UX donne une application élégante que l'on abandonne. Pensez toujours d'abord au parcours (\cref{fig:parcours}), puis à l'habillage.
+
+\section{Une charte simple}
+Choisissez peu d'éléments, et réutilisez-les partout. Trois couleurs suffisent : une couleur principale pour les actions, une couleur de fond neutre, une couleur de texte foncée. Vérifiez que le texte reste lisible sur son fond : un contraste insuffisant rend la lecture pénible, surtout en plein jour sur un téléphone. Pour la typographie, une seule famille de polices lisibles et deux tailles principales (texte courant, titres) évitent le désordre.
+
+Les \terme{composants} sont les briques réutilisables de l'interface : bouton, carte de produit, champ de formulaire, barre de navigation. Les définir une fois et les réutiliser garantit la cohérence et facilite les corrections : changer un bouton le change partout.
+
+\section{Navigation et affichage adaptatif}
+La \terme{navigation} est la manière de passer d'un écran à l'autre. Sur téléphone, limitez-la à quatre ou cinq destinations, toujours au même endroit. Le \terme{responsive design}, ou affichage adaptatif, consiste à concevoir l'interface pour qu'elle s'adapte à toutes les tailles d'écran. Concevez d'abord pour un téléphone de 360 pixels de large, puis laissez l'interface s'élargir sur tablette et ordinateur : c'est plus simple que l'inverse.
+
+\begin{figure}[H]\centering
+\input{images/tikz/maquette_catalogue}
+\caption{Maquette fictive de l'écran d'accueil sur téléphone : des cartes lisibles, un bouton large en bas.}\label{fig:maquette-catalogue}
+\end{figure}
+
+\section{L'accessibilité de base}
+L'\terme{accessibilité} consiste à rendre l'application utilisable par le plus grand nombre : personnes malvoyantes, mains maladroites, connexion lente. Quelques règles simples : des zones tactiles d'au moins 44 pixels de côté, un texte assez grand, un contraste suffisant, des images accompagnées d'un texte alternatif, des messages d'erreur qui disent quoi faire plutôt que « erreur ». Ces règles servent tout le monde, pas seulement certains publics.
+
+\section{Les quatre états d'un écran}
+Un écran n'est pas une image fixe : il passe par plusieurs états, que l'on oublie souvent de concevoir. L'IA, laissée à elle-même, ne dessine presque toujours que le cas où tout va bien.
+
+\begin{table}[H]\centering
+\caption{Les quatre états à prévoir pour chaque écran qui affiche des données.}\label{tab:etats}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{État} & \textbf{Quand ?} & \textbf{Ce qu'on affiche}\\
+\midrule
+Chargement & Les données arrivent & Un message court ou un indicateur discret\\
+Vide & Aucune donnée à montrer & Une phrase utile : « Aucun produit pour le moment »\\
+Erreur & Connexion coupée, échec & Ce qui s'est passé, et un bouton pour réessayer\\
+Succès & Tout s'est bien passé & Une confirmation claire : « Commande reçue »\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sur un réseau mobile parfois lent, l'état de chargement et l'état d'erreur sont fréquents : les soigner fait la différence entre une application agréable et une application qui semble cassée.
+
+\begin{promptbox}
+Propose une charte graphique simple pour l'application [nom] : trois couleurs (codes hexadécimaux) avec leur rôle, une famille de polices, deux tailles de texte, le style des boutons et des cartes. Vérifie les contrastes entre texte et fond. Présente le résultat sous forme de variables CSS réutilisables. Public : [qui], usage principal : téléphone.
+\notepersonnaliser{À personnaliser : le nom, le public, vos préférences de couleurs. Résultat attendu : une charte que vous collez dans vos prompts suivants, pour des écrans cohérents.}
+\end{promptbox}
+
+\begin{erreurfrequente}
+Demander à l'IA « un design moderne » sans charte. Chaque écran sera généré avec ses propres couleurs et ses propres tailles, et l'application paraîtra assemblée au hasard. Donnez la charte, et redonnez-la à chaque nouvelle conversation.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Trois couleurs, une police, des composants réutilisables, une navigation courte, des zones tactiles larges et un affichage pensé d'abord pour 360 pixels de large.
+\end{aretenir}
+
+\begin{exercice}
+Dessinez sur papier les quatre écrans principaux de votre projet, dans un cadre de téléphone. Notez en dessous les composants communs (bouton, carte, champ). Puis demandez une charte avec le prompt ci-dessus et comparez avec vos croquis.
+\end{exercice}
+
+\transition{La charte est posée. Voyons maintenant comment obtenir, étape par étape, les écrans de l'application.}

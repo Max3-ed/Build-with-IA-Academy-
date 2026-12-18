@@ -1,0 +1,94 @@
+% =====================================================================
+%  Chapitre 9 : Rédiger un cahier des charges
+% =====================================================================
+\chapter{Rédiger un cahier des charges}\label{ch:cahier}
+
+Un cahier des charges est le document qui transforme vos décisions en consignes exploitables. Pour un humain, il évite les malentendus. Pour une IA, il joue un rôle plus important encore : c'est le contexte que vous collerez en début de conversation pour qu'elle ne devine plus. Il se rédige en quelques pages, avec des phrases simples.
+
+\begin{objectifs}
+\begin{itemize}
+\item Rédiger un cahier des charges en huit rubriques à partir des chapitres précédents.
+\item Écrire des critères de réussite vérifiables.
+\item Utiliser une IA pour relire et compléter le document, sans lui déléguer les décisions.
+\end{itemize}
+\end{objectifs}
+
+\section{Les huit rubriques}
+Chaque rubrique répond à une question précise. Gardez les réponses courtes : un cahier des charges de deux à trois pages bien rédigées vaut mieux qu'un long texte flou.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Présentation du projet.} Le nom, la phrase d'idée, le contexte en trois lignes.
+\item \textbf{Problème à résoudre.} L'énoncé en deux phrases du chapitre~\chapref{ch:probleme}.
+\item \textbf{Objectifs.} Ce que le projet doit permettre, avec au plus quatre objectifs.
+\item \textbf{Utilisateurs.} Les rôles et la matrice des permissions (chapitre~\chapref{ch:utilisateurs}).
+\item \textbf{Fonctionnalités.} Les indispensables en détail, les secondaires et futures en une ligne chacune.
+\item \textbf{Contraintes.} Budget, délais, appareil utilisé, qualité de connexion, langues, règles légales.
+\item \textbf{Technologies envisagées.} La pile retenue et la raison de ce choix.
+\item \textbf{Critères de réussite.} Comment saurez-vous que la version 1 est réussie ?
+\end{enumerate}
+
+\section{Des critères de réussite vérifiables}
+Un critère est vérifiable lorsqu'une autre personne peut dire « oui » ou « non » sans vous demander votre avis. « L'application est facile à utiliser » ne l'est pas. « Une cliente peut passer une commande de trois articles en moins de deux minutes depuis un téléphone » l'est. Ces critères deviendront vos tests au chapitre~\chapref{ch:tests}.
+
+\begin{table}[H]\centering
+\caption{Extrait du cahier des charges de BoutiqueFacile, version 1.}\label{tab:cdc}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Rubrique} & \textbf{Contenu}\\
+\midrule
+Projet & BoutiqueFacile : application web pour présenter les produits d'une petite boutique et suivre ses commandes\\
+Problème & Commandes perdues ou dupliquées lorsqu'elles arrivent par messages\\
+Objectifs & Ne plus perdre de commande ; voir le stock ; suivre l'état de chaque commande\\
+Utilisateurs & Visiteuse, cliente, administratrice (matrice du chapitre~\chapref{ch:utilisateurs})\\
+Contraintes & Réalisable depuis un smartphone Android ; coût nul pendant le développement ; interface lisible sur petit écran ; aucune donnée bancaire collectée\\
+Technologies & React avec Vite (interface), Supabase (base et comptes), GitHub, Vercel\\
+Réussite & Une commande de trois articles en moins de deux minutes ; l'administratrice voit la commande immédiatement ; un visiteur non connecté ne peut pas lire les commandes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Un modèle réutilisable}
+Copiez le modèle ci-dessous dans un fichier texte, puis remplacez chaque crochet par votre contenu. Les consignes entre crochets disparaissent une fois la rubrique remplie.
+
+\begin{modele}{cahier des charges}
+1. PRÉSENTATION : [nom du projet, phrase d'idée, contexte en 3 lignes]\\
+2. PROBLÈME : [énoncé en 2 phrases, sans solution]\\
+3. OBJECTIFS : [4 maximum, formulés comme des résultats]\\
+4. UTILISATEURS : [rôles + matrice des permissions]\\
+5. FONCTIONNALITÉS : [indispensables en détail ; secondaires et futures en une ligne]\\
+6. CONTRAINTES : [appareil, connexion, budget, délais, langues, règles légales]\\
+7. TECHNOLOGIES : [pile retenue + raison du choix]\\
+8. CRITÈRES DE RÉUSSITE : [3 à 5 phrases vérifiables par une autre personne]
+\end{modele}
+
+Deux conseils de rédaction. Écrivez au présent et à la forme active (« la cliente envoie sa commande »), car une consigne claire se transforme plus facilement en code. Évitez les mots-valises (« gestion », « module », « plateforme ») : à chaque fois que vous en rencontrez un, demandez-vous quelle action précise ils cachent.
+
+\section{Faire vivre le document}
+Le cahier des charges n'est pas gravé dans le marbre : vous apprendrez en construisant, et certaines décisions changeront. Chaque modification doit pourtant être consignée avec sa date et sa raison, par exemple « 12/01 : paiement en ligne reporté, car trop complexe pour la version 1 ». Ce journal court évite de relancer l'IA avec des consignes contradictoires, et il vous aide à expliquer vos choix à un client ou à un collaborateur.
+
+\begin{conseil}
+Quand l'IA propose une fonctionnalité qui n'est pas dans le cahier des charges, ne l'acceptez pas par réflexe. Demandez-vous si elle répond à un cas d'utilisation écrit. Sinon, ajoutez-la au document comme « idée future » et continuez.
+\end{conseil}
+
+\section{Se faire aider par l'IA, sans lui céder les décisions}
+Une IA est très utile pour deux tâches : relire votre document pour repérer des oublis, et le mettre en forme proprement. Elle est mauvaise pour décider à votre place : elle ne connaît ni votre boutique ni vos clientes. Demandez-lui donc des \emph{questions} et des \emph{critiques}, jamais des décisions. Conservez le résultat dans un fichier que vous recollerez au début de chaque conversation : sur téléphone, un fichier \fichier{CAHIER\_DES\_CHARGES.md} dans votre dépôt GitHub remplit très bien ce rôle (chapitre~\chapref{ch:github}).
+
+\begin{erreurfrequente}
+Rédiger un cahier des charges de « catalogue » : il liste des mots (« gestion », « tableau de bord ») sans dire ce que la personne doit pouvoir faire. Écrivez toujours des actions et des résultats observables.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Huit rubriques, deux à trois pages, des critères de réussite vérifiables. Ce document est la mémoire de votre projet : il sera relu à chaque étape et collé à chaque nouvelle conversation avec l'IA.
+\end{aretenir}
+
+\begin{exercice}
+Rédigez le cahier des charges de votre projet personnel en suivant les huit rubriques. Pour les critères de réussite, écrivez trois phrases qu'une personne extérieure pourrait vérifier sans votre aide. Faites relire le document par quelqu'un qui connaît le problème.
+\end{exercice}
+
+\begin{promptbox}
+Voici mon cahier des charges : [texte complet]. Relis-le comme un chef de projet exigeant. Signale : les rubriques manquantes ou floues, les contradictions, les critères de réussite non vérifiables et les risques de sécurité. Pose-moi des questions plutôt que de réécrire. Ne propose aucune fonctionnalité nouvelle.
+\notepersonnaliser{À personnaliser : collez votre document. Résultat attendu : une liste de remarques et de questions, que vous traitez une par une avant de passer à la suite.}
+\end{promptbox}
+
+\transition{La partie II est terminée : vous avez une idée, des utilisateurs, des priorités et un document. La partie III apprend à en parler à une IA avec précision.}

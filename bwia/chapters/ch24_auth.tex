@@ -1,0 +1,93 @@
+% =====================================================================
+%  Chapitre 24 : Authentification et gestion des utilisateurs
+% =====================================================================
+\chapter{Authentification et gestion des utilisateurs}\label{ch:auth}
+
+Pour que seule la gérante voie les commandes, l'application doit savoir \emph{qui} lui parle. Cette vérification s'appelle l'authentification. Elle ne suffit pas : il faut ensuite décider ce que chaque personne identifiée a le droit de faire. Ce chapitre distingue les deux et montre comment les mettre en place avec Supabase.
+
+\begin{objectifs}
+\begin{itemize}
+\item Distinguer authentification (qui êtes-vous ?) et autorisation (que pouvez-vous faire ?).
+\item Mettre en place inscription, connexion, déconnexion et réinitialisation du mot de passe.
+\item Gérer des rôles et protéger des pages sans croire que l'écran suffit.
+\end{itemize}
+\end{objectifs}
+
+\section{Le principe : un jeton de session}
+Quand l'administratrice se connecte, le service d'authentification vérifie ses identifiants puis renvoie un \terme{jeton de session} : une sorte de badge temporaire. À chaque demande suivante, l'application présente ce badge, et la base de données décide, d'après les règles d'accès, ce qui est permis (\cref{fig:auth}). Le mot de passe, lui, n'est jamais stocké en clair : le service ne conserve qu'une empreinte.
+
+\begin{figure}[H]\centering
+\input{images/tikz/schema_authentification}
+\caption{Le parcours d'une connexion : identifiants, jeton, puis vérification par la base.}\label{fig:auth}
+\end{figure}
+
+\section{Les cinq opérations}
+Supabase fournit toutes les fonctions utiles, que l'IA sait appeler : créer un compte (\texttt{signUp}), se connecter (\texttt{signInWithPassword}), se déconnecter (\texttt{signOut}), demander un lien de réinitialisation du mot de passe (\texttt{resetPasswordForEmail}) et retrouver la session en cours (\texttt{getSession}). Pour BoutiqueFacile, seule l'administratrice a besoin d'un compte : les clientes commandent sans s'inscrire. Vous pouvez donc désactiver les inscriptions publiques dans les réglages d'authentification du tableau de bord, et créer le compte de la gérante vous-même. Les e-mails envoyés par le service intégré sont limités : vérifiez ses conditions avant de compter dessus pour beaucoup d'utilisateurs.
+
+\begin{lstlisting}[language=JavaScript,caption={Extrait de \texttt{src/Connexion.jsx} : connexion de l'administratrice.},label={lst:login}]
+async function seConnecter(email, motDePasse) {
+  const { error } = await supabase.auth.signInWithPassword({
+    email, password: motDePasse,
+  })
+  if (error) setMessage('Identifiants incorrects.')
+}
+\end{lstlisting}
+
+\section{Gérer les rôles}
+Le compte seul ne dit pas si la personne est administratrice. On ajoute donc une table \texttt{profils} qui associe chaque compte à un rôle.
+
+\begin{lstlisting}[language=SQL,caption={Table des rôles. Le compte de la gérante est promu à la main.},label={lst:profils}]
+create table profils (
+  id uuid primary key references auth.users(id) on delete cascade,
+  role text not null default 'client' check (role in ('client','admin'))
+);
+-- A faire une seule fois, avec l'identifiant du compte de la gerante :
+-- update profils set role = 'admin' where id = '...';
+\end{lstlisting}
+
+Le rôle ne doit jamais pouvoir être choisi par l'utilisateur lui-même : une personne qui pourrait s'écrire « admin » aurait toutes les permissions. C'est pourquoi la promotion se fait depuis le tableau de bord, et que la table \texttt{profils} n'a aucune règle d'écriture publique (chapitre~\chapref{ch:securite}).
+
+\section{Protéger une page, pour de bon}
+Dans l'interface, on cache l'espace d'administration aux personnes non connectées : un composant vérifie la session et le rôle, puis affiche la page ou redirige vers la connexion. Cela améliore l'expérience, mais ne protège rien : un utilisateur averti peut contourner l'écran et appeler la base directement. La vraie protection est celle des règles d'accès de la base, qui refusent la lecture des commandes à toute personne qui n'est pas administratrice. Les deux se complètent : l'écran guide, la base décide.
+
+\section{Tester l'authentification}
+Une authentification mal testée donne une fausse impression de sécurité. Jouez au minimum les cinq scénarios suivants, en notant le résultat.
+
+\begin{table}[H]\centering
+\caption{Plan de test de l'authentification.}\label{tab:tests-auth}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{0.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{N°} & \textbf{Scénario} & \textbf{Résultat attendu}\\
+\midrule
+A1 & Connexion avec les bons identifiants & Accès à l'espace d'administration\\
+A2 & Connexion avec un mauvais mot de passe & Message générique, aucun accès\\
+A3 & Déconnexion puis retour arrière du navigateur & L'espace d'administration n'est plus accessible\\
+A4 & Lecture des commandes sans être connecté & Liste vide ou refus de la base\\
+A5 & Lien de réinitialisation du mot de passe & Un nouveau mot de passe peut être défini\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{conseil}
+Le compte administrateur est la clé de la boutique. Choisissez un mot de passe long et unique, activez la vérification en deux étapes si le service la propose, et ne partagez jamais ce compte : créez-en un par personne.
+\end{conseil}
+
+\begin{erreurfrequente}
+Réaliser un espace administrateur dont seul le \emph{bouton} d'accès est caché. Testez toujours en vous déconnectant et en essayant de lire les commandes : la base doit répondre par un refus ou une liste vide.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Authentifier, c'est identifier ; autoriser, c'est décider. Le rôle est stocké dans la base, promu par vous, et vérifié par les règles d'accès. L'interface n'est qu'un confort.
+\end{aretenir}
+
+\begin{exercice}
+Créez un compte de test, ajoutez la table \texttt{profils}, puis promouvez ce compte en administrateur. Écrivez ensuite trois scénarios de test : connexion réussie, mauvais mot de passe, accès à l'espace d'administration sans connexion. Notez le résultat attendu pour chacun.
+\end{exercice}
+
+\begin{promptbox}
+Voici ma pile : React avec Vite et Supabase. Écris un composant \texttt{Connexion.jsx} avec un formulaire e-mail et mot de passe, un message d'erreur générique et un bouton de déconnexion. N'utilise que la clé publique et ne modifie aucun autre fichier. Explique chaque fonction d'authentification utilisée.
+\notepersonnaliser{À personnaliser : l'arborescence de vos fichiers. Résultat attendu : un seul fichier, relisible, sans clé secrète.}
+\end{promptbox}
+
+\transition{L'identité et les rôles sont posés. Il reste le point le plus important de la partie : écrire les règles qui protègent réellement les données.}

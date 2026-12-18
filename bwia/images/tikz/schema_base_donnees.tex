@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  tab/.style={draw=anthracite!70,fill=white,rounded corners=2pt,line width=.5pt,text width=3.4cm,inner sep=0pt},
+  ent/.style={fill=anthracite,text=ivoire,font=\sffamily\bfseries\scriptsize,minimum height=5.5mm,text width=3.4cm,align=center,rounded corners=2pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=terre}]
+\node[tab] (p) at (0,0) {\begin{tabular}{@{}p{3.3cm}@{}}\cellcolor{anthracite}\color{ivoire}\centering\textbf{produits}\\[1pt]\hspace{2pt}\textbf{id} (clé primaire)\\ \hspace{2pt}nom, description\\ \hspace{2pt}prix\_fcfa, stock\\ \hspace{2pt}actif, cree\_le\\[2pt]\end{tabular}};
+\node[tab] (l) at (5.1,0) {\begin{tabular}{@{}p{3.3cm}@{}}\cellcolor{olive}\color{ivoire}\centering\textbf{lignes\_commande}\\[1pt]\hspace{2pt}\textbf{id} (clé primaire)\\ \hspace{2pt}\textcolor{terre}{commande\_id} (clé étrangère)\\ \hspace{2pt}\textcolor{terre}{produit\_id} (clé étrangère)\\ \hspace{2pt}quantite, prix\_unitaire\_fcfa\\[2pt]\end{tabular}};
+\node[tab] (c) at (10.2,0) {\begin{tabular}{@{}p{3.3cm}@{}}\cellcolor{anthracite}\color{ivoire}\centering\textbf{commandes}\\[1pt]\hspace{2pt}\textbf{id} (clé primaire)\\ \hspace{2pt}client\_nom, client\_telephone\\ \hspace{2pt}total\_fcfa, statut\\ \hspace{2pt}cree\_le\\[2pt]\end{tabular}};
+\draw[fl] (l.west)--(p.east) node[midway,above,text=terre]{produit\_id};
+\draw[fl] (l.east)--(c.west) node[midway,above,text=terre]{commande\_id};
+\node[font=\sffamily\scriptsize\itshape,text=anthracite!70] at (5.1,-1.7) {Une commande contient plusieurs lignes ; chaque ligne désigne un produit.};
+\end{tikzpicture}

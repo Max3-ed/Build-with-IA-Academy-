@@ -1,0 +1,62 @@
+% =====================================================================
+%  Chapitre 3 : Comprendre l'architecture d'une application
+% =====================================================================
+\chapter{Comprendre l'architecture d'une application}\label{ch:architecture}
+
+Quand une cliente touche \bouton{Commander}, plusieurs éléments se coordonnent en une fraction de seconde. Si vous ignorez leur existence, vous ne saurez pas \emph{à qui} demander une correction quand quelque chose se passera mal. Ce chapitre donne la carte d'ensemble.
+
+\begin{objectifs}
+\begin{itemize}
+\item Décrire le trajet d'une demande entre l'utilisateur et la base de données.
+\item Définir frontend, backend, serveur, API, base de données, domaine et hébergement.
+\item Situer chaque service de BoutiqueFacile dans cette architecture.
+\end{itemize}
+\end{objectifs}
+
+\section{Le trajet d'une demande}
+Suivons la commande d'une robe par une cliente (\cref{fig:architecture}). La cliente (1) touche le bouton dans l'interface ; (2) l'interface envoie une demande au serveur ; (3) le serveur vérifie la demande puis écrit la commande dans la base ; (4) la base confirme ; (5) le serveur répond à l'interface ; (6) l'interface affiche « Commande reçue ».
+
+\begin{figure}[H]\centering
+\input{images/tikz/architecture_application}
+\caption{Le trajet d'une commande : de l'écran de la cliente à la base de données, puis retour.}\label{fig:architecture}
+\end{figure}
+
+\section{Le vocabulaire de l'architecture}
+\begin{description}[leftmargin=0pt,labelindent=0pt,itemsep=2pt,font=\sffamily\bfseries\small\color{terre}]
+\item[Navigateur.] Logiciel (Chrome, Firefox, Safari, Edge) qui télécharge et affiche les pages web.
+\item[Frontend.] Partie visible et interactive de l'application (pages, boutons, formulaires). Elle s'exécute dans le navigateur.
+\item[Backend.] Partie cachée qui applique les règles : vérifier un stock, contrôler une identité, enregistrer une commande.
+\item[Serveur.] Ordinateur allumé en permanence, loué à distance, qui répond aux demandes. Le mot désigne aussi le programme qui y tourne.
+\item[Base de données.] Espace organisé où les informations durables sont conservées : produits, clients, commandes.
+\item[API.] Ensemble de « guichets » prévus pour qu'un programme demande quelque chose à un autre, par exemple « donne-moi la liste des produits ».
+\item[Requête HTTP.] Message envoyé à un serveur, qui renvoie une réponse accompagnée d'un code : 200 (réussite), 404 (introuvable), 500 (erreur du serveur).
+\item[Domaine et hébergement.] Le nom de domaine est l'adresse lisible du site (par exemple \fichier{boutiquefacile.example}) ; l'hébergement est le service qui garde l'application connectée à Internet pour la publier.
+\end{description}
+
+\begin{exemple}
+Dans un restaurant, la salle est le frontend, la cuisine le backend, la réserve la base de données, et le carnet de commandes porté de la table à la cuisine la requête.
+\end{exemple}
+
+\section{L'architecture de BoutiqueFacile}
+Pour notre fil rouge, nous retenons une pile simple, adaptée à un travail depuis un téléphone (\cref{fig:stack}). L'interface est écrite avec React et construite par Vite. Elle est publiée par Vercel à partir d'un dépôt GitHub. Supabase fournit la base de données, les comptes et une API prête à l'emploi : l'interface lui parle directement pour les opérations courantes. Render n'intervient que si un serveur séparé devient nécessaire.
+
+\begin{figure}[H]\centering
+\input{images/tikz/stack_boutiquefacile}
+\caption{La pile retenue pour BoutiqueFacile. Le cadre en pointillés est facultatif.}\label{fig:stack}
+\end{figure}
+
+Ce choix simplifie le travail, mais il déplace la sécurité : puisque l'interface parle directement à la base, ce sont les \emph{règles d'accès} de la base qui protègent les données, et non un serveur intermédiaire. Nous y reviendrons au chapitre~\chapref{ch:securite}.
+
+\begin{erreurfrequente}
+Croire que le frontend est « le design » et le backend « la technique ». Surtout : un bouton masqué dans l'interface ne protège rien, seul le serveur ou les règles de la base le peuvent.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Une application, c'est une interface, un lieu où s'appliquent les règles, et une base de données, reliés par des requêtes. Savoir de quelle partie vient un problème est la moitié de sa solution.
+\end{aretenir}
+
+\begin{exercice}
+Dessinez l'architecture d'une application de rendez-vous pour un salon de coiffure : navigateur, interface, serveur, base de données, avec les étapes d'une réservation numérotées. Chaque flèche doit répondre à la question « qui demande quoi à qui ? ».
+\end{exercice}
+
+\transition{Nous avons la carte du terrain. Reste à savoir comment avancer sans se perdre : c'est l'objet du chapitre suivant.}

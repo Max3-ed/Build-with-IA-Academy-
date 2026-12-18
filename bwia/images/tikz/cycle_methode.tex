@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  et/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=11mm,text width=2.3cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=anthracite},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny}]
+\node[et] (n1) at (0,2.2) {\textbf{Besoin}\\définir le problème};
+\node[et] (n2) at (3.2,2.2) {\textbf{Projet}\\décrire l'application};
+\node[et] (n3) at (6.4,2.2) {\textbf{Fonctions}\\lister, hiérarchiser};
+\node[et] (n4) at (9.6,2.2) {\textbf{Outils}\\choisir la pile};
+\node[et,fill=olive!15] (n5) at (12.8,2.2) {\textbf{Version 1}\\première construction};
+\node[et,fill=terre!12] (n6) at (12.8,0) {\textbf{Tests}\\vérifier};
+\node[et,fill=terre!12] (n7) at (9.6,0) {\textbf{Corrections}\\réparer};
+\node[et] (n8) at (6.4,0) {\textbf{Déploiement}\\publier};
+\node[et] (n9) at (3.2,0) {\textbf{Améliorations}\\écouter, faire évoluer};
+\foreach \a/\b in {n1/n2,n2/n3,n3/n4,n4/n5,n5/n6,n6/n7,n8/n9}{\draw[fl] (\a)--(\b);}
+\draw[fl] (n7)--(n8);
+\draw[fl,dashed,color=terre] (n7.north east) -- node[midway,left,font=\sffamily\scriptsize\itshape]{on reconstruit} (n5.south west);
+\draw[fl,dashed,color=olive] (n9.west) -| ([xshift=-7mm]n1.west) -- (n1.west);
+\foreach \n/\i in {n1/1,n2/2,n3/3,n4/4,n5/5,n6/6,n7/7,n8/8,n9/9}{\node[num] at (\n.north west) {\i};}
+\end{tikzpicture}

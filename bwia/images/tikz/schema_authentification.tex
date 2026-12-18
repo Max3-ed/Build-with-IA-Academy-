@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  boite/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=11mm,text width=2.7cm,align=center,line width=.5pt},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt}]
+\node[boite,fill=terre!12] (u) at (0,0) {Administratrice\\ saisit e-mail et mot de passe};
+\node[boite] (a) at (4.7,0) {Service d'authentification\\ vérifie les identifiants};
+\node[boite,fill=olive!15] (b) at (9.4,0) {Base de données\\ règles d'accès (RLS)};
+\draw[fl] ([yshift=2mm]u.east)--([yshift=2mm]a.west) node[midway,above=1pt,num]{1};
+\draw[fl] ([yshift=-2mm]a.west)--([yshift=-2mm]u.east) node[midway,below=1pt,num]{2};
+\draw[fl] ([yshift=2mm]u.north east) to[bend left=22] node[midway,above=1pt,num]{3} ([yshift=2mm]b.north west);
+\node[font=\sffamily\scriptsize\itshape,text=anthracite!75,align=center] at (4.7,-1.45) {2 : un jeton de session est renvoyé ; 3 : chaque requête l'emporte, et la base décide ce qui est permis.};
+\end{tikzpicture}

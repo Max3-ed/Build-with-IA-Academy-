@@ -1,0 +1,58 @@
+% =====================================================================
+%  Chapitre 11 : Construire un prompt efficace
+% =====================================================================
+\chapter{Construire un prompt efficace}\label{ch:prompt-efficace}
+
+Un prompt efficace n'est pas forcément long : il est complet. Huit composantes permettent de ne rien oublier. Vous n'aurez pas besoin des huit à chaque fois, mais les connaître vous évite les demandes bancales.
+
+\begin{objectifs}
+\begin{itemize}
+\item Nommer les huit composantes d'un prompt et leur rôle.
+\item Assembler un prompt complet à partir d'un besoin précis.
+\item Savoir quand un prompt court suffit.
+\end{itemize}
+\end{objectifs}
+
+\section{Les huit composantes}
+\begin{table}[H]\centering
+\caption{Les composantes d'un prompt et la question à laquelle chacune répond.}\label{tab:composantes}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Composante} & \textbf{Question} & \textbf{Exemple}\\
+\midrule
+Rôle & Quel point de vue l'IA adopte-t-elle ? & « Agis comme un développeur React expérimenté »\\
+Contexte & Dans quel projet sommes-nous ? & Fiche de contexte du chapitre~\chapref{ch:cahier}\\
+Objectif & Que veut-on obtenir, précisément ? & « Afficher la liste des produits »\\
+Informations disponibles & Quelles données, quels fichiers existent déjà ? & Nom de la table, code existant\\
+Contraintes & Qu'est-ce qui est imposé ou interdit ? & « Sans nouvelle bibliothèque »\\
+Résultat attendu & À quoi ressemble une réussite ? & « Les produits s'affichent en grille »\\
+Format de sortie & Sous quelle forme livrer la réponse ? & « Un fichier complet, puis une explication »\\
+Critères de validation & Comment vérifiera-t-on ? & « Fonctionne à 360 px de large »\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le \emph{rôle} aide à cadrer le niveau d'explication ; il ne donne pas de compétences nouvelles à l'IA. Le \emph{format de sortie} est sous-estimé : demander « un fichier à la fois, avec son chemin en première ligne » facilite énormément le travail sur téléphone.
+
+\section{Un prompt complet, annoté}
+\begin{promptbox}
+\textbf{[Rôle]} Agis comme un développeur React qui explique chaque étape à un débutant. \textbf{[Contexte]} Projet BoutiqueFacile (React avec Vite, Supabase, GitHub, Vercel). \textbf{[Objectif]} Crée la page qui affiche la liste des produits. \textbf{[Informations]} La table \texttt{produits} a les colonnes id, nom, prix\_fcfa, photo\_url, actif. \textbf{[Contraintes]} Aucune nouvelle bibliothèque ; ne lis que les produits où actif vaut vrai. \textbf{[Résultat]} Une grille de cartes adaptée à un écran de 360 pixels. \textbf{[Format]} Un seul fichier complet, son chemin en première ligne, puis trois lignes d'explication. \textbf{[Validation]} Indique-moi comment vérifier que les produits s'affichent et que la page ne plante pas si la liste est vide.
+\end{promptbox}
+
+\section{Quand un prompt court suffit}
+Pour une question simple (« explique ce message d'erreur », « que fait cette ligne ? »), un prompt court est préférable. La règle : plus la demande engage de décisions, plus le prompt doit être complet. Une explication se contente de peu ; la construction d'une fonctionnalité exige les huit composantes.
+
+\begin{erreurfrequente}
+Empiler des instructions contradictoires (« fais court » et « explique tout en détail ») ou des demandes multiples dans un seul message. Une demande, un objectif : si vous avez trois choses à demander, faites trois messages.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Rôle, contexte, objectif, informations, contraintes, résultat, format, validation : huit questions à se poser avant d'écrire une demande de construction. Une demande simple n'en exige que deux ou trois.
+\end{aretenir}
+
+\begin{exercice}
+Choisissez une fonctionnalité indispensable de votre projet et rédigez le prompt en huit composantes. Faites-le relire par un proche : comprend-il ce que l'IA doit produire ? Sinon, précisez.
+\end{exercice}
+
+\transition{Un prompt complet repose sur du contexte. Voyons comment le choisir, le fournir et le garder à jour.}

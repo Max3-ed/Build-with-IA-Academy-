@@ -1,0 +1,64 @@
+% =====================================================================
+%  Chapitre 8 : Définir les fonctionnalités
+% =====================================================================
+\chapter{Définir les fonctionnalités}\label{ch:fonctionnalites}
+
+La tentation est forte d'ajouter « juste une fonction de plus ». Mais chaque fonctionnalité a un coût : à concevoir, à demander à l'IA, à tester, à corriger, à maintenir. Une première version réussie est une version \emph{courte}. Ce chapitre apprend à trier.
+
+\begin{objectifs}
+\begin{itemize}
+\item Classer les fonctionnalités en indispensables, secondaires et futures.
+\item Définir un produit minimum viable (MVP) réalisable depuis un téléphone.
+\item Appliquer trois questions de tri pour résister à l'inflation de fonctions.
+\end{itemize}
+\end{objectifs}
+
+\section{Trois niveaux de priorité}
+Une \terme{fonctionnalité} est une capacité précise de l'application. On les range en trois niveaux (\cref{fig:priorites}). Les \emph{indispensables} sont celles sans lesquelles l'application ne résout pas le problème. Les \emph{secondaires} améliorent le confort. Les \emph{futures} sont de bonnes idées qui peuvent attendre.
+
+\begin{figure}[H]\centering
+\input{images/tikz/priorites_fonctionnalites}
+\caption{Trois niveaux de priorité. Seul le premier niveau entre dans la version 1.}\label{fig:priorites}
+\end{figure}
+
+\section{Le produit minimum viable}
+Le \terme{produit minimum viable}, ou MVP, est la plus petite version de l'application qui résout réellement le problème pour de vrais utilisateurs. Il n'est pas une version bâclée : il est une version \emph{ciblée}. Il permet d'apprendre vite, avec peu d'efforts, avant d'investir davantage.
+
+Pour trancher une fonctionnalité, posez trois questions. Le problème est-il encore résolu sans elle ? Peut-on la contourner à la main au début ? Aurait-elle un coût de sécurité ou de maintenance élevé ? Trois « oui » en font une fonctionnalité à reporter.
+
+\begin{table}[H]\centering
+\caption{Les fonctionnalités de BoutiqueFacile, classées.}\label{tab:fonctions}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Niveau} & \textbf{Fonctionnalités}\\
+\midrule
+\textbf{Indispensables} (MVP) & Catalogue de produits ; panier ; envoi d'une commande avec nom et téléphone ; connexion de l'administratrice ; gestion des produits ; liste des commandes avec changement de statut\\
+\textbf{Secondaires} & Tableau de bord des ventes ; recherche et filtres ; plusieurs photos par produit ; alerte de stock bas\\
+\textbf{Futures} & Paiement en ligne ; suivi de livraison ; plusieurs langues ; application installable\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{filrouge}
+Le paiement en ligne est une idée séduisante, mais il engage des contraintes de sécurité et de conformité importantes. Pour la version 1, Mariam confirme les paiements elle-même, par message, et passe la commande au statut « payée ». C'est le contournement manuel qui permet de reporter la fonction.
+\end{filrouge}
+
+\begin{erreurfrequente}
+Confondre « utile » et « indispensable ». Presque toutes les fonctionnalités sont utiles. La seule question qui compte est : l'application résout-elle le problème sans elle ?
+\end{erreurfrequente}
+
+\begin{aretenir}
+Trois niveaux, un MVP : seules les fonctionnalités indispensables entrent dans la version 1. Le reste est noté, pas oublié, et attend les retours des vrais utilisateurs.
+\end{aretenir}
+
+\begin{exercice}
+Pour votre projet, écrivez dix à douze fonctionnalités possibles sur des papiers séparés. Classez-les en trois piles. Vérifiez que la pile « indispensables » tient en six éléments au plus. Pour chaque fonctionnalité reportée, écrivez comment on la contourne en attendant.
+\end{exercice}
+
+\begin{promptbox}
+Voici mon idée d'application : [phrase d'idée] et la liste de mes fonctionnalités : [liste]. Aide-moi à les classer en indispensables, secondaires et futures. Pour chacune, explique en une phrase pourquoi, et signale celles qui exigent des précautions de sécurité. Ne génère pas de code.
+\notepersonnaliser{À personnaliser : votre phrase d'idée et votre liste. Résultat attendu : une proposition de classement à discuter, que vous restez libre de modifier.}
+\end{promptbox}
+
+\transition{La liste est arrêtée. Il faut maintenant la consigner dans un document qui servira de contrat entre vous et l'IA : le cahier des charges.}

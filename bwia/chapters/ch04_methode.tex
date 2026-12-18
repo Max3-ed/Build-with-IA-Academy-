@@ -1,0 +1,77 @@
+% =====================================================================
+%  Chapitre 4 : Adopter la bonne méthode de travail
+% =====================================================================
+\chapter{Adopter la bonne méthode de travail}\label{ch:methode}
+
+Mariam a demandé une application complète en une seule phrase, et elle a obtenu une façade. Imaginez que vous disiez à un maçon : « fais-moi une maison ». Il vous poserait des dizaines de questions avant de poser une brique. L'IA, elle, répond sans poser de questions, et comble les vides par des suppositions. Ce chapitre présente la méthode qui évite cela.
+
+\begin{objectifs}
+\begin{itemize}
+\item Expliquer pourquoi une demande unique et globale échoue presque toujours.
+\item Appliquer une méthode en neuf étapes, du besoin à l'amélioration.
+\item Tenir une fiche projet qui conserve le contexte d'une conversation à l'autre.
+\end{itemize}
+\end{objectifs}
+
+\section{Pourquoi une seule instruction ne suffit pas}
+Quatre raisons expliquent l'échec. Trop de décisions restent implicites, et l'IA les devine. Le résultat est trop gros pour être vérifié d'un seul coup. La conversation dépasse vite ce que le modèle peut garder en tête (chapitre~\chapref{ch:ia-generative}). Enfin, les erreurs d'une première réponse s'empilent sous les suivantes. Comparons deux façons de commencer.
+
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=8pt,raster before skip=2pt,raster after skip=2pt]
+\begin{promptcmp}{À ÉVITER}{terre}
+Fais-moi une application complète pour ma boutique, avec tout ce qu'il faut.
+\end{promptcmp}
+\begin{promptcmp}{À PRÉFÉRER}{olive}
+Je veux préparer une application web pour ma boutique de vêtements à Parakou. Ne génère pas de code pour l'instant. Pose-moi les questions nécessaires pour définir les besoins : clientes, produits, commandes, paiements. Pose-les cinq par cinq.
+\end{promptcmp}
+\end{tcbraster}
+\vspace{4pt}
+
+La seconde demande ne produit rien d'impressionnant, et c'est justement son mérite : elle fait émerger les décisions que Mariam doit prendre.
+
+\section{Les neuf étapes}
+\begin{figure}[H]\centering
+\input{images/tikz/cycle_methode}
+\caption{La méthode en neuf étapes. Les étapes 5 à 7 se répètent jusqu'à obtenir une version fiable.}\label{fig:cycle}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Chaque étape produit un résultat que l'on peut contrôler.}\label{tab:neuf-etapes}
+\small\sffamily\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{p{0.6cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}Xp{1.2cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{N°} & \textbf{Étape} & \textbf{Résultat à obtenir} & \textbf{Chap.}\\
+\midrule
+1 & Définir le besoin & Le problème, formulé en deux phrases & \chapref{ch:probleme}\\
+2 & Décrire le projet & Une description de l'application et de ses utilisateurs & \chapref{ch:idee}\\
+3 & Établir les fonctionnalités & Une liste classée : indispensables, secondaires, futures & \chapref{ch:fonctionnalites}\\
+4 & Choisir les outils & Une pile technique justifiée & \chapref{ch:outils}\\
+5 & Construire une version 1 & Une application minimale qui fonctionne & \chapref{ch:frontend}\\
+6 & Tester & Une liste de ce qui marche et de ce qui échoue & \chapref{ch:tests}\\
+7 & Corriger & Des erreurs réparées sans en créer d'autres & \chapref{ch:erreurs}\\
+8 & Déployer & Une adresse publique & \chapref{ch:deploiement}\\
+9 & Améliorer & Une version suivante, nourrie des retours & \chapref{ch:pratique}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quatre règles de travail}
+\textbf{Une étape à la fois.} Ne demandez l'étape suivante qu'une fois la précédente validée. \textbf{Vérifier avant d'avancer.} Lisez, testez, faites expliquer ce que vous ne comprenez pas. \textbf{Tenir une fiche projet.} Un simple document de notes regroupe le cahier des charges, les décisions prises, la liste des fichiers et les problèmes en cours : vous le collez au début d'une nouvelle conversation pour redonner le contexte à l'IA. Sur téléphone, l'application de notes ou un fichier du dépôt GitHub suffisent. \textbf{Ne jamais coller de secret.} Mots de passe, clés privées et données personnelles de clients n'ont rien à faire dans un message (chapitre~\chapref{ch:securite}).
+
+\begin{erreurfrequente}
+Sauter les étapes 1 à 4 pour « gagner du temps ». Chaque décision non prise avant la construction devient une correction à faire pendant la construction, en plus cher.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Avancez par petites étapes vérifiables, gardez une fiche projet à jour et laissez l'IA vous questionner avant de lui demander de produire.
+\end{aretenir}
+
+\begin{exercice}
+Choisissez une activité que vous connaissez bien (une boutique, une association, une classe). Écrivez en cinq lignes : qui est concerné, quel problème se pose chaque semaine, ce qui se passe aujourd'hui pour le résoudre. Puis recopiez les neuf étapes sous forme de liste de contrôle et cochez la première.
+\end{exercice}
+
+\begin{promptbox}
+Je souhaite créer [type d'application] pour [public concerné]. Propose-moi un découpage en étapes courtes, chacune avec son résultat vérifiable. Ne génère aucun code pour l'instant. Commence par me poser les questions qui te manquent, cinq à la fois.
+\end{promptbox}
+
+\transition{La méthode est posée. La partie suivante commence par l'étape 1 : apprendre à repérer, autour de soi, un problème réel qui mérite une application.}

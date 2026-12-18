@@ -1,0 +1,59 @@
+% =====================================================================
+%  Annexe C : Checklist de lancement
+% =====================================================================
+\chapter{Checklist de lancement}\label{ann:checklist}
+
+Cochez chaque ligne avant de partager l'adresse de votre application. Une case non cochée n'est pas une catastrophe : c'est un risque identifié.
+
+\begin{multicols}{2}
+\small
+\textbf{\sffamily\color{terre}Fonctionnement}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Les fonctionnalités indispensables sont testées.
+\item Les cas d'échec sont testés.
+\item Les formulaires refusent les données invalides.
+\item La navigation ne mène à aucune page vide.
+\end{itemize}
+\textbf{\sffamily\color{terre}Authentification et permissions}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Connexion, déconnexion et mot de passe oublié fonctionnent.
+\item Chaque rôle est testé avec un compte réel.
+\item Déconnecté, aucun accès aux données privées.
+\item Les inscriptions inutiles sont désactivées.
+\end{itemize}
+\textbf{\sffamily\color{terre}Secrets et configuration}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Aucune clé secrète dans le code ni dans l'historique.
+\item Le fichier \texttt{.env} n'est pas dans le dépôt.
+\item Les variables sont déclarées sur l'hébergeur.
+\item Seules les valeurs publiques sont exposées à l'interface.
+\end{itemize}
+\textbf{\sffamily\color{terre}Base de données}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Les règles d'accès (RLS) sont activées sur chaque table.
+\item Les contraintes protègent les valeurs interdites.
+\item Une sauvegarde a été exportée.
+\item La procédure de restauration est connue.
+\end{itemize}
+\textbf{\sffamily\color{terre}Mobile et accessibilité}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item L'application est testée sur un vrai téléphone.
+\item Les boutons sont assez grands.
+\item Les textes sont lisibles au soleil et sur petit écran.
+\item L'application reste utilisable avec une connexion lente.
+\end{itemize}
+\textbf{\sffamily\color{terre}Erreurs et suivi}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Les messages d'erreur sont clairs et sans détail technique.
+\item Les journaux de l'hébergeur ont été consultés.
+\item Un jour de contrôle hebdomadaire est fixé.
+\item Le journal des décisions est à jour.
+\end{itemize}
+\textbf{\sffamily\color{terre}Aspects légaux et coûts}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+\item Les données personnelles collectées sont limitées au nécessaire.
+\item Les obligations auprès de l'APDP sont vérifiées.
+\item Les conditions d'usage des offres gratuites permettent l'usage prévu.
+\item Les coûts annuels éventuels sont estimés.
+\end{itemize}
+\end{multicols}

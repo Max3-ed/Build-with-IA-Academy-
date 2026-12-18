@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  app/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=11mm,text width=2.5cm,align=center,line width=.5pt},
+  tel/.style={draw=anthracite,fill=grisdoux,rounded corners=6pt,line width=.8pt,inner sep=7pt}]
+\node[app,fill=terre!12] (n) at (0,1.5) {\textbf{Notes}\\fiche projet, journal};
+\node[app] (c) at (3.2,1.5) {\textbf{Assistant IA}\\ChatGPT gratuit};
+\node[app,fill=ocre!18] (g) at (6.4,1.5) {\textbf{GitHub}\\fichiers du projet};
+\node[app,fill=olive!15] (v) at (9.6,1.5) {\textbf{Vercel}\\publication};
+\node[app,fill=grisdoux!60] (s) at (12.8,1.5) {\textbf{Supabase}\\données, comptes};
+\node[app,minimum width=15cm,text width=14.4cm,fill=white] (b) at (6.4,0) {\textbf{Navigateur du smartphone Android} : tous ces services s'ouvrent ici};
+\begin{scope}[on background layer]
+\node[tel,fit=(n)(s)(b),label={[font=\sffamily\scriptsize\itshape,text=anthracite!70]above:Un seul appareil, une connexion Internet}] {};
+\end{scope}
+\end{tikzpicture}

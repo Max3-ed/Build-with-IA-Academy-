@@ -1,0 +1,85 @@
+% =====================================================================
+%  Chapitre 15 : Bibliothèque de prompts pratiques
+% =====================================================================
+\chapter{Bibliothèque de prompts pratiques}\label{ch:bibliotheque}
+
+\section{Comment utiliser cette bibliothèque}
+Voici onze prompts complets, classés dans l'ordre d'un projet. Ils sont des modèles à adapter, pas des formules garanties : relisez chaque réponse et vérifiez-la. Les éléments entre crochets sont à remplacer. Les prompts de situation (reprise de projet, résumé, message d'erreur sans secret) figurent en annexe~B.
+
+\begin{fichepompt}{1. Étudier une idée}{avant de décider de construire}{l'idée et le public}{une liste d'objections et de questions à poser aux utilisateurs}
+Voici mon idée : [phrase d'idée]. Public visé : [qui]. Joue un contradicteur bienveillant : donne cinq objections sérieuses, trois alternatives non numériques et cinq questions à poser à de vrais utilisateurs. Ne propose pas de solution technique.
+\end{fichepompt}
+
+\begin{fichepompt}{2. Rédiger un cahier des charges}{une fois les décisions prises}{vos décisions et le modèle en huit rubriques}{un document structuré que vous corrigez}
+Voici mes décisions : [problème, utilisateurs, fonctionnalités indispensables, contraintes]. Rédige un cahier des charges en huit rubriques (présentation, problème, objectifs, utilisateurs, fonctionnalités, contraintes, technologies, critères de réussite). N'ajoute aucune fonctionnalité que je n'ai pas citée. Signale ce qui manque.
+\end{fichepompt}
+
+\begin{fichepompt}{3. Concevoir une architecture}{avant d'écrire du code}{le cahier et la pile retenue}{un schéma en texte et la liste des fichiers prévus}
+Voici mon cahier des charges condensé : [fiche]. Pile : React avec Vite, Supabase, Vercel. Décris l'architecture en texte : ce qui s'exécute où, comment les données circulent, et la liste des dossiers et fichiers à créer. Explique chaque choix en une phrase. Ne génère pas de code.
+\end{fichepompt}
+
+\begin{fichepompt}{4. Définir une base de données}{avant de créer les tables}{les données à conserver}{la liste des tables, colonnes, relations}
+Voici les informations à conserver : [produits, commandes, etc.]. Propose les tables, les colonnes (nom, type, obligatoire ou non), les clés primaires et étrangères. Prix en entiers (F CFA). Explique chaque relation. Termine par les règles d'accès nécessaires : qui peut lire, qui peut écrire.
+\end{fichepompt}
+
+\begin{fichepompt}{5. Créer une interface}{pour concevoir un écran}{l'écran, ses éléments, la largeur visée}{une description d'écran ou une première structure}
+Conçois l'écran [nom de l'écran] pour [rôle], sur un téléphone de 360 pixels de large. Éléments : [liste]. Palette : [couleurs]. Indique la hiérarchie visuelle, la taille des zones tactiles, et ce qui s'affiche quand la liste est vide ou en chargement.
+\end{fichepompt}
+
+\begin{fichepompt}{6. Générer un composant}{pour produire un fichier d'interface}{le composant, les données, le chemin}{un fichier complet et un moyen de le tester}
+[fiche de contexte] Crée le composant React [nom] dans [chemin]. Données : [source]. Comportement : [description]. Contraintes : aucune nouvelle bibliothèque. Donne un seul fichier complet, puis trois lignes pour vérifier qu'il fonctionne.
+\end{fichepompt}
+
+\begin{fichepompt}{7. Créer une API}{si un serveur séparé devient nécessaire}{l'opération et les données}{une route décrite, validée et sécurisée}
+Crée une route [méthode et chemin] qui [action]. Valide toutes les entrées côté serveur, renvoie des codes de statut cohérents et ne divulgue aucun détail interne dans les erreurs. Liste les variables d'environnement nécessaires sans donner de valeur.
+\end{fichepompt}
+
+\begin{fichepompt}{8. Corriger une erreur}{quand quelque chose ne marche pas}{le fichier, l'erreur, ce que vous faisiez}{une cause probable et une correction minimale}
+Fichier : [chemin et code]. Erreur exacte : [message]. Je faisais : [action]. Explique la cause probable, propose deux solutions avec leurs risques, puis attends mon choix. Ne modifie que ce qui est nécessaire.
+\end{fichepompt}
+
+\begin{fichepompt}{9. Tester une fonctionnalité}{avant de valider une étape}{la fonctionnalité et son critère de réussite}{une liste de tests manuels pas à pas}
+Pour la fonctionnalité [nom], écris une liste de tests manuels que je peux faire sur mon téléphone : cas normaux, cas d'erreur (champ vide, texte trop long, connexion coupée) et cas d'abus. Pour chaque test : action, résultat attendu.
+\end{fichepompt}
+
+\begin{fichepompt}{10. Faire une revue de sécurité}{avant toute publication}{le code et les règles d'accès}{une liste de risques à vérifier, jamais une garantie}
+Relis ce code et ces règles d'accès : [contenu sans secret]. Cherche : clés exposées, permissions trop larges, validations absentes côté serveur, données personnelles inutiles. Pour chaque risque : gravité, explication simple, correction proposée. Précise ce que tu ne peux pas vérifier.
+\end{fichepompt}
+
+\begin{fichepompt}{11. Préparer un déploiement}{avant de publier}{la plateforme et la pile}{une liste de contrôle de configuration}
+Je veux déployer [projet] avec [plateforme] depuis un dépôt GitHub. Liste les réglages à vérifier : commande de construction, dossier de sortie, variables d'environnement (noms uniquement), fichiers à ne pas publier. Indique comment contrôler que le déploiement a réussi.
+\end{fichepompt}
+
+\section{Adapter un prompt à votre projet}
+Quatre règles suffisent. Remplacez chaque crochet par une information réelle de votre projet, sans en laisser un seul. Ajoutez la fiche de contexte en début de conversation. Supprimez les contraintes qui ne vous concernent pas (aucune nouvelle bibliothèque, par exemple, n'a de sens que si vous avez déjà choisi vos outils). Enfin, gardez le format de sortie : il vous protège des réponses interminables.
+
+\begin{table}[H]\centering
+\caption{Quel prompt utiliser pour quelle tâche de BoutiqueFacile.}\label{tab:prompts-taches}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Tâche} & \textbf{Prompts}\\
+\midrule
+Valider l'idée et rédiger le cahier & 1, 2\\
+Concevoir l'architecture et les données & 3, 4\\
+Construire les écrans et composants & 5, 6\\
+Brancher et sécuriser les données & 4, 10\\
+Tester et corriger & 8, 9\\
+Publier & 11\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{erreurfrequente}
+Copier un prompt sans le lire. Les modèles de cette bibliothèque contiennent des hypothèses (une pile, une langue, un type d'écran) qui ne sont peut-être pas les vôtres. Relisez, adaptez, puis envoyez.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un bon prompt est un modèle personnalisé, pas un texte copié. Gardez vos versions adaptées dans votre application de notes : c'est votre propre bibliothèque.
+\end{aretenir}
+
+\begin{exercice}
+Choisissez trois prompts de cette bibliothèque et adaptez-les à votre projet. Testez-en un avec votre assistant et notez en trois lignes ce que vous avez dû corriger dans la réponse.
+\end{exercice}
+
+\transition{Avec la méthode, le contexte et ces modèles, vous avez tout pour dialoguer avec l'IA. La partie suivante passe à la construction de l'application.}

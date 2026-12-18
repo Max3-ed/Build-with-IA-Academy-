@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\draw[draw=anthracite,fill=white,rounded corners=8pt,line width=.9pt] (0,0) rectangle (4.6,8.2);
+\fill[terre,rounded corners=0pt] (0.02,7.3) rectangle (4.58,8.18);
+\node[text=white,font=\sffamily\bfseries\small] at (2.3,7.75) {BoutiqueFacile};
+\foreach \x/\n/\p in {0.3/Robe wax/12 000 F, 2.45/Sac en cuir/18 500 F}{
+ \draw[fill=grisdoux,draw=anthracite!30,rounded corners=3pt] (\x,4.4) rectangle (\x+1.85,6.9);
+ \fill[ocre!35] (\x+0.1,5.5) rectangle (\x+1.75,6.8);
+ \node[anchor=west,font=\sffamily\scriptsize\bfseries] at (\x+0.08,5.1) {\n};
+ \node[anchor=west,text=terre,font=\sffamily\scriptsize\bfseries] at (\x+0.08,4.7) {\p};}
+\foreach \x/\n/\p in {0.3/Foulard/3 500 F, 2.45/Chemise/9 000 F}{
+ \draw[fill=grisdoux,draw=anthracite!30,rounded corners=3pt] (\x,1.5) rectangle (\x+1.85,4.0);
+ \fill[olive!30] (\x+0.1,2.6) rectangle (\x+1.75,3.9);
+ \node[anchor=west,font=\sffamily\scriptsize\bfseries] at (\x+0.08,2.2) {\n};
+ \node[anchor=west,text=terre,font=\sffamily\scriptsize\bfseries] at (\x+0.08,1.8) {\p};}
+\draw[fill=terre,draw=none,rounded corners=3pt] (0.3,0.35) rectangle (4.3,1.1);
+\node[text=white,font=\sffamily\bfseries\scriptsize] at (2.3,0.72) {Voir mon panier (2)};
+\end{tikzpicture}

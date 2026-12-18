@@ -1,0 +1,153 @@
+% =====================================================================
+%  Préliminaires (pages 1 à 7) : couverture, mentions, préface,
+%  présentation, mode d'emploi, sommaire
+% =====================================================================
+
+%---------------------------------------------------------------- Page 1 : couverture
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  % bande latérale
+  \fill[terre] (current page.north west) rectangle ([xshift=2.6cm]current page.south west);
+  \fill[ocre] ([xshift=2.6cm]current page.north west) rectangle ([xshift=2.75cm]current page.south west);
+  % identité
+  \node[anchor=north west,text=terre,font=\sffamily\bfseries\small,inner sep=0] at ([xshift=4.4cm,yshift=-2.6cm]current page.north west) {\petitecap{Build with IA Academy}};
+  \node[anchor=north west,text=anthracite!70,font=\sffamily\scriptsize,inner sep=0] at ([xshift=4.4cm,yshift=-3.25cm]current page.north west) {\petitecap{Manuel de formation}};
+  \fill[ocre] ([xshift=4.4cm,yshift=-4.1cm]current page.north west) rectangle ++(2.2cm,0.09cm);
+  % titre
+  \node[anchor=north west,text=anthracite,font=\bfseries\fontsize{48}{52}\selectfont,inner sep=0,align=left] at ([xshift=4.4cm,yshift=-6.2cm]current page.north west) {De l'idée\\[2pt]à l'application};
+  \node[anchor=north west,text=anthracite!80,font=\fontsize{14}{19}\selectfont,inner sep=0,text width=10.2cm] at ([xshift=4.4cm,yshift=-12.2cm]current page.north west) {Maîtriser le développement assisté par l'intelligence artificielle, de la conception au déploiement.};
+  % téléphone : du croquis à l'interface
+  \begin{scope}[shift={([xshift=12.2cm,yshift=-27.0cm]current page.north west)}]
+    \draw[anthracite,line width=1.3pt,rounded corners=7mm] (0,0) rectangle (5.2,9.8);
+    \draw[anthracite!70,line width=0.6pt,rounded corners=1mm] (1.9,9.25) -- (3.3,9.25);
+    % partie croquis (pointillés)
+    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (0.5,7.6) rectangle (4.7,8.7);
+    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (0.5,5.9) rectangle (2.4,7.2);
+    \draw[anthracite!45,dashed,line width=0.6pt,rounded corners=1mm] (2.8,5.9) rectangle (4.7,7.2);
+    % partie interface (pleine)
+    \fill[olive!80,rounded corners=1mm] (0.5,4.4) rectangle (4.7,5.5);
+    \fill[terre,rounded corners=1mm] (0.5,2.7) rectangle (2.4,4.0);
+    \fill[ocre,rounded corners=1mm] (2.8,2.7) rectangle (4.7,4.0);
+    \fill[anthracite,rounded corners=1.5mm] (0.5,0.9) rectangle (4.7,2.1);
+    \node[text=ivoire,font=\sffamily\bfseries\scriptsize] at (2.6,1.5) {Commander};
+  \end{scope}
+  % pied de couverture
+  \fill[terre] ([xshift=4.4cm,yshift=3.3cm]current page.south west) rectangle ++(0.1cm,1.1cm);
+  \node[anchor=south west,text=anthracite,font=\sffamily\bfseries\small,inner sep=0] at ([xshift=4.8cm,yshift=3.75cm]current page.south west) {Édition 2026};
+  \node[anchor=south west,text=anthracite!70,font=\sffamily\scriptsize,inner sep=0] at ([xshift=4.8cm,yshift=3.3cm]current page.south west) {Pensé pour le smartphone, avec des outils accessibles};
+\end{tikzpicture}
+\clearpage
+
+%---------------------------------------------------------------- Page 2 : mentions éditoriales
+\thispagestyle{plain}
+\prelimtitre{Préliminaires}{Mentions éditoriales}
+{\small
+\textbf{De l'idée à l'application}\\
+Maîtriser le développement assisté par l'intelligence artificielle, de la conception au déploiement.\\
+Collection Build with IA Academy. Édition 1.0, décembre 2026.
+
+\vspace{8pt}
+\textbf{Droits.} \copyright{} 2026 Build with IA Academy. Tous droits réservés. Toute reproduction ou diffusion, totale ou partielle, sans l'accord écrit de l'éditeur est interdite, sauf dans les limites prévues par la loi.
+
+\textbf{Marques.} Les noms de produits, de services et d'entreprises cités dans ce manuel (ChatGPT, Claude, GitHub, Vercel, Render, Supabase, Firebase et autres) appartiennent à leurs propriétaires respectifs. Leur mention n'implique aucun partenariat ni aucune affiliation.
+
+\textbf{Exactitude des informations.} Les offres, quotas, conditions d'usage et interfaces des services évoluent. Les informations de ce manuel ont été relevées dans les documentations officielles le 16 décembre 2026. Vérifiez toujours la documentation en vigueur avant de vous engager.
+
+\textbf{Personnages et situations.} Mariam, sa boutique et le projet BoutiqueFacile sont fictifs. Toute ressemblance avec une personne ou une entreprise existante serait fortuite. Les schémas et maquettes sont des illustrations pédagogiques, non des captures officielles des services.
+
+\textbf{Avertissement.} Ce manuel est un support de formation. Il ne constitue ni un conseil juridique, ni un audit de sécurité, ni une garantie de résultat. Une application générée avec l'aide d'une IA n'est pas automatiquement sécurisée ni prête pour un usage professionnel : elle doit être relue, testée et vérifiée.
+
+\vspace{8pt}
+\textbf{Réalisation.} Composition en \LaTeX{} (moteur XeLaTeX ou LuaLaTeX). Polices : TeX Gyre Pagella, TeX Gyre Heros et Latin Modern Mono.}
+\clearpage
+
+%---------------------------------------------------------------- Page 3 : préface
+\thispagestyle{plain}
+\prelimtitre{Préliminaires}{Préface}
+Beaucoup de personnes ont une idée d'application et ne la réalisent jamais. Elles ne manquent ni d'imagination ni de motivation : elles sont persuadées que la programmation leur est fermée. Build with IA Academy est née de la conviction que cette frontière n'est plus aussi infranchissable qu'elle l'a été.
+
+Les assistants d'intelligence artificielle savent désormais écrire, expliquer et corriger du code. Mais ils ne savent ni quel problème mérite d'être résolu, ni pour qui, ni avec quelles priorités, ni à quel moment une version est assez sûre pour être publiée. Ces décisions restent humaines. Celui qui sait formuler un problème, apprendre en avançant et collaborer avec ces outils peut franchir, étape par étape, la distance qui sépare une idée d'un produit utilisable.
+
+Ce manuel ne prétend donc pas que l'IA remplace les compétences humaines. Il enseigne une méthode : observer un besoin réel, le décrire, le découper, demander peu et vérifier beaucoup, enregistrer chaque progrès, tester sur un vrai téléphone, puis publier avec prudence. Il ne promet ni gains faciles ni applications parfaites. Il promet de vous donner des repères solides, des exemples concrets inspirés de situations que nous connaissons, et l'habitude de contrôler ce qu'une machine vous propose.
+
+Il part d'un parti pris : le smartphone est, pour beaucoup, le premier et parfois le seul ordinateur. Chaque tutoriel est donc pensé pour un téléphone Android, avec des services gratuits dans les limites de leurs offres. L'ordinateur est un confort que nous signalons, jamais une condition. Cette approche a ses contraintes, que nous disons franchement.
+
+Nous vous invitons à lire ce livre le téléphone à la main, à reproduire chaque étape et à tenir un journal de vos essais. Les erreurs que vous rencontrerez ne sont pas des échecs : elles sont la matière même de l'apprentissage. Il faut commencer petit, avec les outils accessibles, comprendre la méthode, construire progressivement et améliorer ses compétences à chaque projet.
+
+\vspace{6pt}
+\hfill{\sffamily\bfseries\small\color{terre}L'équipe de Build with IA Academy}
+\clearpage
+
+%---------------------------------------------------------------- Page 4 : présentation
+\thispagestyle{plain}
+\prelimtitre{Préliminaires}{La formation en un coup d'œil}
+\subsection*{Notre philosophie}
+Une personne qui possède une idée, sait expliquer son besoin et apprend à bien guider une IA peut progressivement la transformer en produit numérique. Nous n'enseignons pas seulement à écrire des prompts : nous enseignons à choisir un problème, à le structurer, à construire par petites étapes, à vérifier, à publier et à maintenir. La formation est accessible à qui n'a jamais écrit une ligne de code, sans jamais infantiliser : chaque notion technique est définie à sa première apparition.
+
+\subsection*{Objectifs pédagogiques}
+À la fin du manuel, vous saurez :
+\begin{multicols}{2}
+\begin{itemize}[itemsep=1pt]
+\item identifier un problème réel et en faire une idée d'application ;
+\item définir utilisateurs, fonctionnalités et MVP ;
+\item rédiger un cahier des charges ;
+\item dialoguer efficacement avec une IA ;
+\item générer et comprendre progressivement du code ;
+\item construire une interface adaptée au téléphone ;
+\item créer et connecter une base de données ;
+\item mettre en place l'authentification et les permissions ;
+\item tester, lire les erreurs et corriger ;
+\item utiliser GitHub et déployer sur Vercel ou Render ;
+\item reconnaître les limites de l'IA et sécuriser une application ;
+\item présenter votre produit et le faire évoluer.
+\end{itemize}
+\end{multicols}
+
+\subsection*{À qui s'adresse ce manuel}
+Aux étudiants, entrepreneurs, commerçants, enseignants, porteurs de projets, freelances et personnes en reconversion ; à toute personne qui souhaite créer sa première application ; et à celles et ceux qui ont des idées mais pensent ne pas avoir les compétences techniques nécessaires.
+
+\subsection*{Le fil rouge : BoutiqueFacile}
+Un seul projet traverse tout le livre : l'application d'une petite boutique qui présente ses produits, reçoit des commandes et en suit l'état. Vous la verrez naître d'une simple gêne observée, puis devenir un produit en ligne, étape par étape. Vous pouvez la reproduire telle quelle ou appliquer la méthode à votre propre projet.
+\clearpage
+
+%---------------------------------------------------------------- Page 5 : avant de commencer
+\thispagestyle{plain}
+\prelimtitre{Préliminaires}{Avant de commencer}
+\subsection*{Ce qu'il vous faut}
+\textbf{Matériel :} un smartphone Android, une connexion Internet (stable de préférence) et un navigateur mobile. Un ordinateur est un confort, pas une condition. \textbf{Comptes gratuits :} un assistant IA (par exemple ChatGPT ou Claude), GitHub, Vercel, Render lorsqu'un serveur est nécessaire, et Supabase. Leurs offres gratuites ont des limites et des conditions, présentées au chapitre~\chapref{ch:outils}. Les offres gratuites utilisées ici ne devraient pas exiger de carte bancaire ; si un service en demande une, arrêtez-vous et lisez d'abord ce qui peut être facturé.
+
+\subsection*{Comment utiliser ce manuel}
+Lisez les parties dans l'ordre : chacune s'appuie sur la précédente. La plupart des chapitres suivent le même fil : un problème, des objectifs, une explication, un exemple, un exercice, puis un lien vers la suite. Faites les exercices : c'est là que l'on apprend. Quand une méthode diffère entre téléphone et ordinateur, deux encadrés la distinguent. Dans les prompts, les mots entre crochets sont à remplacer par vos informations.
+
+\begin{table}[H]\centering
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Encadré} & \textbf{À quoi il sert}\\
+\midrule
+\textbf{\color{terre}Objectifs d'apprentissage} & Ce que vous saurez faire à la fin du chapitre\\
+\textbf{\color{olive}À retenir} & L'essentiel, à relire avant d'avancer\\
+\textbf{\color{terre}Erreur fréquente} & Un piège que rencontrent presque tous les débutants\\
+\textbf{\color{ocre!70!anthracite}Exemple concret} & Une situation réaliste qui illustre la notion\\
+\textbf{\color{terre}Attention} & Un risque de sécurité, de coût ou de perte de données\\
+\textbf{\color{olive}Méthode smartphone} & Les gestes à faire depuis Android\\
+\textbf{\color{anthracite!70}Méthode ordinateur} & Les différences et raccourcis sur ordinateur\\
+\textbf{\color{olive}Prompt réutilisable} & Une demande à adapter pour votre assistant\\
+\textbf{\color{olive}Fil rouge} & Où en est BoutiqueFacile\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Trois habitudes à prendre dès maintenant}
+Tenez un journal : date, étape, prompt utilisé, problème, solution. Ne collez jamais de mot de passe ni de clé secrète dans une conversation. Avancez par petites étapes et vérifiez chacune avant de passer à la suivante.
+\clearpage
+
+%---------------------------------------------------------------- Pages 6 et 7 : sommaire
+\thispagestyle{plain}
+\prelimtitre{Préliminaires}{Sommaire}
+\pagestyle{plain}
+\begin{multicols}{2}
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}
+\clearpage
+\pagestyle{fancy}

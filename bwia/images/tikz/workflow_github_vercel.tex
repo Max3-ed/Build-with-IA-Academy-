@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  boite/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=13mm,text width=2.35cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny}]
+\node[boite,fill=terre!12] (a) at (0,0) {\textbf{Assistant IA}\\ génère ou corrige le code};
+\node[boite,fill=ocre!18] (b) at (3.5,0) {\textbf{GitHub}\\ conserve les fichiers et l'historique};
+\node[boite,fill=olive!15] (c) at (7.0,0) {\textbf{Vercel}\\ construit et publie};
+\node[boite] (d) at (10.5,0) {\textbf{Application}\\ adresse publique};
+\node[boite,fill=grisdoux] (s) at (10.5,-2.0) {\textbf{Supabase}\\ données et comptes};
+\draw[fl] (a)--(b) node[midway,above=1pt,num]{1};
+\draw[fl] (b)--(c) node[midway,above=1pt,num]{2};
+\draw[fl] (c)--(d) node[midway,above=1pt,num]{3};
+\draw[fl,dashed] (d)--(s);
+\node[font=\sffamily\scriptsize\itshape,text=anthracite!75,anchor=west] at (-1.2,-1.55) {1 : vous collez le code dans un fichier ; 2 : chaque enregistrement (commit) est détecté ; 3 : l'application est reconstruite.};
+\end{tikzpicture}

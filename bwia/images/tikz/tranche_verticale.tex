@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  couche/.style={draw=anthracite!70,rounded corners=2pt,minimum height=9mm,text width=3.3cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=anthracite},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny}]
+\node[couche,fill=terre!12] (a) at (0,0) {\textbf{Interface}\\ formulaire et panier};
+\node[couche,fill=white] (b) at (4.1,0) {\textbf{Validation}\\ champs contrôlés};
+\node[couche,fill=white] (c) at (8.2,0) {\textbf{Envoi}\\ appel à la base};
+\node[couche,fill=olive!15] (d) at (12.3,0) {\textbf{Règles d'accès}\\ ce qui est autorisé};
+\node[couche,fill=grisdoux] (e) at (12.3,-1.5) {\textbf{Enregistrement}\\ commande et lignes};
+\node[couche,fill=white] (f) at (8.2,-1.5) {\textbf{Réponse}\\ succès ou erreur};
+\node[couche,fill=terre!12] (g) at (4.1,-1.5) {\textbf{Confirmation}\\ « Commande reçue »};
+\draw[fl] (a)--(b); \draw[fl] (b)--(c); \draw[fl] (c)--(d); \draw[fl] (d)--(e); \draw[fl] (e)--(f); \draw[fl] (f)--(g);
+\foreach \x/\n in {a/1,b/2,c/3,d/4,e/5,f/6,g/7}{\node[num] at (\x.north west) {\n};}
+\end{tikzpicture}

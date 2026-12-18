@@ -1,0 +1,53 @@
+% =====================================================================
+%  Chapitre 12 : Donner du contexte à l'IA
+% =====================================================================
+\chapter{Donner du contexte à l'IA}\label{ch:contexte}
+
+L'IA ne voit ni votre écran ni vos fichiers. Tout ce qu'elle sait de votre projet tient dans ce que vous écrivez dans la conversation. Donner du bon contexte, c'est lui permettre de travailler sur \emph{votre} application plutôt que sur une application imaginaire.
+
+\begin{objectifs}
+\begin{itemize}
+\item Lister les six éléments de contexte à fournir selon la situation.
+\item Coller du code et des erreurs de façon lisible, sans divulguer de secret.
+\item Mesurer la bonne quantité de contexte : ni trop peu, ni trop.
+\end{itemize}
+\end{objectifs}
+
+\section{Les six éléments de contexte}
+\begin{description}[leftmargin=0pt,labelindent=0pt,itemsep=3pt,font=\sffamily\bfseries\small\color{terre}]
+\item[Le cahier des charges.] La fiche condensée du chapitre~\chapref{ch:cahier}, en début de conversation : elle fixe le projet et ses limites.
+\item[Les technologies.] Le langage, le cadre de travail, les services (React avec Vite, Supabase, Vercel) et, si possible, leurs versions.
+\item[L'architecture.] En quelques lignes : où est l'interface, où sont les données, qui parle à qui.
+\item[Les fichiers existants.] Collez le contenu des fichiers concernés, avec leur chemin. L'IA ne devine pas ce qui s'y trouve.
+\item[Les erreurs rencontrées.] Le message exact, copié tel quel, avec ce que vous faisiez quand il est apparu.
+\item[Les contraintes techniques.] Appareils visés, absence de bibliothèque supplémentaire, besoins de sécurité.
+\end{description}
+
+\section{Ni trop, ni trop peu}
+Trop peu de contexte pousse l'IA à inventer. Trop de contexte la noie : dans une très longue conversation, elle prend moins bien en compte le début (chapitre~\chapref{ch:ia-generative}). Donnez la fiche de contexte, puis seulement les fichiers directement concernés par la tâche. Si vous démarrez une nouvelle conversation, recommencez par la fiche et le dernier état du code.
+
+\begin{methodemobile}
+Ouvrez le fichier dans l'interface web de GitHub, affichez son contenu, sélectionnez-le entièrement et copiez-le, puis collez-le dans la conversation. Écrivez toujours le chemin du fichier au-dessus du code collé (par exemple \fichier{src/App.jsx}). Pour recopier plusieurs fichiers, procédez un par un.
+\end{methodemobile}
+
+\begin{methodeordi}
+Plusieurs fenêtres côte à côte permettent de copier sans perdre le fil. Un éditeur de code affiche aussi le chemin complet du fichier, ce qui évite les confusions.
+\end{methodeordi}
+
+\begin{attention}
+Ne collez jamais de mot de passe, de clé secrète, de jeton d'accès ni de données personnelles de clients dans une conversation. Remplacez-les par des repères comme \texttt{[CLÉ\_SECRÈTE]}. Une conversation avec un service en ligne n'est pas un endroit privé.
+\end{attention}
+
+\begin{erreurfrequente}
+Décrire le code au lieu de le montrer (« j'ai un fichier qui affiche les produits »). L'IA reconstruira un fichier imaginaire, probablement différent du vôtre. Montrez le fichier.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Fiche de contexte, technologies, architecture, fichiers concernés, message d'erreur exact, contraintes : voilà ce que l'IA ne peut pas deviner. Cachez toujours les secrets.
+\end{aretenir}
+
+\begin{exercice}
+Préparez votre « kit de contexte » dans votre application de notes : la fiche condensée, une description de l'architecture en cinq lignes, et la liste des fichiers prévus. Testez-le dans une nouvelle conversation en posant une question sur le projet : l'IA répond-elle dans le cadre fixé ?
+\end{exercice}
+
+\transition{Le contexte est en place. Reste à savoir comment découper le travail, et comment utiliser concrètement une IA gratuite depuis un téléphone.}

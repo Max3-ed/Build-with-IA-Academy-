@@ -1,0 +1,58 @@
+% =====================================================================
+%  Chapitre 22 : Comprendre les bases de données
+% =====================================================================
+\setpartie{V}{Données, sécurité et fonctionnalités avancées}{ch:bdd}
+\chapter{Comprendre les bases de données}\label{ch:bdd}
+
+Jusqu'ici, les produits de BoutiqueFacile vivent dans le code, et les commandes disparaissent au rechargement de la page. Pour qu'une information survive, il faut la ranger dans une base de données. Ce chapitre explique comment elle est organisée, afin que vous puissiez en parler précisément à l'IA et vérifier ce qu'elle vous propose.
+
+\begin{objectifs}
+\begin{itemize}
+\item Définir table, colonne, ligne, relation, clé primaire et clé étrangère.
+\item Décrire les quatre opérations de base (créer, lire, modifier, supprimer).
+\item Lire le schéma de BoutiqueFacile et en déduire les données à enregistrer.
+\end{itemize}
+\end{objectifs}
+
+\section{Tables, colonnes et lignes}
+Une \terme{table} regroupe des informations de même nature, comme une feuille de calcul consacrée à un seul sujet : la table \fichier{produits} ne contient que des produits. Chaque \terme{colonne} décrit une caractéristique (le nom, le prix, le stock). Chaque \terme{ligne} représente un élément précis, par exemple une robe à 8~000~F~CFA. Chaque colonne a un \terme{type} qui limite ce qu'on peut y écrire : du texte, un entier, une date, une valeur vrai ou faux.
+
+\section{Relier les tables}
+Pourquoi ne pas tout mettre dans une seule table ? Parce qu'une commande peut contenir trois produits différents : il faudrait répéter le nom de la cliente trois fois, avec le risque de l'écrire différemment. On sépare donc les informations et on les relie. La \terme{clé primaire} est la colonne qui identifie chaque ligne de façon unique (généralement un identifiant). La \terme{clé étrangère} est une colonne qui contient l'identifiant d'une ligne d'une autre table : c'est elle qui crée la \terme{relation}. Le \cref{fig:schema-bdd} montre le schéma de BoutiqueFacile.
+
+\begin{figure}[H]\centering
+\input{images/tikz/schema_base_donnees}
+\caption{Les trois tables de BoutiqueFacile et leurs relations. Une quatrième table, \texttt{profils}, apparaît avec l'authentification.}\label{fig:schema-bdd}
+\end{figure}
+
+\section{Les quatre opérations}
+Quel que soit l'outil, on ne fait que quatre choses avec des données : les créer, les lire, les modifier, les supprimer. On les désigne par le sigle \terme{CRUD} (en anglais : \emph{create, read, update, delete}). Le langage des bases de données relationnelles s'appelle \terme{SQL} ; Supabase l'utilise, mais sa bibliothèque permet d'écrire ces opérations en JavaScript, sans écrire de SQL à la main.
+
+\begin{table}[H]\centering
+\caption{Les quatre opérations appliquées à la table \texttt{produits}.}\label{tab:crud}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Opération} & \textbf{En SQL} & \textbf{Avec la bibliothèque JavaScript}\\
+\midrule
+Créer & \texttt{insert into produits ...} & \texttt{supabase.from('produits').insert({...})}\\
+Lire & \texttt{select * from produits} & \texttt{supabase.from('produits').select('*')}\\
+Modifier & \texttt{update produits set ...} & \texttt{supabase.from('produits').update({...}).eq('id', id)}\\
+Supprimer & \texttt{delete from produits ...} & \texttt{supabase.from('produits').delete().eq('id', id)}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{erreurfrequente}
+Stocker des informations de plusieurs natures dans une même colonne (« Robe, 8000, 3 en stock ») ou répéter les mêmes données partout. Une colonne, une information ; une information, un seul endroit.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Des tables thématiques, des colonnes typées, des lignes uniques identifiées par une clé primaire, et des clés étrangères pour les relier. Toute application ne fait que créer, lire, modifier ou supprimer.
+\end{aretenir}
+
+\begin{exercice}
+Pour votre projet, dessinez les tables nécessaires (trois ou quatre), listez cinq colonnes par table avec leur type, et tracez les relations. Vérifiez que chaque table a une clé primaire et qu'aucune information n'est écrite à deux endroits.
+\end{exercice}
+
+\transition{Le schéma est dessiné. Il reste à créer ces tables pour de vrai et à y connecter l'application.}

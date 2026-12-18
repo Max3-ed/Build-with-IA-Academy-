@@ -1,0 +1,193 @@
+% =====================================================================
+%  Chapitre 18 : Générer le frontend
+% =====================================================================
+\chapter{Générer le frontend}\label{ch:frontend}
+
+Le frontend se construit écran par écran. Pour chacun, la méthode est la même : fournir le contexte et la charte, demander un seul fichier, l'ajouter au dépôt, vérifier. Ce chapitre parcourt les sept écrans de BoutiqueFacile, avec les prompts et les résultats attendus. Les données sont d'abord fictives : le branchement à la base vient au chapitre~\chapref{ch:bdd-connexion}.
+
+\begin{objectifs}
+\begin{itemize}
+\item Faire générer, un par un, les écrans d'une application React.
+\item Lire un composant simple et comprendre ce qu'il fait.
+\item Vérifier chaque écran avant de passer au suivant.
+\end{itemize}
+\end{objectifs}
+
+\section{Comprendre un composant React}
+Un \terme{composant} est une fonction qui renvoie un morceau d'interface. Il peut recevoir des informations (les \emph{propriétés}) et mémoriser un état qui évolue, comme le contenu du panier. Quand l'état change, React redessine uniquement ce qui doit l'être. Voici un composant complet, court et lisible : la liste des produits.
+
+\begin{lstlisting}[caption={Fichier \texttt{src/ListeProduits.jsx} : affiche des produits (données fictives).},label={lst:liste}]
+const produits = [
+  { id: 1, nom: 'Robe wax', prix: 12000 },
+  { id: 2, nom: 'Sac en cuir', prix: 18500 },
+]
+
+export default function ListeProduits({ onAjouter }) {
+  return (
+    <ul className="grille">
+      {produits.map((p) => (
+        <li key={p.id} className="carte">
+          <h3>{p.nom}</h3>
+          <p>{p.prix.toLocaleString('fr-FR')} F CFA</p>
+          <button onClick={() => onAjouter(p)}>Ajouter</button>
+        </li>
+      ))}
+    </ul>
+  )
+}
+\end{lstlisting}
+
+Lisons-le : \texttt{produits} est une liste de données ; \texttt{map} transforme chaque produit en une carte ; le bouton appelle une fonction transmise par le parent lorsqu'on le touche. Si vous ne comprenez pas une ligne, demandez à l'IA de l'expliquer avant d'aller plus loin.
+
+\section{Les sept écrans}
+\begin{description}[leftmargin=0pt,labelindent=0pt,itemsep=3pt,font=\sffamily\bfseries\small\color{terre}]
+\item[Page d'accueil.] Présentation de la boutique, accès au catalogue. \emph{Vérifier} : lisible sur 360 pixels de large, sans défilement horizontal.
+\item[Menu.] Quatre entrées au plus : Accueil, Produits, Panier, Connexion. \emph{Vérifier} : chaque entrée est atteignable avec le pouce.
+\item[Liste.] Le composant ci-dessus, avec chargement et liste vide. \emph{Vérifier} : que se passe-t-il s'il n'y a aucun produit ?
+\item[Fiche détaillée.] Photo, description, prix, bouton d'ajout. \emph{Vérifier} : le retour à la liste conserve la position.
+\item[Formulaire de commande.] Nom, téléphone, récapitulatif. \emph{Vérifier} : les champs vides et les numéros incorrects sont refusés avec un message clair.
+\item[Tableau de bord.] Nombre de commandes, chiffre du jour, stock bas. \emph{Vérifier} : les totaux correspondent à la réalité.
+\item[Interface d'administration.] Tableau des produits et des commandes, modification, changement de statut. \emph{Vérifier} : seule l'administratrice y accède (chapitre~\chapref{ch:auth}).
+\end{description}
+
+\begin{promptbox}
+[fiche de contexte] [charte graphique] Crée le composant React \texttt{FormulaireCommande} dans \texttt{src/FormulaireCommande.jsx}. Champs : nom (obligatoire), téléphone (obligatoire, chiffres seulement). Il reçoit en propriété le panier et une fonction \texttt{onEnvoyer}. Affiche un message d'erreur sous chaque champ invalide. Aucune nouvelle bibliothèque. Donne un seul fichier complet, puis trois lignes pour le tester.
+\notepersonnaliser{À personnaliser : champs, règles de validation, nom du composant. Résultat attendu : un fichier à ajouter dans le dossier \fichier{src}, que vous testez avant de continuer.}
+\end{promptbox}
+
+\section{Le panier et le formulaire}
+Deux composants complètent le parcours de la cliente. Le premier affiche le panier et calcule le total ; le second collecte et valide les coordonnées avant l'envoi. Remarquez que la validation affiche un message précis, conformément aux règles d'accessibilité du chapitre~\chapref{ch:interface}.
+
+\begin{lstlisting}[caption={Fichier \texttt{src/Panier.jsx} : affiche les lignes et le total.},label={lst:panier}]
+export default function Panier({ panier, onRetirer }) {
+  const total = panier.reduce((somme, p) => somme + p.prix, 0)
+  if (panier.length === 0) return <p>Votre panier est vide.</p>
+  return (
+    <section>
+      <ul>
+        {panier.map((p, i) => (
+          <li key={i}>
+            {p.nom} : {p.prix.toLocaleString('fr-FR')} F CFA
+            <button onClick={() => onRetirer(i)}>Retirer</button>
+          </li>
+        ))}
+      </ul>
+      <p><strong>Total : {total.toLocaleString('fr-FR')} F CFA</strong></p>
+    </section>
+  )
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Fichier \texttt{src/FormulaireCommande.jsx} : valide le nom et le téléphone.},label={lst:formulaire}]
+import { useState } from 'react'
+
+export default function FormulaireCommande({ onEnvoyer }) {
+  const [nom, setNom] = useState('')
+  const [tel, setTel] = useState('')
+  const [erreur, setErreur] = useState('')
+
+  const valider = (e) => {
+    e.preventDefault()
+    if (!nom.trim()) return setErreur('Indiquez votre nom.')
+    if (!/^[0-9]{8,15}$/.test(tel)) return setErreur('Telephone : 8 a 15 chiffres.')
+    setErreur('')
+    onEnvoyer({ nom: nom.trim(), telephone: tel })
+  }
+
+  return (
+    <form onSubmit={valider}>
+      <input value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Nom" />
+      <input value={tel} onChange={(e) => setTel(e.target.value)} placeholder="Telephone" inputMode="numeric" />
+      {erreur && <p role="alert">{erreur}</p>}
+      <button type="submit">Envoyer la commande</button>
+    </form>
+  )
+}
+\end{lstlisting}
+
+Ces validations côté interface améliorent le confort, mais elles ne protègent rien : n'importe qui peut contourner l'interface. Les contrôles qui comptent se font côté serveur et dans la base (chapitre~\chapref{ch:securite}).
+
+\section{Le fichier central}
+Le fichier \fichier{src/App.jsx} assemble les écrans et mémorise le panier. Au début, il peut se contenter de gérer une variable qui indique l'écran affiché.
+
+\begin{lstlisting}[caption={Fichier \texttt{src/App.jsx} (extrait) : un état pour l'écran et un autre pour le panier.},label={lst:app}]
+import { useState } from 'react'
+import ListeProduits from './ListeProduits.jsx'
+
+export default function App() {
+  const [ecran, setEcran] = useState('produits')
+  const [panier, setPanier] = useState([])
+
+  const ajouter = (produit) => setPanier([...panier, produit])
+
+  return (
+    <main>
+      <nav>
+        <button onClick={() => setEcran('produits')}>Produits</button>
+        <button onClick={() => setEcran('panier')}>Panier ({panier.length})</button>
+      </nav>
+      {ecran === 'produits' && <ListeProduits onAjouter={ajouter} />}
+    </main>
+  )
+}
+\end{lstlisting}
+
+\section{Le tableau de bord et l'administration}
+L'espace administrateur sert à trois choses : voir ce qui demande une action, suivre l'activité, tenir le catalogue. Le tableau de bord de la version 1 se limite à trois indicateurs : les commandes à traiter, le chiffre du jour et les produits dont le stock est bas. Ils se calculent à partir des listes de commandes et de produits, avec quelques lignes.
+
+\begin{lstlisting}[caption={Calcul des indicateurs du tableau de bord (extrait).},label={lst:dashboard}]
+const aujourdhui = new Date().toISOString().slice(0, 10)
+
+const aTraiter = commandes.filter((c) => c.statut === 'nouvelle').length
+const chiffreDuJour = commandes
+  .filter((c) => c.date === aujourdhui && c.statut !== 'annulee')
+  .reduce((somme, c) => somme + c.total, 0)
+const stockBas = produits.filter((p) => p.stock <= 3)
+\end{lstlisting}
+
+Une commande passe par plusieurs statuts. Les définir dès maintenant évite les ambiguïtés plus tard, quand l'IA devra écrire les règles qui les gèrent.
+
+\begin{table}[H]\centering
+\caption{Les statuts d'une commande de BoutiqueFacile.}\label{tab:statuts}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Statut} & \textbf{Signification} & \textbf{Modifié par}\\
+\midrule
+nouvelle & Commande reçue, rien de vérifié & Créée par la cliente\\
+payee & Paiement confirmé par la gérante & Administratrice\\
+preparee & Articles réunis, prêts à remettre & Administratrice\\
+remise & Commande remise à la cliente & Administratrice\\
+annulee & Commande annulée & Administratrice\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Attention aux dates : une date calculée avec l'heure universelle peut différer de la date locale en fin de journée. Pour une boutique, vérifiez que « aujourd'hui » correspond bien à la journée de la gérante, et demandez à l'IA d'en tenir compte.
+
+\begin{figure}[H]\centering
+\input{images/tikz/maquette_admin}
+\caption{Maquette fictive de l'espace administrateur : trois indicateurs, puis la liste des commandes avec leur statut.}\label{fig:maquette-admin}
+\end{figure}
+
+\begin{promptbox}
+[fiche de contexte] [charte graphique] Crée le composant \texttt{src/TableauDeBord.jsx}. Il reçoit les listes \texttt{commandes} et \texttt{produits} en propriétés et affiche trois indicateurs : commandes à statut « nouvelle », chiffre du jour (hors commandes annulées), nombre de produits dont le stock est inférieur ou égal à 3. Prévois l'état vide et un affichage lisible sur 360 pixels. Un seul fichier complet, puis trois lignes pour tester avec des données fictives.
+\notepersonnaliser{À personnaliser : les indicateurs et le seuil de stock. Résultat attendu : un tableau de bord que vous testez avec des données inventées avant de le brancher à la base.}
+\end{promptbox}
+
+\section{La fiche détaillée d'un produit}
+La fiche montre un produit en détail : photo, description, prix, disponibilité et bouton d'ajout. Sur téléphone, elle doit s'ouvrir vite et conserver la position de la liste au retour. Demandez-la comme les autres : un fichier \fichier{src/FicheProduit.jsx}, recevant le produit en propriété, avec un état « rupture de stock » lorsque la quantité vaut zéro. Cet état est fréquemment oublié : une cliente qui commande un article indisponible est une cliente déçue.
+
+\begin{erreurfrequente}
+Demander tous les écrans d'un coup. L'IA produit alors des fichiers qui ne s'emboîtent pas (noms différents, données dupliquées). Écran par écran, avec vérification entre chaque : c'est plus lent en apparence et bien plus rapide en réalité.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un écran, un fichier, un test. Montrez le fichier central à l'IA chaque fois que vous ajoutez un écran, pour qu'elle respecte les noms et la structure existants.
+\end{aretenir}
+
+\begin{exercice}
+Générez le composant de liste pour votre projet avec trois produits fictifs, ajoutez-le au dépôt puis modifiez \fichier{App.jsx}. Testez trois cas : liste normale, liste vide (supprimez les données), très long nom de produit. Notez ce qui casse et demandez une correction ciblée (chapitre~\chapref{ch:corriger}).
+\end{exercice}
+
+\transition{Les écrans sont prêts à recevoir des données réelles. Pour comprendre d'où elles viennent, passons du côté du backend.}

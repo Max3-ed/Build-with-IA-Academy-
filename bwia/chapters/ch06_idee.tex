@@ -1,0 +1,62 @@
+% =====================================================================
+%  Chapitre 6 : Transformer un problème en idée d'application
+% =====================================================================
+\chapter{Transformer un problème en idée d'application}\label{ch:idee}
+
+Un problème bien posé ne réclame pas forcément une application. Parfois, un formulaire partagé ou un tableau suffit. Ce chapitre apprend à vérifier qu'une solution numérique est justifiée, puis à la résumer en une phrase claire qui servira de boussole pour tout le projet.
+
+\begin{objectifs}
+\begin{itemize}
+\item Décider si une application est la bonne réponse à un problème donné.
+\item Passer d'un énoncé de problème à une idée d'application en une phrase.
+\item Comparer l'avant et l'après pour vérifier que l'idée apporte un vrai changement.
+\end{itemize}
+\end{objectifs}
+
+\section{Une application est-elle nécessaire ?}
+Quatre questions aident à trancher. Plusieurs personnes doivent-elles lire ou modifier les mêmes informations ? Les données doivent-elles survivre dans le temps et être retrouvées facilement ? Le problème se répète-t-il souvent ? Les informations doivent-elles être accessibles à distance, depuis un téléphone ? Si la réponse est « non » partout, une feuille de calcul partagée est probablement plus sage. Si deux ou trois réponses sont « oui », une application mérite d'être envisagée.
+
+Cette honnêteté a un intérêt pratique : une application demande de la conception, des tests, une maintenance et parfois des coûts. Il vaut mieux le savoir avant de commencer.
+
+\section{La phrase d'idée}
+Une fois la décision prise, résumez l'idée en une seule phrase : \emph{une application [type] qui permet à [utilisateur] de [action principale] afin de [bénéfice].} Cette phrase doit être assez précise pour être contredite. Si elle est impossible à contredire, elle est trop vague.
+
+\begin{table}[H]\centering
+\caption{Du problème à l'idée : trois exemples avant et après.}\label{tab:avant-apres}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Contexte} & \textbf{Avant (le problème)} & \textbf{Après (l'idée)}\\
+\midrule
+Boutique & Commandes perdues dans les messages & Une application web qui permet à la gérante d'enregistrer et de suivre chaque commande\\
+École & Inscriptions recopiées sur plusieurs listes & Une application qui permet à l'administration de saisir une fois chaque élève et d'éditer les listes\\
+Association & Cotisations dans des carnets séparés & Une application qui permet à la trésorière de suivre les paiements de chaque membre\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{filrouge}
+L'idée de Mariam tient en une phrase : \emph{une application web qui permet à une petite boutique de présenter ses produits, de recevoir des commandes sur son téléphone et d'en suivre l'état, afin de ne plus rien perdre.} Elle a un nom : \textbf{BoutiqueFacile}. Remarquez ce qu'elle ne contient pas : ni paiement en ligne, ni livraison, ni application mobile installable. Ces idées pourront venir plus tard.
+\end{filrouge}
+
+\section{Tester l'idée avant de la construire}
+Parlez-en à deux ou trois personnes qui connaissent le problème, sans vendre l'idée : montrez-leur un croquis sur papier et demandez-leur ce qu'elles feraient avec. Leurs hésitations sont plus utiles que leurs compliments. Vous pouvez aussi demander à une IA de jouer l'avocat du diable, à condition de vous rappeler qu'elle n'a pas rencontré vos futurs utilisateurs.
+
+\begin{erreurfrequente}
+Tomber amoureux de sa solution. Quand une idée est belle, on n'écoute plus les objections. Si personne autour de vous ne se reconnaît dans le problème, l'idée n'est pas encore prête.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Une application se justifie par des données partagées, durables, souvent utilisées et accessibles à distance. Une phrase d'idée précise, qui exclut explicitement certaines choses, vaut mieux qu'une longue liste de souhaits.
+\end{aretenir}
+
+\begin{exercice}
+Reprenez l'énoncé de problème de l'exercice précédent. (1) Répondez aux quatre questions de la section 6.1 et concluez : application ou feuille de calcul ? (2) Écrivez votre phrase d'idée. (3) Montrez-la à deux personnes et notez leurs réactions en trois lignes.
+\end{exercice}
+
+\begin{promptbox}
+Voici mon idée d'application : [phrase d'idée]. Joue le rôle d'un contradicteur bienveillant. Donne-moi les cinq objections les plus sérieuses, et pour chacune une question que je dois poser à de vrais utilisateurs. Ne propose pas de solution technique.
+\notepersonnaliser{À personnaliser : votre phrase d'idée. Résultat attendu : une liste d'objections à vérifier sur le terrain, pas des certitudes.}
+\end{promptbox}
+
+\transition{L'idée est claire. Pour la rendre concrète, il faut maintenant savoir qui va se servir de l'application, et ce que chacun aura le droit de faire.}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  boite/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=13mm,text width=2.45cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=anthracite}]
+\node[boite] (a) {\textbf{1. Instruction}\\ « Rédige un message pour une cliente »};
+\node[boite,right=4mm of a] (b) {\textbf{2. Découpage}\\ le texte est coupé en petits morceaux, les jetons};
+\node[boite,right=4mm of b] (c) {\textbf{3. Estimation}\\ le modèle calcule les suites les plus probables};
+\node[boite,right=4mm of c,fill=terre!12] (d) {\textbf{4. Choix}\\ un jeton est retenu et ajouté au texte};
+\node[boite,right=4mm of d,fill=olive!15] (e) {\textbf{5. Réponse}\\ affichée quand le texte est terminé};
+\draw[fl] (a)--(b); \draw[fl] (b)--(c); \draw[fl] (c)--(d); \draw[fl] (d)--(e);
+\draw[fl,dashed,color=terre] (d.south) -- ++(0,-6mm) -| (c.south);
+\node[color=terre,font=\sffamily\scriptsize\itshape] at ($(c.south)!0.5!(d.south)+(0,-8.5mm)$) {on recommence avec le texte allongé};
+\end{tikzpicture}

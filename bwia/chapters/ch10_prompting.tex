@@ -1,0 +1,29 @@
+% =====================================================================
+%  Chapitre 10 : Comprendre le prompting
+% =====================================================================
+\setpartie{III}{Maîtriser l'art du prompting}{ch:prompting}
+\chapter{Comprendre le prompting}\label{ch:prompting}
+
+Un \terme{prompt} est l'instruction que vous écrivez à une IA. Le mot fait penser à une formule magique, alors qu'il s'agit simplement d'une \emph{demande bien posée}. La qualité de ce que vous recevez dépend largement de la qualité de ce que vous donnez.
+
+\begin{objectifs}
+\begin{itemize}
+\item Expliquer pourquoi deux demandes proches donnent des résultats très différents.
+\item Retenir les trois principes d'un bon prompt : clarté, contexte, contrôle.
+\end{itemize}
+\end{objectifs}
+
+\section{Pourquoi la formulation change tout}
+Un modèle de langage complète ce que vous lui donnez (chapitre~\chapref{ch:ia-generative}). Si votre demande est floue, il comble les vides avec les hypothèses les plus courantes, qui ne sont pas forcément les vôtres. Comparez : « fais une page de produits » et « crée une page React qui affiche une liste de produits (nom, prix en F CFA, photo) lue dans une table Supabase nommée \fichier{produits}, lisible sur un écran de 360 pixels ».
+
+La première demande donne une page décorative. La seconde donne une page branchée sur vos données. Trois principes expliquent la différence : la \emph{clarté} (dire exactement ce que l'on veut), le \emph{contexte} (dire dans quel projet, avec quels outils) et le \emph{contrôle} (dire comment on vérifiera le résultat).
+
+\begin{aretenir}
+Un prompt n'est pas une formule magique : c'est une demande précise, contextualisée et vérifiable. Les chapitres suivants détaillent chaque composante.
+\end{aretenir}
+
+\begin{exercice}
+Prenez une demande que vous avez déjà faite à une IA. Réécrivez-la en ajoutant une information de clarté, une de contexte et une de contrôle. Comparez les deux réponses obtenues.
+\end{exercice}
+
+\transition{Voyons maintenant, composante par composante, comment construire un prompt efficace.}

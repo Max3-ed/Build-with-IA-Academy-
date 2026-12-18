@@ -1,0 +1,128 @@
+% =====================================================================
+%  Chapitre 23 : Connecter une base de données
+% =====================================================================
+\chapter{Connecter une base de données}\label{ch:bdd-connexion}
+
+Une base de données n'est utile que si l'application sait lui parler. Cela demande trois gestes : créer le projet et les tables, récupérer les informations de connexion, puis les donner à l'application sans jamais les exposer. Nous utilisons Supabase, et nous présentons Firebase comme alternative. Tout se fait depuis le navigateur du téléphone.
+
+\begin{objectifs}
+\begin{itemize}
+\item Créer un projet Supabase et ses tables depuis un navigateur mobile.
+\item Distinguer la clé publique de la clé secrète, et protéger cette dernière.
+\item Connecter l'interface et tester une lecture et une écriture.
+\end{itemize}
+\end{objectifs}
+
+\section{Créer le projet et les tables}
+Ouvrez le site de Supabase dans le navigateur, créez un compte puis un nouveau projet. Vous devrez choisir un nom, une région (prenez la plus proche de vos utilisateurs) et un mot de passe de base de données : notez-le dans un endroit sûr, il ne doit jamais apparaître dans un prompt ni dans votre dépôt. Les libellés exacts du tableau de bord évoluent ; cherchez les entrées \bouton{SQL Editor} et \bouton{Table Editor} dans le menu.
+
+La méthode la plus fiable sur téléphone est d'écrire le schéma en SQL, car un seul texte se copie-colle d'un coup. Demandez-le à l'IA à partir de votre schéma du chapitre~\chapref{ch:bdd}, relisez-le, puis exécutez-le dans l'éditeur SQL. Voici celui de BoutiqueFacile.
+
+\begin{lstlisting}[language=SQL,caption={Création des tables de BoutiqueFacile (à coller dans l'éditeur SQL).},label={lst:sql}]
+create table produits (
+  id uuid primary key default gen_random_uuid(),
+  nom text not null,
+  description text,
+  prix_fcfa integer not null check (prix_fcfa >= 0),
+  stock integer not null default 0 check (stock >= 0),
+  actif boolean not null default true,
+  cree_le timestamptz not null default now()
+);
+create table commandes (
+  id uuid primary key,
+  client_nom text not null,
+  client_telephone text not null,
+  total_fcfa integer not null check (total_fcfa >= 0),
+  statut text not null default 'nouvelle'
+    check (statut in ('nouvelle','payee','livree','annulee')),
+  cree_le timestamptz not null default now()
+);
+create table lignes_commande (
+  id uuid primary key default gen_random_uuid(),
+  commande_id uuid not null references commandes(id) on delete cascade,
+  produit_id uuid not null references produits(id),
+  quantite integer not null check (quantite > 0),
+  prix_unitaire_fcfa integer not null check (prix_unitaire_fcfa >= 0)
+);
+\end{lstlisting}
+
+Remarquez les contraintes \texttt{check} : elles interdisent un prix négatif ou une quantité nulle, \emph{même si l'interface se trompe}. C'est une première protection, côté base.
+
+\section{Deux clés, deux niveaux de confiance}
+Chaque projet Supabase fournit des clés d'accès, que l'on trouve dans les réglages, rubrique des clés d'API. Retenez l'essentiel : la \terme{clé publique} (dite \emph{publishable}) est faite pour être placée dans une application visible par tous, car elle n'ouvre que ce que les règles d'accès de la base autorisent. La \terme{clé secrète} contourne ces règles : elle ne doit \emph{jamais} quitter un serveur que vous contrôlez, ni apparaître dans le navigateur, le dépôt GitHub ou un prompt. D'anciennes clés nommées \texttt{anon} et \texttt{service\_role} existent encore sur les projets plus anciens ; Supabase prévoit de les retirer au profit des nouvelles clés.
+
+\begin{attention}
+Dans une application React, toute variable dont le nom commence par \texttt{VITE\_} est copiée dans le code envoyé au navigateur : n'importe qui peut la lire. Seules l'adresse du projet et la clé publique y ont leur place.
+\end{attention}
+
+\section{Connecter l'interface}
+Les deux valeurs (adresse du projet et clé publique) se déposent dans des variables d'environnement (chapitre~\chapref{ch:fichiers}). Le fichier suivant crée le \emph{client} que toute l'application utilisera.
+
+\begin{lstlisting}[language=JavaScript,caption={Fichier \texttt{src/supabaseClient.js}.},label={lst:client}]
+import { createClient } from '@supabase/supabase-js'
+
+export const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+)
+\end{lstlisting}
+
+Pour tester une lecture, ajoutez quelques produits dans l'éditeur de tables, puis demandez à l'application de les afficher avec \texttt{supabase.from('produits').select('*')}. Pour tester une écriture, utilisez le formulaire de commande du chapitre~\chapref{ch:fonctionnalites-principales}, puis vérifiez que la ligne apparaît dans la table. Si rien ne s'affiche, ce n'est généralement pas un défaut du code : au départ, aucune règle n'autorise la lecture, et la base répond par une liste vide ou une erreur de permission. C'est le comportement attendu tant que les règles du chapitre~\chapref{ch:securite} ne sont pas écrites.
+
+\begin{methodemobile}
+Gardez deux onglets ouverts : le tableau de bord Supabase et l'assistant. Copiez le texte d'erreur par appui long, sans la clé ni l'adresse complète du projet, puis collez-le dans votre message.
+\end{methodemobile}
+\begin{methodeordi}
+Un second écran facilite le va-et-vient entre l'éditeur SQL, l'éditeur de code et l'assistant. Le résultat est identique.
+\end{methodeordi}
+
+\section{Stocker les images avec Cloudinary}
+Les photos de produits ne se rangent pas dans la base : elles sont lourdes. On les confie à un service de médias comme \textbf{Cloudinary}, qui les stocke et fournit une adresse web pour chacune. La base ne garde que cette adresse. Pour BoutiqueFacile, on ajoute une colonne à la table des produits :
+
+\begin{lstlisting}[language=SQL,caption={Une colonne pour l'adresse de l'image.},label={lst:image}]
+alter table produits add column image_url text;
+\end{lstlisting}
+
+\textbf{Mise en place depuis le téléphone.} Créez un compte gratuit (Cloudinary indique qu'aucune carte bancaire n'est demandée pour l'offre gratuite, limitée par des crédits mensuels à surveiller dans votre tableau de bord). Notez le \emph{nom du cloud}, qui est public. Dans les réglages d'envoi, créez un \terme{préréglage d'envoi non signé} (unsigned upload preset) : il autorise l'envoi direct depuis le navigateur. Limitez-le, dans ses options, aux formats d'image et à une taille raisonnable. Déclarez le nom du cloud et celui du préréglage comme variables d'environnement \texttt{VITE\_CLOUDINARY\_CLOUD\_NAME} et \texttt{VITE\_CLOUDINARY\_UPLOAD\_PRESET}. Ajoutez enfin le script du widget dans \texttt{index.html} : \texttt{https://upload-widget.cloudinary.com/latest/global/all.js}.
+
+\begin{lstlisting}[language=JavaScript,caption={Bouton d'envoi d'image dans l'espace administrateur.},label={lst:cloudinary}]
+function choisirImage(onUrl) {
+  const widget = window.cloudinary.createUploadWidget(
+    {
+      cloudName: import.meta.env.VITE_CLOUDINARY_CLOUD_NAME,
+      uploadPreset: import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET,
+      sources: ['local', 'camera'],
+      multiple: false,
+    },
+    (error, result) => {
+      if (!error && result.event === 'success') onUrl(result.info.secure_url)
+    }
+  )
+  widget.open()
+}
+\end{lstlisting}
+
+Quand l'envoi réussit, l'adresse reçue est enregistrée dans \texttt{image\_url} avec le produit. Sur téléphone, la source \texttt{camera} permet de photographier directement l'article.
+
+\begin{attention}
+Un envoi non signé est moins sûr : n'importe qui peut lire le nom du cloud et le préréglage dans le code de la page, puis envoyer des fichiers indésirables. Réduisez le risque en limitant le préréglage, en n'affichant le bouton que dans l'espace administrateur et en surveillant l'usage. Le \emph{secret d'API} de Cloudinary ne doit jamais apparaître dans l'interface : il resterait réservé à un serveur, comme la clé secrète de Supabase.
+\end{attention}
+
+Cloudinary n'est pas obligatoire. Supabase propose aussi un stockage de fichiers, qui évite un compte de plus ; Cloudinary se justifie surtout par la gestion et la livraison des images.
+
+\section{Alternative : Firebase}
+Firebase, de Google, remplit le même rôle avec une approche différente : les données sont organisées en \emph{collections} de \emph{documents} plutôt qu'en tables reliées (base Firestore). Le plan gratuit ne demande aucun moyen de paiement, mais certains produits, comme le stockage de fichiers ou les fonctions serveur, exigent un compte de facturation. Pour un projet à données très liées comme BoutiqueFacile, le modèle en tables est plus naturel ; pour des données simples et très variables, Firestore convient bien. Ne mélangez pas les deux dans le même projet.
+
+\begin{erreurfrequente}
+Coller dans un prompt le fichier \fichier{.env} « pour que l'IA comprenne ». Même un message privé n'est pas un coffre-fort. Décrivez les noms des variables, jamais leurs valeurs.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Projet et tables créés depuis le téléphone, clé publique dans l'application, clé secrète nulle part côté client, contraintes dans la base. Une lecture ou une écriture qui échoue au début signale presque toujours des règles d'accès manquantes, pas un bug.
+\end{aretenir}
+
+\begin{exercice}
+Créez un projet Supabase de test, exécutez le schéma de votre projet, ajoutez trois lignes à la main, puis affichez-les dans l'application. Notez dans votre fiche projet le nom des variables d'environnement utilisées, sans leur valeur.
+\end{exercice}
+
+\transition{Les données sont connectées, mais tout le monde peut encore tout lire ou tout écrire. Qui a le droit de faire quoi ? C'est le rôle de l'authentification.}

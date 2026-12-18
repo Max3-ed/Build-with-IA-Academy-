@@ -1,0 +1,82 @@
+% =====================================================================
+%  Chapitre 1 : Comprendre l'intelligence artificielle générative
+% =====================================================================
+\setpartie{I}{Comprendre le développement assisté par l'IA}{ch:ia-generative}
+\chapter{Comprendre l'intelligence artificielle générative}\label{ch:ia-generative}
+
+Mariam tient une boutique de vêtements et d'accessoires à Parakou. Elle note ses commandes dans un cahier, confirme les paiements par message et retrouve parfois deux clientes qui ont réservé le même article. Un cousin lui explique qu'une intelligence artificielle peut « fabriquer une application » pour mettre de l'ordre dans tout cela. Elle essaie. En quelques secondes, elle obtient une jolie page d'accueil. Mais quand elle touche le bouton \bouton{Commander}, rien ne se passe, et les commandes saisies disparaissent dès qu'elle recharge la page.
+
+Mariam est un personnage fictif, et sa boutique, \emph{BoutiqueFacile}, nous accompagnera jusqu'à la dernière page de ce manuel. Ce qu'elle vient de vivre n'est pas une panne : c'est un malentendu sur la nature de l'outil. Avant d'apprendre à le guider, il faut comprendre ce que l'on a en face de soi.
+
+\begin{objectifs}
+\begin{itemize}
+\item Expliquer avec vos propres mots ce qu'est une IA générative et un modèle de langage.
+\item Comprendre pourquoi une IA peut écrire du code, et pourquoi ce code peut être faux.
+\item Reconnaître les situations dans lesquelles une réponse doit être vérifiée avant d'être utilisée.
+\end{itemize}
+\end{objectifs}
+
+\section{L'intelligence artificielle : un programme qui a appris des régularités}
+On appelle \terme{intelligence artificielle} (IA) un ensemble de techniques qui permettent à un programme d'accomplir des tâches demandant habituellement de l'intelligence humaine : reconnaître une voix, traduire un texte, repérer un message indésirable, recommander une vidéo. Il ne s'agit ni d'une personne ni d'un esprit, mais de programmes qui ont \emph{appris} des régularités à partir d'un très grand nombre d'exemples.
+
+Vous en utilisez déjà : la dictée vocale de votre téléphone, le filtre qui range les courriels indésirables, la suggestion de mots au clavier. Ces systèmes reconnaissent ou classent. C'est ce qui les distingue de ceux qui nous intéressent ici.
+
+\section{L'IA générative : produire plutôt que classer}
+Une \terme{IA générative} produit un contenu nouveau (texte, image, son, code) à partir d'une instruction écrite en langage courant. Cette instruction s'appelle un \terme{prompt}. Un filtre antispam répond à la question « ce message est-il indésirable ? » ; une IA générative répond à la demande « rédige une réponse polie à cette cliente ». La première tranche, la seconde crée.
+
+\section{Le modèle de langage : prédire la suite la plus probable}
+Les assistants comme ChatGPT ou Claude reposent sur un \terme{modèle de langage}. Un modèle de langage est un programme entraîné sur d'immenses quantités de textes pour estimer, à partir d'un début de phrase, quelle suite est la plus probable. Vous connaissez le principe : la suggestion de mots de votre clavier fait la même chose, mais en regardant deux ou trois mots. Un modèle de langage, lui, tient compte de pages entières.
+
+Concrètement, le texte est découpé en petits morceaux appelés \terme{jetons} (des mots ou des fragments de mots). Le modèle ne rédige pas une réponse d'un seul bloc : il choisit un jeton, l'ajoute, puis recommence en tenant compte de tout ce qui précède (\cref{fig:modele-langage}).
+
+\begin{figure}[H]\centering
+\input{images/tikz/modele_langage}
+\caption{Une réponse est construite jeton après jeton, chaque choix dépendant de ce qui précède.}\label{fig:modele-langage}
+\end{figure}
+
+Une conséquence importante en découle. Le modèle cherche un texte \emph{plausible}, c'est-à-dire cohérent avec ce qu'il a appris. Il ne consulte pas une base de faits vérifiés. Pendant une conversation, il n'apprend d'ailleurs rien de durable : il se sert de ce qui est écrit dans l'échange (certains services ajoutent une fonction de mémoire distincte, mais le principe reste le même).
+
+\section{L'assistant conversationnel : un modèle dans une interface}
+Un \terme{assistant conversationnel} est un modèle de langage placé dans une interface de discussion, avec des consignes de fonctionnement et l'historique de votre échange. Tout ce que le modèle peut prendre en compte à un instant donné (vos messages, ses réponses, les textes que vous collez) forme la \terme{fenêtre de contexte}. Elle est limitée : dans une très longue conversation, le début finit par être mal pris en compte. Nous verrons au chapitre~\chapref{ch:methode} pourquoi cela impose de travailler par petites étapes.
+
+\section{Pourquoi une IA sait écrire du code}
+Le code est un langage comme un autre, mais beaucoup plus régulier : des règles strictes, des motifs qui reviennent (un formulaire de connexion, une liste de produits, un tableau de bord) et énormément d'exemples et de documentation accessibles. Le modèle a rencontré ces motifs pendant son entraînement et sait les reproduire, les adapter et les expliquer.
+
+Mais écrire un code qui \emph{a l'air} juste n'est pas écrire un code qui \emph{fonctionne dans votre projet}. Le modèle ne voit ni vos fichiers ni vos réglages, sauf si vous les lui montrez.
+
+\section{Ce que l'IA ne garantit pas}
+\begin{description}[leftmargin=0pt,labelindent=0pt,itemsep=3pt,font=\sffamily\bfseries\small\color{terre}]
+\item[L'exactitude.] Un modèle peut affirmer avec assurance une chose fausse : une fonction qui n'existe pas, un bouton absent de l'interface d'un service, une option imaginaire. On parle d'\terme{hallucination}.
+\item[L'actualité.] Ses connaissances s'arrêtent à une date. Les outils, leurs versions et leurs écrans changent vite : un conseil juste il y a deux ans peut ne plus l'être.
+\item[La connaissance de votre situation.] Sans contexte, il complète par des hypothèses raisonnables, qui ne sont pas les vôtres.
+\item[La responsabilité.] La sécurité, la protection des données de vos clients et le bon fonctionnement restent de votre ressort. L'IA ne répond de rien.
+\end{description}
+
+\begin{erreurfrequente}
+Croire une réponse parce qu'elle est bien rédigée. La fluidité d'un texte n'est pas une preuve : une réponse fausse peut être aussi claire et aussi assurée qu'une réponse juste.
+\end{erreurfrequente}
+
+\section{Cas pratique : pourquoi la page de Mariam ne fonctionne pas}
+La demande de Mariam tenait en une ligne : « crée une application de gestion pour ma boutique ». Dans un cas comme celui-ci, le code produit se contente le plus souvent d'afficher une belle interface alimentée par des données écrites dans le code lui-même. Rien n'est envoyé à un serveur, aucune base de données n'existe : au rechargement de la page, tout repart de zéro.
+
+Le modèle n'a pas échoué. Il a répondu à la demande telle qu'il pouvait la comprendre. Les décisions essentielles manquaient : où ranger les commandes, qui peut les consulter, comment un paiement est confirmé. Ces décisions sont humaines, et c'est le travail des chapitres suivants.
+
+\begin{aretenir}
+\begin{itemize}
+\item Une IA générative produit des contenus plausibles, pas des contenus garantis.
+\item Un modèle de langage prédit la suite d'un texte, jeton après jeton.
+\item Le code généré doit toujours être lu, testé et compris avant d'être utilisé.
+\item Plus votre demande est précise et contextualisée, moins l'IA a besoin de deviner.
+\end{itemize}
+\end{aretenir}
+
+\begin{exercice}
+Testez la fiabilité de votre assistant, sans rien installer. (1) Demandez : « Explique en trois phrases ce qu'est une API, comme à une commerçante de marché. » (2) Posez exactement la même question une seconde fois et notez deux différences entre les réponses. (3) Demandez les étapes pour publier un site avec un service de votre choix, puis comparez-les à la documentation officielle de ce service (liens en annexe~D) et relevez chaque écart. (4) Écrivez une règle personnelle de vérification en une phrase.
+\end{exercice}
+
+\begin{promptbox}
+Avant de répondre à ma demande, indique : ce que tu sais avec certitude, ce que tu supposes, et ce que tu ignores. Si ta réponse dépend d'une version d'outil ou d'une interface récente, signale-le et dis-moi dans quelle documentation officielle vérifier.
+\notepersonnaliser{À personnaliser : ajoutez votre demande après ce texte. Résultat attendu : une réponse qui sépare faits et hypothèses. Cela aide à vérifier, sans rien garantir.}
+\end{promptbox}
+
+\transition{Nous savons maintenant ce qu'est un assistant. Voyons à présent les autres outils qui l'entourent, et le rôle exact de chacun.}

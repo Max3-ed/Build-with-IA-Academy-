@@ -1,0 +1,70 @@
+% =====================================================================
+%  Chapitre 21 : Comprendre et organiser les fichiers
+% =====================================================================
+\chapter{Comprendre et organiser les fichiers}\label{ch:fichiers}
+
+Le dépôt de BoutiqueFacile compte désormais plus de dix fichiers. Savoir lequel fait quoi est indispensable pour guider l'IA, corriger une erreur ou résister à la tentation de « tout supprimer pour repartir de zéro ». Ce chapitre donne la carte du dépôt.
+
+\begin{objectifs}
+\begin{itemize}
+\item Reconnaître les dossiers, fichiers de code, de configuration et de dépendances.
+\item Comprendre les variables d'environnement et la différence entre variable publique et secrète.
+\item Appliquer une règle simple avant de modifier un fichier.
+\end{itemize}
+\end{objectifs}
+
+\section{L'arborescence d'un projet}
+\begin{table}[H]\centering
+\caption{Les fichiers et dossiers du projet BoutiqueFacile et leur rôle.}\label{tab:fichiers}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Élément} & \textbf{Rôle} & \textbf{Modifier ?}\\
+\midrule
+\texttt{src/} & Le code de l'application : composants, styles & Oui, souvent\\
+\texttt{src/App.jsx} & Fichier central qui assemble les écrans & Avec précaution\\
+\texttt{index.html} & Page de départ où l'application s'affiche & Rarement\\
+\texttt{package.json} & Identité du projet et liste des dépendances & Avec compréhension\\
+\texttt{vite.config.js} & Réglages de l'outil de construction & Rarement\\
+\texttt{.gitignore} & Fichiers que Git ne doit pas conserver & Oui, pour ajouter\\
+\texttt{.env.example} & Modèle des variables, sans valeurs & Oui\\
+\texttt{node\_modules/} & Dépendances téléchargées (volumineux) & Jamais, il n'est pas versionné\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les \terme{dépendances} sont des bibliothèques écrites par d'autres, que votre projet utilise (React, Supabase). Elles sont listées dans \fichier{package.json}, et c'est la plateforme de déploiement qui les télécharge. Le dossier qui les contient ne se met jamais dans le dépôt : le fichier \fichier{.gitignore} l'en exclut.
+
+\section{Les variables d'environnement}
+Une \terme{variable d'environnement} est une valeur de configuration fournie à l'application \emph{sans être écrite dans son code} : l'adresse du projet Supabase, une clé. Elle permet d'utiliser des valeurs différentes selon le contexte, et de garder les secrets hors du dépôt. Avec Vite, seules les variables dont le nom commence par \texttt{VITE\_} sont intégrées à l'application envoyée au navigateur : elles sont donc \emph{publiques}. N'y placez que ce qui peut l'être, comme l'adresse du projet et la clé publiable de Supabase (chapitre~\chapref{ch:bdd-connexion}). Une clé secrète n'a rien à faire dans une variable \texttt{VITE\_}.
+
+\begin{lstlisting}[caption={Fichier \texttt{.env.example} : un modèle versionné, sans aucune valeur réelle.},label={lst:envexample}]
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Fichier \texttt{.gitignore} : ce que Git ne doit jamais enregistrer.},label={lst:gitignore}]
+node_modules
+dist
+.env
+.env.local
+\end{lstlisting}
+
+Les vraies valeurs se saisissent dans l'interface de la plateforme de déploiement (chapitre~\chapref{ch:deploiement}), jamais dans un fichier du dépôt.
+
+\section{Avant de modifier un fichier}
+Posez-vous trois questions. Quel est le rôle de ce fichier ? Qu'est-ce qui dépend de lui ? Puis-je revenir en arrière ? Si vous ne connaissez pas la réponse à la première, demandez à l'IA de l'expliquer avant d'y toucher. Si la réponse à la troisième est « non », enregistrez d'abord l'état actuel dans GitHub (chapitre~\chapref{ch:github}).
+
+\begin{erreurfrequente}
+Supprimer ou réécrire un fichier de configuration parce que l'IA l'a suggéré, sans en connaître le rôle. Une seule ligne manquante dans \fichier{package.json} peut empêcher tout déploiement.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Chaque fichier a un rôle. Les secrets ne vont jamais dans le dépôt, les variables \texttt{VITE\_} sont publiques, et on n'efface rien sans en connaître la fonction.
+\end{aretenir}
+
+\begin{exercice}
+Ouvrez votre dépôt et, pour chaque fichier, écrivez en une ligne son rôle. Pour ceux que vous ne connaissez pas, demandez une explication à l'IA, puis vérifiez dans la documentation. Ajoutez \fichier{.gitignore} et \fichier{.env.example} s'ils manquent.
+\end{exercice}
+
+\transition{L'interface et les fichiers sont en place. La partie suivante s'attaque à ce qui fait vivre l'application : les données, la sécurité et les comptes.}

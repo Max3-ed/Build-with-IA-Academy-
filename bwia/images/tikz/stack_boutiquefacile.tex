@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  boite/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=12mm,text width=2.9cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt}]
+\node[boite,fill=ocre!18] (g) at (4.9,2.1) {\textbf{GitHub}\\fichiers du projet};
+\node[boite,fill=terre!12] (t) at (0,0) {\textbf{Téléphone}\\navigateur de la cliente};
+\node[boite,fill=olive!15] (v) at (4.9,0) {\textbf{Vercel}\\publie l'interface React};
+\node[boite,fill=grisdoux] (s) at (9.8,0) {\textbf{Supabase}\\base, comptes, API};
+\node[boite,dashed,fill=none] (r) at (9.8,2.1) {\textbf{Render} (si besoin)\\serveur séparé};
+\draw[fl] (t)--(v) node[midway,above]{consulte};
+\draw[fl] (v)--(s) node[midway,above]{lit, écrit};
+\draw[fl] (g)--(v) node[midway,right]{déploie};
+\draw[fl,dashed] (r)--(s);
+\end{tikzpicture}

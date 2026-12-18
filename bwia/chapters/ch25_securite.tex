@@ -1,0 +1,91 @@
+% =====================================================================
+%  Chapitre 25 : Sécurité et confidentialité
+% =====================================================================
+\chapter{Sécurité et confidentialité}\label{ch:securite}
+
+Une application générée par IA fonctionne souvent dès le premier essai, et c'est justement le danger : elle peut fonctionner tout en laissant les données de vos clientes lisibles par n'importe qui. Aucune IA ne garantit qu'une application est sécurisée. Ce chapitre vous donne les réflexes pour la vérifier vous-même.
+
+\begin{objectifs}
+\begin{itemize}
+\item Protéger mots de passe, clés et variables secrètes.
+\item Écrire des règles d'accès aux données (Row Level Security) et les tester.
+\item Reconnaître les erreurs de sécurité les plus fréquentes dans le code généré.
+\end{itemize}
+\end{objectifs}
+
+\section{Secrets, mots de passe et clés}
+Un \terme{secret} est une information qui donne un accès : mot de passe, clé secrète, jeton. Trois règles suffisent. Ne jamais l'écrire dans le code ni dans un fichier envoyé à GitHub : on utilise un fichier \fichier{.env} que l'on exclut du dépôt (chapitre~\chapref{ch:fichiers}). Ne jamais le coller dans un prompt. Et si l'un d'eux a fuité, le remplacer immédiatement, même si l'erreur semble sans conséquence : un dépôt public est parcouru en permanence par des programmes qui cherchent des clés.
+
+\section{Les règles d'accès à la base}
+La base de données est le dernier rempart. Supabase y applique les règles \terme{Row Level Security} (RLS) : une fois activées sur une table, \emph{aucune} ligne n'est accessible tant qu'une règle (une \terme{politique}) ne l'autorise pas. Sans RLS, une table peut être lue et modifiée par quiconque possède la clé publique, c'est-à-dire par tout visiteur de votre site. Voici les règles de BoutiqueFacile, qui traduisent la matrice du \cref{tab:matrice}.
+
+\begin{lstlisting}[language=SQL,caption={Règles d'accès de BoutiqueFacile (version 1).},label={lst:rls}]
+alter table produits enable row level security;
+alter table commandes enable row level security;
+alter table lignes_commande enable row level security;
+alter table profils enable row level security;
+
+create or replace function est_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from profils
+                 where id = auth.uid() and role = 'admin');
+$$;
+
+create policy "produits visibles" on produits for select
+  using (actif = true or est_admin());
+create policy "admin gere produits" on produits for all
+  to authenticated using (est_admin()) with check (est_admin());
+create policy "tous creent commande" on commandes for insert
+  to anon, authenticated with check (statut = 'nouvelle');
+create policy "admin lit commandes" on commandes for select
+  to authenticated using (est_admin());
+create policy "admin maj commandes" on commandes for update
+  to authenticated using (est_admin()) with check (est_admin());
+create policy "tous creent lignes" on lignes_commande for insert
+  to anon, authenticated with check (true);
+create policy "admin lit lignes" on lignes_commande for select
+  to authenticated using (est_admin());
+create policy "lire son profil" on profils for select
+  to authenticated using (id = auth.uid());
+\end{lstlisting}
+
+La lecture de ce texte suit une logique simple : les visiteuses voient les produits actifs et peuvent \emph{créer} une commande (avec le statut « nouvelle » obligatoire), mais jamais la lire ; seule l'administratrice lit, modifie et gère le reste. Si une requête échoue avec une erreur de permission au lieu de renvoyer une liste vide, vérifiez aussi les droits de la table : la base examine ces droits avant les politiques.
+
+\section{Valider, protéger et sauvegarder}
+\textbf{Valider côté serveur.} Tout ce que l'interface vérifie peut être contourné. Les contraintes \texttt{check} du chapitre~\chapref{ch:bdd-connexion} sont une première défense. Le total d'une commande, lui, est encore calculé par l'interface : la version 1 s'en accommode parce que la gérante contrôle chaque commande, mais une version plus sûre recalcule le total dans une fonction de la base ou un petit serveur (chapitre~\chapref{ch:backend}).
+
+\textbf{Les injections.} Une injection consiste à glisser du code malveillant dans un champ de saisie. La bibliothèque Supabase envoie les valeurs séparément des requêtes, ce qui protège contre l'injection SQL tant que vous n'assemblez jamais une requête avec du texte saisi. Côté affichage, React échappe le texte par défaut ; évitez d'injecter du HTML brut.
+
+\textbf{Sauvegardes.} Vérifiez dans la documentation de votre offre quelles sauvegardes sont proposées, et exportez régulièrement vos tables (fichier CSV) : une sauvegarde que vous n'avez jamais restaurée est une hypothèse, pas une garantie.
+
+\textbf{Données personnelles.} Le nom et le téléphone d'une cliente sont des données personnelles. Au Bénin, elles relèvent du livre~V du Code du numérique (loi n\textsuperscript{o}~2017-20) et de l'Autorité de protection des données personnelles (APDP). Ne collectez que ce qui est nécessaire, expliquez pourquoi, limitez l'accès et renseignez-vous auprès de l'APDP sur vos obligations avant de publier une application réelle.
+
+\begin{table}[H]\centering
+\caption{Erreurs fréquentes des applications générées par IA et parades.}\label{tab:erreurs-secu}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Erreur} & \textbf{Parade}\\
+\midrule
+RLS désactivée « pour que ça marche » & Activer RLS et écrire une politique par besoin\\
+Clé secrète dans le code de l'interface & Clé publique seulement ; clé secrète sur un serveur\\
+Fichier \texttt{.env} envoyé sur GitHub & Exclure \texttt{.env} ; remplacer toute clé exposée\\
+Bouton masqué pris pour une protection & Refuser l'accès dans la base\\
+Validation seulement dans l'interface & Contraintes et règles dans la base\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{attention}
+Ne présentez jamais une application comme « sécurisée » parce que l'IA l'affirme. Avant publication, testez en vous déconnectant, en changeant de compte et en essayant volontairement d'accéder à ce qui est interdit.
+\end{attention}
+
+\begin{aretenir}
+Secrets hors du code et des prompts, RLS activée avec une politique par besoin, validations dans la base, sauvegardes testées, et données personnelles réduites au strict nécessaire.
+\end{aretenir}
+
+\begin{exercice}
+Faites une revue de sécurité de votre projet : listez chaque table, indiquez si RLS est activée, puis écrivez, pour chaque rôle, ce qu'il doit pouvoir lire et écrire. Testez deux accès interdits et notez le résultat.
+\end{exercice}
+
+\transition{Les règles sont écrites. Il faut maintenant les vérifier par des tests, puis comprendre les erreurs qui apparaissent.}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+\draw[draw=anthracite,fill=white,rounded corners=6pt,line width=.9pt] (0,0) rectangle (12.6,4.6);
+\fill[anthracite] (0.02,3.9) rectangle (12.58,4.58);
+\node[text=white,anchor=west,font=\sffamily\bfseries\scriptsize] at (0.3,4.24) {BoutiqueFacile  \textperiodcentered  Administration};
+\foreach \x/\t/\v in {0.3/À traiter/4, 4.5/Chiffre du jour/27 500 F, 8.7/Stock bas/2}{
+ \draw[fill=grisdoux,draw=none,rounded corners=3pt] (\x,2.85) rectangle (\x+3.6,3.7);
+ \node[anchor=west,text=anthracite!70] at (\x+0.15,3.5) {\t};
+ \node[anchor=west,font=\sffamily\bfseries\small,text=terre] at (\x+0.15,3.05) {\v};}
+\node[anchor=west,font=\sffamily\bfseries\scriptsize] at (0.3,2.5) {Commande};
+\node[anchor=west,font=\sffamily\bfseries\scriptsize] at (3.6,2.5) {Cliente};
+\node[anchor=west,font=\sffamily\bfseries\scriptsize] at (7.2,2.5) {Total};
+\node[anchor=west,font=\sffamily\bfseries\scriptsize] at (9.6,2.5) {Statut};
+\draw[anthracite!30] (0.3,2.3) -- (12.3,2.3);
+\foreach \y/\c/\n/\t/\s/\col in {1.85/0412/Aïcha K./12 000 F/nouvelle/terre!35, 1.2/0411/Mireille D./21 500 F/payée/olive!35, 0.55/0410/Fatou B./3 500 F/remise/grisdoux}{
+ \node[anchor=west] at (0.3,\y) {n° \c};
+ \node[anchor=west] at (3.6,\y) {\n};
+ \node[anchor=west] at (7.2,\y) {\t};
+ \node[fill=\col,rounded corners=2pt,inner sep=2pt,anchor=west] at (9.6,\y) {\s};}
+\end{tikzpicture}

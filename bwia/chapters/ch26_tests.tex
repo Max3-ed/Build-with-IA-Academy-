@@ -1,0 +1,77 @@
+% =====================================================================
+%  Chapitre 26 : Tester son application
+% =====================================================================
+\setpartie{VI}{Tester, corriger et déployer}{ch:tests}
+\chapter{Tester son application}\label{ch:tests}
+
+« Ça marche chez moi » est la phrase la plus coûteuse du développement. Une application que vous n'avez essayée qu'une fois, dans le cas idéal, n'est pas testée. Tester, c'est chercher volontairement à la faire échouer, sur un vrai téléphone, avant que vos clientes ne le fassent à votre place.
+
+\begin{objectifs}
+\begin{itemize}
+\item Distinguer les grandes familles de tests manuels.
+\item Rédiger un plan de test à partir des critères de réussite du cahier des charges.
+\item Tester les formulaires, la navigation, l'authentification, le mobile et les permissions.
+\end{itemize}
+\end{objectifs}
+
+\section{Sept familles de tests}
+Un \terme{test manuel} consiste à utiliser l'application comme le ferait un utilisateur, en suivant un scénario écrit. Les tests \terme{fonctionnels} vérifient qu'une fonction fait ce qu'elle doit. Les autres familles se distinguent par ce qu'elles cherchent à casser.
+
+\begin{table}[H]\centering
+\caption{Les familles de tests appliquées à BoutiqueFacile.}\label{tab:familles-tests}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Famille} & \textbf{Exemple de vérification}\\
+\midrule
+Fonctionnels & Trois articles ajoutés au panier donnent un total exact\\
+Formulaires & Nom vide, téléphone absurde, très long texte : un message clair s'affiche\\
+Navigation & Chaque bouton et chaque lien mène à la bonne page ; le retour arrière ne casse rien\\
+Authentification & Bon mot de passe, mauvais mot de passe, déconnexion, session expirée\\
+Mobile & Affichage en portrait et paysage, bouton assez grand, connexion lente ou coupée\\
+Permissions & Déconnectée, la visiteuse ne peut pas lire les commandes\\
+Limites & Double appui sur \bouton{Envoyer}, panier vide, stock à zéro\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Un plan de test simple}
+Pour chaque critère de réussite du chapitre~\chapref{ch:cahier}, écrivez un ou plusieurs scénarios : ce que vous faites, ce que vous attendez, ce qui s'est passé. Une page suffit.
+
+\begin{table}[H]\centering
+\caption{Extrait du plan de test de BoutiqueFacile.}\label{tab:plan-test}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{p{0.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.4cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{N°} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{OK / KO}\\
+\midrule
+T1 & Ajouter trois produits et envoyer la commande & Message de succès ; commande et trois lignes en base & \\
+T2 & Envoyer avec le téléphone vide & Message d'erreur, aucune commande créée & \\
+T3 & Appuyer deux fois vite sur Envoyer & Une seule commande créée & \\
+T4 & Ouvrir l'espace admin sans être connectée & Redirection vers la connexion & \\
+T5 & Lire les commandes depuis un compte non admin & Liste vide ou refus & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tester sur un téléphone, vraiment}
+Testez sur l'appareil qui sera utilisé, avec la connexion qui sera utilisée. Essayez aussi dans un autre navigateur et, pour les permissions, dans une fenêtre de navigation privée afin de simuler une visiteuse déconnectée. Coupez la connexion en plein envoi : l'application doit afficher une erreur compréhensible, pas rester figée. Notez chaque échec avec la date, le scénario et le message affiché : c'est la matière première du chapitre suivant.
+
+\begin{erreurfrequente}
+Ne tester que le chemin heureux. Les utilisateurs réels se trompent, touchent deux fois, perdent le réseau. Un test qui ne contient aucun cas d'échec ne prouve presque rien.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un plan de test écrit, tiré des critères de réussite, joué sur le vrai téléphone, avec des cas d'échec et des essais de permissions. Chaque ligne se termine par OK ou KO, jamais par « à peu près ».
+\end{aretenir}
+
+\begin{exercice}
+Écrivez huit scénarios pour votre projet (dont trois cas d'échec et un test de permission), jouez-les sur votre téléphone et notez le résultat de chacun. Corrigez le premier KO avec l'aide de l'IA, puis rejouez le scénario.
+\end{exercice}
+
+\begin{promptbox}
+Voici mon cahier des charges : [texte]. Propose un plan de test manuel sous forme de tableau : numéro, scénario, résultat attendu. Inclus des cas d'échec, des tests sur mobile et des tests de permissions. Ne génère pas de code.
+\notepersonnaliser{À personnaliser : votre cahier des charges. Résultat attendu : un tableau que vous complétez et jouez vous-même.}
+\end{promptbox}
+
+\transition{Les tests révèlent des erreurs. Encore faut-il savoir les lire : c'est l'objet du chapitre suivant.}

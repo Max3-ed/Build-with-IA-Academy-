@@ -1,0 +1,53 @@
+% =====================================================================
+%  Chapitre 14 : Corriger et améliorer les réponses
+% =====================================================================
+\chapter{Corriger et améliorer les réponses}\label{ch:corriger}
+
+La première réponse de l'IA est rarement la bonne. C'est normal, et ce n'est pas un échec : le travail se fait dans la conversation. Ce chapitre apprend à repérer les réponses incomplètes, à demander des explications, et surtout à corriger sans casser ce qui marchait.
+
+\begin{objectifs}
+\begin{itemize}
+\item Repérer les signes d'une réponse incomplète ou risquée.
+\item Demander une correction ciblée, accompagnée d'une analyse préalable.
+\item Protéger l'existant avant chaque modification.
+\end{itemize}
+\end{objectifs}
+
+\section{Repérer une réponse incomplète}
+Quelques signes doivent vous alerter : des commentaires du type « le reste du code est inchangé », des fichiers cités mais non fournis, des noms de tables ou de colonnes qui ne sont pas les vôtres, une bibliothèque dont vous n'avez jamais parlé, ou une explication qui ne dit pas comment vérifier. Dans ces cas, demandez : « Liste tout ce que tu as supposé, et ce qui manque pour que cela fonctionne. »
+
+\section{Demander une explication avant de modifier}
+Quand vous ne comprenez pas un code, demandez à l'IA de l'expliquer ligne par ligne, comme à une débutante. Ensuite seulement, demandez la modification. Une autre technique précieuse : \emph{demander l'analyse avant la correction}. Plutôt que « corrige », écrivez : « Explique d'abord la cause probable de l'erreur, propose deux solutions, puis attends mon choix. » Cela évite les changements hasardeux.
+
+\section{Corriger sans casser}
+Un code qui marche est un trésor. Avant toute modification, enregistrez l'état actuel dans GitHub (un \emph{commit}, chapitre~\chapref{ch:github}) : si la correction casse autre chose, vous revenez en arrière en deux minutes. Puis cadrez la demande :
+
+\begin{itemize}
+\item \textbf{Limiter le périmètre} : « Modifie uniquement la fonction \texttt{ajouterAuPanier}. Ne touche à rien d'autre. »
+\item \textbf{Demander la différence} : « Montre-moi précisément les lignes changées, avant et après. »
+\item \textbf{Demander un fichier complet} quand la modification est répartie, pour éviter de coller des morceaux au mauvais endroit.
+\item \textbf{Faire relire} : « Relis ta réponse : quelles autres parties de l'application cette modification peut-elle affecter ? »
+\end{itemize}
+
+\begin{exemple}
+Un bouton « Commander » ne réagit plus. Message efficace : « Voici le fichier \texttt{Panier.jsx} et l'erreur de la console du navigateur : [erreur]. Avant de corriger, explique la cause probable. Puis propose la plus petite modification possible, en indiquant les lignes avant et après. »
+\end{exemple}
+
+\begin{erreurfrequente}
+Accepter une correction « complète » qui réécrit tout le fichier sans explication. Vous ne savez plus ce qui a changé, et un bug nouveau peut se cacher dans un passage que vous n'aviez pas demandé de toucher.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Repérez les hypothèses, demandez l'analyse avant la modification, limitez le périmètre et enregistrez l'état avant chaque changement. Les petites corrections sont les plus sûres.
+\end{aretenir}
+
+\begin{exercice}
+Demandez à une IA un petit composant, puis cherchez-y trois hypothèses non vérifiées (nom de colonne, bibliothèque, fichier supposé). Demandez-lui de les lister. Corrigez-en une en limitant strictement le périmètre de la modification.
+\end{exercice}
+
+\begin{promptbox}
+Voici le fichier concerné : [code] et le message d'erreur exact : [erreur]. Avant de modifier quoi que ce soit : (1) explique la cause probable, (2) propose deux solutions possibles avec leurs risques, (3) attends mon choix. Ne touche à aucune autre partie du fichier.
+\notepersonnaliser{À personnaliser : le code et l'erreur, sans aucun secret. Résultat attendu : une analyse que vous validez avant toute correction.}
+\end{promptbox}
+
+\transition{Vous savez désormais conduire et corriger une conversation. Le chapitre suivant rassemble les prompts les plus utiles du parcours.}

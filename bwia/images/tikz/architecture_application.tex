@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  boite/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=13mm,minimum width=2.7cm,align=center,line width=.5pt},
+  zone/.style={draw=anthracite!35,dashed,rounded corners=4pt,inner sep=7pt},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt}]
+\node[boite,fill=terre!12] (u) at (0,0) {Utilisateur\\(la cliente)};
+\node[boite] (f) at (4.2,0) {Interface\\(frontend)};
+\node[boite,fill=olive!15] (s) at (8.4,0) {Serveur\\(backend, API)};
+\node[boite,fill=grisdoux] (b) at (12.6,0) {Base de\\données};
+\begin{scope}[on background layer]
+\node[zone,fit=(u)(f),label={[font=\sffamily\scriptsize\itshape,text=anthracite!70]above:Sur le téléphone}] {};
+\node[zone,fit=(s)(b),label={[font=\sffamily\scriptsize\itshape,text=anthracite!70]above:Sur Internet (services hébergés)}] {};
+\end{scope}
+\draw[fl] ([yshift=2mm]u.east)--([yshift=2mm]f.west) node[midway,num,above=1pt]{1};
+\draw[fl] ([yshift=2mm]f.east)--([yshift=2mm]s.west) node[midway,num,above=1pt]{2};
+\draw[fl] ([yshift=2mm]s.east)--([yshift=2mm]b.west) node[midway,num,above=1pt]{3};
+\draw[fl] ([yshift=-2mm]b.west)--([yshift=-2mm]s.east) node[midway,num,below=1pt]{4};
+\draw[fl] ([yshift=-2mm]s.west)--([yshift=-2mm]f.east) node[midway,num,below=1pt]{5};
+\draw[fl] ([yshift=-2mm]f.west)--([yshift=-2mm]u.east) node[midway,num,below=1pt]{6};
+\end{tikzpicture}

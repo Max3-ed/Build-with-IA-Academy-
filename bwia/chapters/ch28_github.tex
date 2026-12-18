@@ -1,0 +1,69 @@
+% =====================================================================
+%  Chapitre 28 : Découvrir GitHub
+% =====================================================================
+\chapter{Découvrir GitHub}\label{ch:github}
+
+Imaginez que vous modifiiez un fichier, que l'application casse, et que vous ne sachiez plus comment revenir en arrière. GitHub existe pour cela : il conserve chaque version de votre projet, avec la date et la raison de chaque changement. C'est aussi la porte d'entrée vers l'hébergeur : sans dépôt, pas de déploiement automatique.
+
+\begin{objectifs}
+\begin{itemize}
+\item Définir dépôt, commit, branche, \emph{push}, \emph{pull}, conflit et README.
+\item Créer un dépôt, ajouter et modifier des fichiers depuis un téléphone.
+\item Mettre en place le cycle : l'IA propose, vous collez, GitHub conserve.
+\end{itemize}
+\end{objectifs}
+
+\section{Le vocabulaire essentiel}
+Un \terme{dépôt} est le dossier du projet, avec tout son historique. Un \terme{commit} est un enregistrement daté d'un ensemble de modifications, accompagné d'un court message (« ajoute la liste des produits »). Une \terme{branche} est une ligne de travail parallèle : la branche principale, souvent nommée \texttt{main}, contient la version qui sert de référence, et l'on peut créer une autre branche pour essayer une idée sans risque. Fusionner une branche dans \texttt{main} se fait par une \terme{demande de fusion} (pull request). Les mots \terme{push} et \terme{pull} désignent l'envoi de vos modifications vers GitHub et leur récupération ; depuis le site web, vous n'en avez pas besoin, car vos modifications sont enregistrées directement dans le dépôt. Un \terme{conflit} apparaît quand deux personnes modifient la même ligne : il faut alors choisir quelle version garder. Le \terme{README} est le fichier d'accueil du dépôt : il explique le projet en quelques lignes.
+
+\section{Créer un dépôt depuis le téléphone}
+Dans le navigateur, connectez-vous à votre compte GitHub, puis choisissez l'action de création d'un nouveau dépôt (le signe plus du menu, puis \bouton{New repository}). Saisissez un nom court sans espaces (par exemple \texttt{boutiquefacile}) et une description. Choisissez \bouton{Private} tant que le projet n'est pas prêt : un dépôt privé n'est visible que par vous. Cochez l'ajout d'un fichier README pour que le dépôt ne soit pas vide, puis validez.
+
+\begin{attention}
+Même dans un dépôt privé, ne déposez jamais de mot de passe ni de clé secrète. Un dépôt peut devenir public par erreur ou être partagé plus tard, et l'historique conserve tout ce qui a été écrit un jour.
+\end{attention}
+
+\figureecrans{github_creer_depot.png}{Création du dépôt}{github_ajouter_fichier.png}{Ajout d'un fichier}{github_modifier_commit.png}{Enregistrement (commit)}{Les trois gestes de base sur GitHub, depuis un navigateur mobile. Illustrations à remplacer par vos captures.}{fig:github-ecrans}
+
+\section{Ajouter, modifier, enregistrer}
+Dans le dépôt, ouvrez le menu \bouton{Add file} puis choisissez de créer un nouveau fichier. Dans le champ du nom, écrivez le chemin complet : taper une barre oblique crée un dossier (par exemple \texttt{src/Panier.jsx}). Collez le code fourni par l'IA dans la zone de texte, puis choisissez \bouton{Commit changes}, écrivez un message clair et confirmez. Pour modifier un fichier existant, ouvrez-le et utilisez l'icône de crayon ; même chose pour enregistrer. L'historique se consulte depuis le lien vers les commits : il liste chaque changement et permet de retrouver une ancienne version.
+
+\begin{methodemobile}
+Si un bouton décrit ici n'apparaît pas, essayez l'affichage « site pour ordinateur » du navigateur. Pour envoyer plusieurs fichiers d'un coup depuis la mémoire du téléphone, \bouton{Add file} propose aussi l'envoi de fichiers. Pour un fichier très long, collez le code en plusieurs fois : le copier-coller sur petit écran est le point faible de cette méthode.
+\end{methodemobile}
+\begin{methodeordi}
+L'éditeur web de GitHub est plus confortable avec un clavier, et Visual Studio Code, relié au dépôt avec Git, permet de modifier plusieurs fichiers à la fois et de tester l'application sur place.
+\end{methodeordi}
+
+\section{Le cycle de travail avec l'IA}
+Le cycle est toujours le même : vous demandez un fichier à l'assistant, vous le relisez, vous le collez dans le dépôt, vous enregistrez avec un message précis, et l'hébergeur reconstruit l'application (chapitre~\chapref{ch:deploiement}). Si le résultat est mauvais, l'historique vous permet de revenir au commit précédent. Avant une modification risquée, créez une branche : si l'essai échoue, \texttt{main} reste intact.
+
+\begin{table}[H]\centering
+\caption{Le vocabulaire de GitHub et son équivalent sur le site web.}\label{tab:vocab-github}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Terme} & \textbf{Ce que vous faites depuis le site web}\\
+\midrule
+Commit & Valider un ajout ou une modification avec \bouton{Commit changes}\\
+Branche & Créer une branche depuis le sélecteur de branche, travailler dessus, puis fusionner\\
+Push / pull & Inutiles en édition web : les modifications sont enregistrées directement\\
+Conflit & Choisir quelle version garder lors d'une fusion\\
+README & Un fichier \texttt{README.md} qui décrit le projet\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{erreurfrequente}
+Écrire des messages de commit vagues (« modif », « test »). Dans trois semaines, vous ne saurez plus ce qu'ils signifient. Un bon message dit ce qui change : « ajoute le bouton de déconnexion ».
+\end{erreurfrequente}
+
+\begin{aretenir}
+GitHub conserve l'historique, protège contre les erreurs et alimente l'hébergeur. Un dépôt privé, des commits clairs, une branche pour les essais risqués, et jamais un secret dans les fichiers.
+\end{aretenir}
+
+\begin{exercice}
+Créez un dépôt privé pour votre projet, ajoutez un README décrivant l'idée en trois lignes, puis créez le fichier \texttt{CAHIER\_DES\_CHARGES.md} avec votre cahier des charges. Modifiez une phrase, enregistrez avec un message précis, puis retrouvez l'ancienne version dans l'historique.
+\end{exercice}
+
+\transition{Le code est conservé et versionné. Il ne reste qu'à le publier : Vercel et Render s'en chargent.}

@@ -1,0 +1,42 @@
+% =====================================================================
+%  Chapitre 30 : Après le déploiement
+% =====================================================================
+\chapter{Après le déploiement}\label{ch:apres}
+
+Le jour de la mise en ligne n'est pas une fin. Une application publiée vieillit : les outils évoluent, les utilisateurs découvrent des cas imprévus, les données s'accumulent. Ce chapitre décrit les gestes simples qui la gardent fiable, et les coûts à anticiper.
+
+\begin{objectifs}
+\begin{itemize}
+\item Tester l'application en production et corriger sans risque.
+\item Planifier surveillance, sauvegardes et mises à jour.
+\item Comprendre le rôle du nom de domaine et anticiper les coûts éventuels.
+\end{itemize}
+\end{objectifs}
+
+\section{Tester et corriger en production}
+La première version en ligne se teste comme au chapitre~\chapref{ch:tests}, mais avec les variables et la base réelles : passez une vraie commande de test, puis supprimez-la. Pour corriger, ne modifiez jamais directement \texttt{main} en urgence : créez une branche, vérifiez l'aperçu proposé par l'hébergeur, puis fusionnez. Si une publication casse l'application, redéployez la version précédente depuis le tableau de bord de l'hébergeur, puis corrigez calmement.
+
+\section{Surveiller, sauvegarder, mettre à jour}
+\begin{itemize}
+\item \textbf{Surveillance.} Ouvrez l'application chaque semaine, consultez les journaux de l'hébergeur et surveillez l'activité de la base. Un projet Supabase gratuit peu utilisé peut être mis en pause : un contrôle régulier évite la mauvaise surprise.
+\item \textbf{Sauvegardes.} Exportez les tables importantes à intervalles fixes et conservez les fichiers hors du dépôt. Notez la date de la dernière sauvegarde restaurée avec succès.
+\item \textbf{Mises à jour.} Les bibliothèques reçoivent des correctifs de sécurité. Demandez à l'IA d'expliquer chaque mise à jour avant de l'appliquer, et testez après chacune.
+\item \textbf{Maintenance.} Réservez un créneau fixe (une heure par semaine suffit) pour les retours des utilisateurs, les petites corrections et la relecture du journal des décisions.
+\end{itemize}
+
+\section{Nom de domaine et coûts}
+L'adresse fournie par l'hébergeur est utilisable telle quelle. Un \terme{nom de domaine} personnalisé (par exemple \texttt{boutiquefacile.exemple}) donne un aspect plus professionnel, mais s'achète auprès d'un fournisseur, chaque année ; la configuration se fait ensuite dans les réglages de l'hébergeur. Les coûts possibles d'une application réelle sont : le nom de domaine, un plan payant de l'hébergeur si l'usage est commercial, un plan de base de données au-delà des limites gratuites, et votre propre temps. Estimez-les avant de promettre un service à un client.
+
+\begin{erreurfrequente}
+Publier puis ne plus y toucher. Une application abandonnée accumule des failles et des données obsolètes, et finit par cesser de fonctionner sans prévenir.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Tester en conditions réelles, corriger par branche, surveiller chaque semaine, sauvegarder et vérifier la restauration, mettre à jour avec méthode, et chiffrer les coûts avant de s'engager.
+\end{aretenir}
+
+\begin{exercice}
+Rédigez une fiche de maintenance d'une page pour votre projet : fréquence des contrôles, lieu et date de la dernière sauvegarde, personnes à contacter, coûts annuels estimés.
+\end{exercice}
+
+\transition{La partie VI est terminée. La partie VII réunit tout ce que vous avez appris dans un projet de bout en bout.}

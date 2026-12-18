@@ -1,0 +1,140 @@
+% =====================================================================
+%  Chapitre 16 : Préparer son environnement
+% =====================================================================
+\setpartie{IV}{Construire son application}{ch:environnement}
+\chapter{Préparer son environnement}\label{ch:environnement}
+
+Avant de construire, il faut un atelier. La bonne nouvelle : celui de ce manuel tient dans la poche. Un smartphone Android, une connexion Internet et quelques comptes gratuits suffisent pour avancer. Ce chapitre installe cet atelier, présente les solutions pour aller plus loin, et pose les premiers fichiers du projet.
+
+\begin{objectifs}
+\begin{itemize}
+\item Réunir les comptes et applications nécessaires, sans rien installer de complexe.
+\item Créer un premier dépôt GitHub depuis le navigateur du téléphone.
+\item Mettre en place la structure minimale d'un projet React avec Vite.
+\item Connaître les options complémentaires : éditeurs mobiles, environnements en ligne, ordinateur.
+\end{itemize}
+\end{objectifs}
+
+\section{L'atelier mobile}
+\begin{figure}[H]\centering
+\input{images/tikz/environnement_mobile}
+\caption{Tout l'atelier s'ouvre dans le navigateur du téléphone.}\label{fig:atelier-mobile}
+\end{figure}
+
+\begin{methodemobile}
+\textbf{Navigateur.} Utilisez un navigateur à jour (Chrome, Firefox ou autre). Si un bouton décrit dans ce manuel n'apparaît pas, essayez l'affichage « version pour ordinateur » de votre navigateur : certains services adaptent leur interface à la largeur de l'écran.
+
+\textbf{Application de notes.} Elle abritera la fiche de contexte, le journal des décisions et vos prompts adaptés.
+
+\textbf{Comptes.} Créez-les un par un : assistant IA, GitHub (ce chapitre), Supabase (chapitre~\chapref{ch:bdd-connexion}), Vercel (chapitre~\chapref{ch:deploiement}). Rappel du chapitre~\chapref{ch:outils} : vérifiez les conditions de chaque offre gratuite et ne saisissez pas de carte bancaire sans comprendre ce qui peut être facturé.
+\end{methodemobile}
+
+\section{Votre premier dépôt GitHub}
+Un \terme{dépôt} est un dossier de projet conservé sur GitHub avec tout son historique. Ouvrez github.com dans le navigateur, créez votre compte avec une adresse e-mail que vous contrôlez et activez la vérification en deux étapes. Puis créez le dépôt : cherchez le bouton de création d'un nouveau dépôt (il porte le nom « New » ou un signe plus), donnez-lui un nom court en minuscules, par exemple \fichier{boutiquefacile}, et choisissez sa visibilité. Pour un projet de commerce, préférez un dépôt \emph{privé} ; pour un exercice d'apprentissage, un dépôt public est acceptable, à condition de n'y mettre aucun secret.
+
+Ensuite, ajoutez un premier fichier : dans le dépôt, ouvrez le menu \bouton{Add file}, choisissez \bouton{Create new file}, tapez le nom du fichier dans le champ de nom (une barre oblique \texttt{/} crée un sous-dossier), collez le contenu, puis validez avec \bouton{Commit changes}. GitHub vous demande un message court décrivant la modification : c'est ce message qui nourrira l'historique (chapitre~\chapref{ch:github}).
+
+\begin{attention}
+Ne déposez jamais de mot de passe, de clé secrète ou de fichier contenant des secrets dans un dépôt, même privé. Un dépôt peut être rendu public par erreur, et l'historique conserve tout ce qui y a été ajouté.
+\end{attention}
+
+\section{La structure minimale du projet}
+Un projet React avec Vite repose sur cinq fichiers. Demandez à l'IA de les générer, ou copiez-les depuis ces extraits, puis créez-les un par un dans le dépôt. Vous n'avez rien à installer : c'est Vercel qui téléchargera les dépendances et construira l'application (chapitre~\chapref{ch:deploiement}). Les numéros de version sont indicatifs : vérifiez-les sur le site officiel des paquets ou demandez à l'IA des versions compatibles entre elles.
+
+\begin{lstlisting}[caption={Fichier \texttt{package.json} : l'identité du projet et ses dépendances.},label={lst:package}]
+{
+  "name": "boutiquefacile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": { "@vitejs/plugin-react": "^4.3.1", "vite": "^5.4.0" }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Fichier \texttt{index.html} : la page de départ, dans laquelle React s'affiche.},label={lst:index}]
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BoutiqueFacile</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Fichiers \texttt{vite.config.js}, \texttt{src/main.jsx} et \texttt{src/App.jsx}.},label={lst:vite}]
+// vite.config.js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+export default defineConfig({ plugins: [react()] })
+
+// src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './styles.css'
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+
+// src/App.jsx
+export default function App() {
+  return <h1>BoutiqueFacile</h1>
+}
+\end{lstlisting}
+
+Un sixième fichier, \fichier{src/styles.css}, applique la charte du chapitre~\chapref{ch:interface} : les couleurs sont déclarées une fois comme variables, puis réutilisées partout.
+
+\begin{lstlisting}[caption={Fichier \texttt{src/styles.css} : la charte sous forme de variables.},label={lst:css}]
+:root { --principale: #A9573D; --fond: #F6F2E9; --texte: #292B28; --rayon: 8px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fond); color: var(--texte); }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+button { min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--rayon);
+         background: var(--principale); color: #fff; font-size: 1rem; }
+.grille { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.carte { background: #fff; border-radius: var(--rayon); padding: 12px; }
+\end{lstlisting}
+
+\section{Vérifier que tout est en place}
+Votre dépôt doit maintenant ressembler à l'arborescence ci-dessous. Si un fichier est mal nommé ou mal placé (par exemple \fichier{App.jsx} à la racine au lieu du dossier \fichier{src}), le déploiement échouera. Comparez attentivement.
+
+\begin{lstlisting}[caption={Arborescence minimale du projet.},label={lst:arbo}]
+boutiquefacile/
+  index.html
+  package.json
+  vite.config.js
+  src/
+    main.jsx
+    App.jsx
+    styles.css
+\end{lstlisting}
+
+\section{Pour aller plus loin}
+Des \emph{éditeurs de code mobiles} existent sur Android ; ils facilitent la modification de fichiers, mais leur qualité et leurs conditions varient : testez-les avant de leur confier votre projet. Des \emph{environnements de développement en ligne} (StackBlitz, CodeSandbox, GitHub Codespaces, par exemple) fonctionnent dans un navigateur et permettent de voir l'application tourner ; leur confort sur téléphone et leurs offres gratuites sont à vérifier. Enfin, des outils comme Termux offrent un environnement de type Linux sur Android : ils sont facultatifs et réservés aux personnes qui veulent explorer, jamais un prérequis de ce manuel.
+
+\begin{methodeordi}
+Installez Visual Studio Code, Git, puis Node.js (version stable recommandée sur le site officiel), et un navigateur à jour. Vous pourrez alors lancer l'application chez vous avec \texttt{npm install} puis \texttt{npm run dev}, et la voir se mettre à jour à chaque modification, avant de l'envoyer sur GitHub.
+\end{methodeordi}
+
+\begin{erreurfrequente}
+Installer dix outils avant d'avoir écrit une ligne. Chaque outil non maîtrisé ajoute un risque de panne. Commencez par le plus simple qui fonctionne.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un téléphone, un navigateur, quelques comptes, un dépôt GitHub : l'atelier est prêt. Les cinq fichiers de base suffisent pour qu'une plateforme construise et publie l'application.
+\end{aretenir}
+
+\begin{exercice}
+Créez votre compte GitHub et un dépôt \fichier{boutiquefacile} (ou le nom de votre projet), puis ajoutez les cinq fichiers de la section précédente avec \bouton{Create new file}. Vérifiez que le dépôt affiche bien le dossier \fichier{src} et ses deux fichiers.
+\end{exercice}
+
+\transition{Le dépôt contient une page vide. Avant d'écrire les écrans, il faut décider de leur apparence : c'est l'objet du chapitre suivant.}

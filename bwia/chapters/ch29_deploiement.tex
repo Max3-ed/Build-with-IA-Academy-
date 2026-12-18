@@ -1,0 +1,123 @@
+% =====================================================================
+%  Chapitre 29 : Déployer avec Vercel et Render
+% =====================================================================
+\chapter{Déployer avec Vercel et Render}\label{ch:deploiement}
+
+Déployer, c'est rendre l'application accessible à d'autres personnes par une adresse sur Internet. Avec le dépôt GitHub, la chaîne est simple : l'hébergeur lit vos fichiers, construit l'application et la publie. Chaque nouvel enregistrement sur le dépôt peut déclencher une nouvelle publication.
+
+\begin{objectifs}
+\begin{itemize}
+\item Déployer une interface React sur Vercel depuis un téléphone, en douze étapes.
+\item Déployer un petit serveur sur Render lorsque l'architecture l'exige.
+\item Choisir entre Vercel et Render selon ce que l'on publie.
+\end{itemize}
+\end{objectifs}
+
+\section{Comprendre la chaîne GitHub vers Vercel}
+L'assistant génère ou corrige le code ; GitHub conserve les fichiers ; Vercel récupère les modifications, construit l'application et la publie (\cref{fig:chaine}). Le déploiement automatique dépend de la configuration du projet : vérifiez la branche surveillée (en général \texttt{main}) dans les réglages.
+
+\begin{figure}[H]\centering
+\input{images/tikz/workflow_github_vercel}
+\caption{De l'assistant à l'application publiée, avec la base de données Supabase.}\label{fig:chaine}
+\end{figure}
+
+\begin{attention}
+Le plan gratuit de Vercel est réservé à un usage personnel et non commercial (chapitre~\chapref{ch:outils}). Il convient à l'apprentissage et au projet pédagogique. Pour une boutique réelle qui encaisse des commandes, vérifiez les conditions actuelles et prévoyez un plan adapté, ou un autre hébergeur après lecture de ses conditions.
+\end{attention}
+
+\section{Tutoriel Vercel en douze étapes}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Ouvrez le site de Vercel dans le navigateur du téléphone.
+\item Créez un compte gratuit.
+\item Choisissez la connexion avec GitHub : c'est elle qui relie les deux services.
+\item Autorisez l'accès au dépôt concerné ; limitez l'accès à ce seul dépôt plutôt qu'à tous les vôtres.
+\item Depuis le tableau de bord, choisissez \bouton{Add New} puis \bouton{Project}, et importez votre dépôt.
+\item Vérifiez les paramètres : modèle Vite, commande \texttt{npm run build}, dossier de sortie \texttt{dist}.
+\item Ouvrez la section des variables d'environnement et ajoutez les deux variables du chapitre~\chapref{ch:fichiers}, \texttt{VITE\_SUPABASE\_URL} et \texttt{VITE\_SUPABASE\_PUBLISHABLE\_KEY}, avec leurs valeurs.
+\item Lancez le déploiement avec \bouton{Deploy} et patientez pendant la construction.
+\item Récupérez l'adresse publique affichée à la fin.
+\item Ouvrez cette adresse sur le téléphone et testez le parcours de commande.
+\item Modifiez un fichier sur GitHub (chapitre~\chapref{ch:github}), par exemple le titre de la page d'accueil.
+\item Revenez sur Vercel : un nouveau déploiement doit apparaître et, une fois terminé, afficher le changement.
+\end{enumerate}
+
+\figureecrans{vercel_importer_projet.png}{Import du dépôt}{vercel_variables_env.png}{Variables d'environnement}{vercel_deploiement_reussi.png}{Déploiement réussi}{Trois écrans clés du déploiement Vercel. Illustrations à remplacer par vos captures (valeurs masquées).}{fig:vercel-ecrans}
+
+\textbf{Reconnaître la réussite.} Le dépôt apparaît dans la liste des projets, le déploiement affiche l'état « prêt », et l'adresse publique s'ouvre. Si la construction échoue, ouvrez le journal et lisez la première erreur (chapitre~\chapref{ch:erreurs}). Si l'application affiche une liste vide en ligne alors qu'elle fonctionne en local, vérifiez d'abord les noms des variables d'environnement. Pour une application à plusieurs adresses, la documentation de Vercel pour Vite décrit le fichier \texttt{vercel.json} de redirection.
+
+\textbf{Mettre à jour, aperçu et retour en arrière.} Chaque enregistrement sur la branche suivie déclenche un nouveau déploiement : c'est le cycle normal d'une correction (modifier sur GitHub, attendre la construction, tester l'adresse publique). Pour une modification risquée, travaillez sur une autre branche : Vercel peut générer une adresse d'aperçu qui permet de la tester sans toucher à la version en ligne. En cas de problème, le tableau de bord permet de rétablir un déploiement précédent, selon votre plan. Attention à un piège propre aux applications Vite : les variables sont intégrées à la construction ; si vous ajoutez ou changez une variable, il faut \emph{redéployer} pour qu'elle soit prise en compte.
+
+
+\section{Render : quand un serveur est nécessaire}
+Si votre application a un petit serveur (par exemple celui du chapitre~\chapref{ch:backend}, qui utilise une clé secrète), il ne peut pas tourner dans le navigateur : il doit être hébergé ailleurs, par exemple sur Render. Render ne remplace pas Vercel : il héberge des \emph{services} qui tournent en continu. Le principe de connexion est semblable.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Ouvrez le site de Render dans le navigateur du téléphone et créez un compte (la connexion avec GitHub est possible).
+\item Autorisez l'accès à GitHub, en le limitant au dépôt qui contient le serveur.
+\item Depuis le tableau de bord, choisissez de créer un nouveau service de type \bouton{Web Service}.
+\item Sélectionnez le dépôt et la branche à suivre.
+\item Choisissez le langage Node et le plan gratuit. Si une carte bancaire est demandée, vérifiez que vous n'avez pas sélectionné un plan payant.
+\item Renseignez la commande de construction (\texttt{npm install}) et la commande de démarrage (\texttt{node server.js}).
+\item Ajoutez les variables d'environnement du serveur : \texttt{SUPABASE\_URL}, \texttt{SUPABASE\_SECRET\_KEY} et \texttt{ORIGINE\_AUTORISEE} (l'adresse publique de l'interface).
+\item Lancez la création du service et suivez le déroulement dans les journaux.
+\item Quand le service est indiqué comme actif, ouvrez son adresse publique et testez une requête.
+\item À chaque enregistrement sur la branche suivie, Render reconstruit le service ; une construction qui échoue est annulée et la version en cours continue de tourner.
+\end{enumerate}
+
+\figureecrans{render_nouveau_service.png}{Création du service}{render_variables_env.png}{Variables d'environnement}{render_logs.png}{Journaux du service}{Trois écrans clés du déploiement sur Render. Illustrations à remplacer par vos captures (valeurs masquées).}{fig:render-ecrans}
+
+\textbf{Reconnaître la réussite.} Les journaux indiquent que le serveur écoute sur un port, et son adresse répond à un test. Ajoutez ensuite cette adresse dans une variable de Vercel et redéployez l'interface.
+
+\begin{attention}
+Un service gratuit de Render se met en veille après un moment d'inactivité et met de longues secondes à répondre au réveil ; ses fichiers locaux ne sont pas conservés. Ne le choisissez pas pour une boutique qui reçoit des commandes toute la journée. Ne saisissez jamais de carte bancaire sans lire ce qui est facturé.
+\end{attention}
+
+\section{Quand le déploiement échoue}
+Premier réflexe : lire le premier message d'erreur du journal (chapitre~\chapref{ch:erreurs}).
+
+\begin{table}[H]\centering
+\caption{Incidents de déploiement : cause probable et action.}\label{tab:depannage}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Symptôme} & \textbf{Cause probable} & \textbf{Action}\\
+\midrule
+Construction en échec, module introuvable & Dépendance absente de \texttt{package.json} & Faire ajouter la dépendance, enregistrer, laisser reconstruire\\
+Erreur 404 en rechargeant une adresse & Pas de redirection pour l'application à plusieurs pages & Ajouter \texttt{vercel.json} (chapitre Vite de la documentation)\\
+Liste vide en ligne, correcte en local & Variables absentes ou mal nommées ; construction antérieure & Comparer les noms \texttt{VITE\_} puis redéployer\\
+Le service Render ne démarre pas & Mauvaise commande de démarrage ou mauvais port & Vérifier la commande et l'écoute du port fourni par l'hébergeur\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Vercel ou Render : que choisir ?}
+\begin{table}[H]\centering
+\caption{Deux hébergeurs, deux usages.}\label{tab:vercel-render}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Critère} & \textbf{Vercel} & \textbf{Render}\\
+\midrule
+Usage typique & Interface web, sites, applications front & Serveurs, API, services qui tournent en continu\\
+Dans BoutiqueFacile & Publie l'interface React & Héberge le serveur optionnel\\
+Variables & Interface : variables en \texttt{VITE\_} (publiques) & Serveur : secrets, jamais publiés\\
+Limites gratuites à vérifier & Usage non commercial & Mise en veille, expiration de base gratuite\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Une interface seule se publie sur Vercel ; si un serveur est indispensable, il va sur Render, et l'interface l'appelle par son adresse.
+
+\begin{erreurfrequente}
+Mettre une clé secrète dans une variable \texttt{VITE\_} de Vercel pour « que ça marche ». Elle serait publiée dans le code de l'interface. Les secrets vont sur le serveur, jamais dans l'interface.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Dépôt GitHub, import dans Vercel, variables d'environnement, déploiement, adresse publique. Un serveur éventuel va sur Render. Les offres gratuites ont des limites réelles et des conditions d'usage : lisez-les avant de publier un projet commercial.
+\end{aretenir}
+
+\begin{exercice}
+Déployez votre projet sur Vercel en suivant les douze étapes. Notez l'adresse publique, ouvrez-la sur votre téléphone, modifiez le titre de la page sur GitHub, et vérifiez le redéploiement. Écrivez ensuite en trois lignes ce qui changerait si l'application devait encaisser de vraies commandes.
+\end{exercice}
+
+\transition{L'application est en ligne. Mais publier n'est pas terminer : il reste à la surveiller et à l'entretenir.}

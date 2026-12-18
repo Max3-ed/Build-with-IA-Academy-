@@ -1,0 +1,104 @@
+% =====================================================================
+%  Chapitre 19 : Comprendre le backend
+% =====================================================================
+\chapter{Comprendre le backend}\label{ch:backend}
+
+L'interface de Mariam affiche des produits, mais ils sont écrits dans le code. Pour qu'ils viennent d'une vraie source, qu'une commande soit enregistrée et que seules les bonnes personnes la voient, il faut un backend. Ce chapitre explique ce qu'il fait, comment il dialogue avec l'interface, et quand notre pile en a besoin d'un séparé.
+
+\begin{objectifs}
+\begin{itemize}
+\item Décrire les quatre opérations d'un backend.
+\item Lire une API simple et comprendre les échanges de données.
+\item Distinguer la logique métier des simples lectures et écritures.
+\item Savoir quand ajouter un serveur séparé.
+\end{itemize}
+\end{objectifs}
+
+\section{Ce que fait un backend}
+Le \terme{backend} réalise quatre opérations. Il \emph{reçoit} les demandes envoyées par l'interface. Il \emph{vérifie} qu'elles sont valides et que leur auteur en a le droit. Il \emph{applique les règles} propres à l'activité. Enfin, il \emph{lit ou écrit} dans la base de données. L'interface, elle, ne doit jamais accéder directement à tout : elle demande, le backend décide.
+
+\section{Une API : des guichets bien définis}
+Une \terme{API} expose des « guichets » appelés \emph{routes}. Chacun combine une méthode (l'action) et un chemin (l'objet). Les échanges se font généralement en \terme{JSON}, un format de texte qui décrit des données sous forme de paires nom-valeur.
+
+\begin{table}[H]\centering
+\caption{Les routes de la version 1 de BoutiqueFacile.}\label{tab:routes}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Méthode} & \textbf{Chemin} & \textbf{Action} & \textbf{Qui ?}\\
+\midrule
+GET & /produits & Lire la liste des produits & Tout le monde\\
+GET & /produits/12 & Lire un produit & Tout le monde\\
+POST & /commandes & Créer une commande & Tout le monde\\
+GET & /commandes & Lire les commandes & Administratrice\\
+PATCH & /commandes/7 & Changer le statut & Administratrice\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}[caption={Exemple d'échange : la demande de création d'une commande.},label={lst:json}]
+POST /commandes
+{
+  "nom": "Aicha K.",
+  "telephone": "0100000000",
+  "lignes": [ { "produit_id": 12, "quantite": 2 } ]
+}
+\end{lstlisting}
+
+\section{La logique métier}
+La \terme{logique métier} regroupe les règles propres à votre activité : le total d'une commande est la somme des prix multipliés par les quantités ; un stock ne peut pas devenir négatif ; une commande remise ne peut pas redevenir nouvelle. Ces règles doivent vivre là où on peut les \emph{faire respecter}. Un calcul fait uniquement dans l'interface peut être contourné : seul un calcul fait côté serveur ou dans la base est digne de confiance.
+
+\section{Avec notre pile : quand a-t-on besoin d'un serveur ?}
+Supabase construit une API à partir de vos tables : pour les lectures et écritures simples, l'interface lui parle directement et les règles d'accès de la base décident de ce qui est permis (chapitre~\chapref{ch:bdd-connexion}). Un serveur séparé, hébergé par exemple sur Render, devient nécessaire dans certains cas : utiliser une \emph{clé secrète} qui ne doit jamais atteindre le navigateur, recevoir un message d'un service externe, faire un calcul sensible comme celui du total d'une commande.
+
+\begin{lstlisting}[caption={Extrait d'un petit serveur Node avec Express (chemin \texttt{server.js}).},label={lst:express}]
+import express from 'express'
+import cors from 'cors'
+import { createClient } from '@supabase/supabase-js'
+
+const app = express()
+app.use(cors({ origin: process.env.ORIGINE_AUTORISEE }))
+app.use(express.json())
+const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY)
+
+app.post('/api/commandes', async (req, res) => {
+  const { nom, telephone, lignes } = req.body
+  if (!nom || !telephone || !Array.isArray(lignes) || lignes.length === 0) {
+    return res.status(400).json({ erreur: 'Donnees invalides' })
+  }
+  const ids = lignes.map((l) => l.produit_id)
+  const { data: produits, error } = await supabase
+    .from('produits').select('id, prix_fcfa').in('id', ids)
+  if (error) return res.status(500).json({ erreur: 'Erreur serveur' })
+  const prix = Object.fromEntries(produits.map((p) => [p.id, p.prix_fcfa]))
+  if (lignes.some((l) => !(l.produit_id in prix) || !(l.quantite > 0))) {
+    return res.status(400).json({ erreur: 'Ligne invalide' })
+  }
+  const total = lignes.reduce((s, l) => s + prix[l.produit_id] * l.quantite, 0)
+  // ... enregistrer la commande avec ce total, puis repondre 201
+  res.status(201).json({ total })
+})
+
+app.listen(process.env.PORT || 3000)
+\end{lstlisting}
+
+Ce code fait trois choses à retenir : il valide les entrées, il relit les prix dans la base au lieu de croire ceux envoyés par le navigateur, et il lit les secrets dans des \emph{variables d'environnement} plutôt que de les écrire dans le fichier.
+
+\begin{erreurfrequente}
+Placer une clé secrète dans le code de l'interface. Tout ce qui est envoyé au navigateur peut être lu par n'importe qui. Les clés secrètes n'existent que côté serveur, dans des variables d'environnement (chapitre~\chapref{ch:fichiers}).
+\end{erreurfrequente}
+
+\begin{aretenir}
+Le backend reçoit, vérifie, applique les règles et accède aux données. Les calculs et les contrôles qui comptent se font côté serveur ou dans la base, jamais seulement dans l'interface.
+\end{aretenir}
+
+\begin{exercice}
+Pour votre projet, écrivez le tableau des routes sur le modèle du \cref{tab:routes}, avec la colonne « Qui ? ». Repérez les règles métier (au moins trois) et indiquez, pour chacune, où vous la ferez respecter : interface seule, serveur ou base.
+\end{exercice}
+
+\begin{promptbox}
+[fiche de contexte] Voici mes routes : [tableau]. Pour la route [méthode et chemin], décris en français : les données reçues, les vérifications à faire côté serveur, les règles métier appliquées, la réponse renvoyée en cas de succès et d'erreur. Ne génère pas de code, signale seulement les risques de sécurité.
+\notepersonnaliser{À personnaliser : vos routes et la route étudiée. Résultat attendu : une spécification que vous relisez avant de demander le code.}
+\end{promptbox}
+
+\transition{Nous connaissons les routes et les règles. Voyons comment construire une fonctionnalité complète, de l'écran jusqu'à l'enregistrement.}

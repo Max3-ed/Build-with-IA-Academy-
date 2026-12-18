@@ -1,0 +1,152 @@
+% =====================================================================
+%  Chapitre 31 : Réaliser un projet de bout en bout
+% =====================================================================
+\setpartie{VII}{Projet final, autonomie et évolution}{ch:projet-final}
+\chapter{Réaliser un projet de bout en bout}\label{ch:projet-final}
+
+Ce chapitre rassemble tout le manuel : vous allez construire BoutiqueFacile, de l'idée à l'adresse publique, avec un smartphone Android et des outils gratuits. Aucun prompt unique ne produit ce projet. Il avance en quatre phases et quatorze étapes, chacune avec son prompt, son contrôle et son erreur probable. Comptez plusieurs séances, pas une soirée.
+
+\begin{objectifs}
+\begin{itemize}
+\item Mener un projet complet depuis un téléphone, de la première idée à la publication.
+\item Appliquer à chaque étape le triptyque : demander, contrôler, enregistrer.
+\item Savoir quand la version 1 est terminée, et quoi reporter.
+\end{itemize}
+\end{objectifs}
+
+\section{Le périmètre de la version 1}
+La version réalisable depuis un téléphone comprend : une page d'accueil avec le catalogue, un panier, l'envoi d'une commande, un espace administrateur protégé avec gestion des produits, liste des commandes et changement de statut, et un petit tableau de bord (nombre de commandes par statut). Elle est responsive, utilise Supabase pour les données et les comptes, et se publie sur Vercel. Le paiement en ligne, la livraison et la gestion fine du stock sont reportés (chapitre~\chapref{ch:fonctionnalites}).
+
+\figureecrans{application_catalogue.png}{Catalogue}{application_panier.png}{Panier et commande}{application_admin.png}{Espace administrateur}{Les trois écrans principaux de BoutiqueFacile version 1, tels qu'ils doivent apparaître sur un téléphone. Illustrations à remplacer par vos captures.}{fig:app-finale}
+
+\section{Les quatre phases}
+\begin{table}[H]\centering
+\caption{Parcours de BoutiqueFacile depuis un smartphone Android : étapes 1 à 7.}\label{tab:parcours1}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{p{0.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{N°} & \textbf{Étape} & \textbf{Contrôle à effectuer} & \textbf{Erreur probable}\\
+\midrule
+\multicolumn{4}{l}{\cellcolor{terre!12}\textbf{Phase A : préparer}}\\
+1 & Décrire l'idée à l'assistant gratuit & L'énoncé du problème tient en deux phrases & Idée trop large\\
+2 & Obtenir le cahier des charges & Huit rubriques, critères vérifiables & Fonctions inutiles ajoutées\\
+3 & Fixer la pile technique & React, Vite, Supabase, Vercel validés & Mélange d'architectures\\
+\multicolumn{4}{l}{\cellcolor{terre!12}\textbf{Phase B : données}}\\
+4 & Créer le projet Supabase & Projet visible, mot de passe noté ailleurs & Mot de passe perdu\\
+5 & Créer les tables (SQL) & Trois tables, contraintes présentes & Script exécuté deux fois\\
+6 & Activer les règles d'accès & RLS activée, tests de lecture refusée & RLS laissée désactivée\\
+7 & Créer le compte administratrice & Rôle \texttt{admin} promu à la main & Rôle modifiable par l'utilisateur\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Parcours de BoutiqueFacile : étapes 8 à 14.}\label{tab:parcours2}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{p{0.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{N°} & \textbf{Étape} & \textbf{Contrôle à effectuer} & \textbf{Erreur probable}\\
+\midrule
+\multicolumn{4}{l}{\cellcolor{terre!12}\textbf{Phase C : construire}}\\
+8 & Créer le dépôt GitHub privé & README et cahier des charges présents & Clé collée dans un fichier\\
+9 & Générer et ajouter les fichiers un par un & Chaque fichier relu avant l'enregistrement & Fichier collé au mauvais chemin\\
+10 & Connecter l'interface à la base & Produits affichés depuis Supabase & Variables mal nommées\\
+11 & Construire la commande et l'espace admin & Tests T1 à T5 du plan réussis & Double envoi de commande\\
+\multicolumn{4}{l}{\cellcolor{terre!12}\textbf{Phase D : publier et améliorer}}\\
+12 & Déployer sur Vercel & Adresse publique, parcours testé sur téléphone & Variables oubliées sur Vercel\\
+13 & Demander une amélioration à l'assistant & Une seule modification, expliquée & Changement qui casse autre chose\\
+14 & Modifier sur GitHub et vérifier le redéploiement & Le changement apparaît en ligne & Mauvaise branche surveillée\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Les prompts clés, étape par étape}
+Chaque étape s'appuie sur la bibliothèque du chapitre~\chapref{ch:bibliotheque}. Voici les trois moments les plus délicats.
+
+\begin{promptbox}
+\textbf{Étape 9 (un fichier à la fois).} [fiche de contexte] [arborescence actuelle] Écris uniquement le fichier \texttt{src/Catalogue.jsx} : il affiche la liste des produits actifs lue dans Supabase, avec nom, prix en F CFA et bouton Ajouter au panier. Écris le chemin du fichier en première ligne. Ne modifie aucun autre fichier.
+\end{promptbox}
+
+\begin{promptbox}
+\textbf{Étape 11 (une fonctionnalité complète).} [fiche de contexte] [tables] Voici \texttt{Panier.jsx} : [code]. Écris le formulaire de commande et la fonction \texttt{envoyerCommande}. Désactive le bouton pendant l'envoi. Affiche un message de succès ou d'erreur. Liste ensuite trois tests à faire sur mon téléphone.
+\end{promptbox}
+
+\begin{promptbox}
+\textbf{Étape 13 (une amélioration sans casse).} [fiche de contexte] Je veux ajouter [amélioration]. Avant de coder, indique quels fichiers seraient modifiés, quels risques cela crée pour les fonctions existantes, et propose le plus petit changement possible.
+\end{promptbox}
+
+\section{L'espace administrateur en détail}
+L'étape 11 est la plus riche : elle réunit interface, base, règles d'accès et rôles. Voici le cœur de l'écran qui affiche les commandes et permet à la gérante de changer leur statut. Lisez-le sans chercher à tout retenir : repérez simplement les trois opérations (charger, afficher, modifier).
+
+\begin{lstlisting}[language=JavaScript,caption={Extrait de \texttt{src/AdminCommandes.jsx}.},label={lst:admin}]
+import { useEffect, useState } from 'react'
+import { supabase } from './supabaseClient.js'
+
+const STATUTS = ['nouvelle', 'payee', 'livree', 'annulee']
+
+export default function AdminCommandes() {
+  const [commandes, setCommandes] = useState([])
+  const [erreur, setErreur] = useState('')
+
+  async function charger() {
+    const { data, error } = await supabase
+      .from('commandes').select('*').order('cree_le', { ascending: false })
+    if (error) setErreur('Lecture impossible.')
+    else setCommandes(data)
+  }
+  useEffect(() => { charger() }, [])
+
+  async function changerStatut(id, statut) {
+    const { error } = await supabase
+      .from('commandes').update({ statut }).eq('id', id)
+    if (error) setErreur('Mise a jour refusee.')
+    else charger()
+  }
+  // ... affichage : une liste de commandes, un menu de statuts par commande
+}
+\end{lstlisting}
+
+Le contrôle essentiel n'est pas visuel : connectée en administratrice, la liste doit s'afficher et le changement de statut fonctionner ; déconnectée, ou connectée avec un compte non administrateur, la même lecture doit renvoyer une liste vide ou un refus (chapitre~\chapref{ch:securite}). Le petit tableau de bord se calcule à partir de cette même liste, en comptant les commandes de chaque statut : inutile d'ajouter une nouvelle requête pour la version 1.
+
+\section{Tenir le journal du projet}
+Un journal court transforme vos échecs en savoir-faire. Voici un extrait réaliste, à imiter.
+
+\begin{table}[H]\centering
+\caption{Extrait du journal de projet de BoutiqueFacile.}\label{tab:journal-projet}
+\small\sffamily\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{p{1.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Séance} & \textbf{Étape} & \textbf{Problème rencontré} & \textbf{Solution}\\
+\midrule
+3 & 9 : catalogue & Liste de produits vide & Politique de lecture manquante sur la table des produits\\
+5 & 12 : déploiement & Page blanche en ligne & Variables d'environnement absentes sur l'hébergeur\\
+6 & 13 : amélioration & Le panier ne s'ajoute plus & Retour au commit précédent, puis changement plus petit\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quand on est bloquée}
+Revenez d'abord à la dernière version qui fonctionnait, grâce à l'historique GitHub. Isolez ensuite le problème : un seul écran, un seul message d'erreur. Formulez-le par écrit, avec le fichier concerné et ce que vous avez essayé, puis demandez à l'assistant un diagnostic avant tout correctif. Si deux tentatives échouent, changez de méthode : relisez la documentation officielle de l'outil, ou demandez l'avis d'une personne de confiance. Ne cédez jamais à la tentation de désactiver une protection (par exemple les règles d'accès) « pour voir si ça marche ».
+
+\section{Ce qu'il ne faut pas déléguer}
+Certaines décisions restent humaines : ce que l'application doit faire pour de vrai, qui peut lire quelles données, ce qui est publié, ce qui est dit aux utilisateurs sur leurs données, et le moment où la version est assez bonne pour être publiée. L'IA propose du code et des explications ; vous répondez du résultat.
+
+\section{Contrôle final avant d'annoncer la version 1}
+Avant de partager l'adresse, passez en revue six points, en vous aidant de la checklist de l'annexe~C. Les cinq tests du plan réussissent, sur au moins deux navigateurs. Déconnectée, la visiteuse ne lit aucune commande. Aucun mot de passe ni aucune clé secrète n'apparaît dans les fichiers du dépôt ni dans son historique. Les variables d'environnement sont déclarées sur l'hébergeur et ne contiennent que l'adresse du projet et la clé publique. Une sauvegarde des tables a été exportée. Enfin, la gérante sait ce que la version 1 ne fait pas : elle confirme les paiements elle-même, et vérifie le total de chaque commande avant de la valider.
+
+\section{Variante avec Render}
+Pour une version plus sûre, le total de chaque commande est recalculé par un petit serveur (chapitre~\chapref{ch:backend}) hébergé sur Render, qui utilise la clé secrète. L'interface lui envoie la commande à la place de la base. Cette variante ajoute deux étapes (créer le service Render, déclarer ses variables) et un risque : le service gratuit s'endort et répond lentement au réveil. Réservez-la à une boutique réelle et prévoyez un plan adapté.
+
+\begin{erreurfrequente}
+Demander à l'assistant de « tout faire d'un coup » quand une étape se passe mal. Revenez à la dernière étape validée, isolez le problème, et ne demandez qu'un seul changement à la fois.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Quatre phases, quatorze étapes, un contrôle à chaque fois. La version 1 est terminée quand les cinq tests du plan réussissent sur un téléphone, que les permissions sont vérifiées, et que l'adresse publique répond.
+\end{aretenir}
+
+\begin{exercice}
+Réalisez le parcours complet avec votre propre projet (ou BoutiqueFacile) en suivant les quatorze étapes, et tenez un journal : date, étape, prompt utilisé, problème rencontré, solution. Terminez par la checklist de lancement de l'annexe~C et présentez l'application à trois personnes.
+\end{exercice}
+
+\transition{Un premier projet livré est un point de départ. Le chapitre suivant explique comment en faire une pratique durable.}

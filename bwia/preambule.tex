@@ -1,0 +1,75 @@
+% =====================================================================
+%  BUILD WITH IA ACADEMY : « De l'idée à l'application »
+%  preambule.tex : packages, polices, couleurs, mise en page
+%  Compatible XeLaTeX et LuaLaTeX (fontspec + polyglossia).
+% =====================================================================
+
+% ---------- Polices et langue ----------
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.93]
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,left=2.5cm,right=2.3cm,top=2.3cm,bottom=2.5cm,
+            headheight=14pt,headsep=0.9cm,footskip=1.2cm]{geometry}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5}{13.7}}
+\renewcommand\small{\@setfontsize\small{9.5}{12}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8.5}{10.5}}
+\makeatother
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\raggedbottom
+\emergencystretch=2.5em
+
+% ---------- Couleurs (charte Build with IA Academy) ----------
+\usepackage[table]{xcolor}
+\definecolor{ivoire}{HTML}{F6F2E9}
+\definecolor{anthracite}{HTML}{292B28}
+\definecolor{terre}{HTML}{A9573D}
+\definecolor{olive}{HTML}{73785A}
+\definecolor{ocre}{HTML}{C19A55}
+\definecolor{grisdoux}{HTML}{E8E4DB}
+\usepackage{pagecolor}
+\pagecolor{ivoire}
+\color{anthracite}
+
+% ---------- Graphismes, encadrés, tableaux ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+
+% ---------- Code source ----------
+\usepackage{listings}
+
+% ---------- Titres, en-têtes, sommaire ----------
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[titles]{tocloft}
+
+% ---------- Liens (à charger en dernier) ----------
+\usepackage[colorlinks=true,linkcolor=terre,urlcolor=terre,citecolor=terre,
+            pdftitle={De l'idée à l'application},
+            pdfauthor={Build with IA Academy},
+            pdfsubject={Manuel de formation au développement assisté par l'IA},
+            pdflang={fr}]{hyperref}
+\usepackage{bookmark}
+\usepackage[nameinlink]{cleveref}
+\gappto\captionsfrench{\renewcommand\figurename{Figure}\renewcommand\tablename{Tableau}}
+\crefname{figure}{figure}{figures}\Crefname{figure}{Figure}{Figures}
+\crefname{table}{tableau}{tableaux}\Crefname{table}{Tableau}{Tableaux}
+\crefname{chapter}{chapitre}{chapitres}\Crefname{chapter}{Chapitre}{Chapitres}
+\crefname{section}{section}{sections}\Crefname{section}{Section}{Sections}
+\crefname{lstlisting}{extrait}{extraits}\Crefname{lstlisting}{Extrait}{Extraits}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  fam/.style={draw=anthracite!70,rounded corners=2pt,minimum height=17mm,text width=2.5cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=anthracite},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny}]
+\node[fam,fill=terre!12] (a) {\textbf{Demander}\\Comprendre, rédiger, générer\\[1pt]\itshape ChatGPT, Claude};
+\node[fam,fill=white,right=4mm of a] (b) {\textbf{Écrire}\\Ouvrir et modifier les fichiers\\[1pt]\itshape éditeur de code};
+\node[fam,fill=ocre!18,right=4mm of b] (c) {\textbf{Conserver}\\Garder l'historique des versions\\[1pt]\itshape Git, GitHub};
+\node[fam,fill=olive!15,right=4mm of c] (d) {\textbf{Publier}\\Rendre l'application accessible\\[1pt]\itshape Vercel, Render};
+\node[fam,fill=grisdoux,right=4mm of d] (e) {\textbf{Stocker}\\Données et comptes\\[1pt]\itshape Supabase, Firebase};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[fl] (\x)--(\y);}
+\foreach \x/\n in {a/1,b/2,c/3,d/4,e/5}{\node[num] at (\x.north west) {\n};}
+\end{tikzpicture}

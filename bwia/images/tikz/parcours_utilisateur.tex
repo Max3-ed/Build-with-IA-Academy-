@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  et/.style={draw=anthracite!70,fill=white,rounded corners=2pt,minimum height=12mm,text width=2.3cm,align=center,line width=.5pt},
+  fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,color=anthracite},
+  num/.style={circle,fill=terre,text=white,inner sep=0pt,minimum size=4.2mm,font=\sffamily\bfseries\tiny}]
+\node[et,fill=terre!12] (a) at (0,0) {\textbf{Découvrir}\\ ouvre le lien reçu sur WhatsApp};
+\node[et] (b) at (3.1,0) {\textbf{Choisir}\\ parcourt les produits};
+\node[et] (c) at (6.2,0) {\textbf{Commander}\\ remplit son panier et ses coordonnées};
+\node[et] (d) at (9.3,0) {\textbf{Confirmer}\\ voit « Commande reçue »};
+\node[et,fill=olive!15] (e) at (12.4,0) {\textbf{Être contactée}\\ Mariam valide la commande};
+\foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[fl] (\x)--(\y);}
+\foreach \x/\n in {a/1,b/2,c/3,d/4,e/5}{\node[num] at (\x.north west) {\n};}
+\node[font=\sffamily\scriptsize\itshape,text=anthracite!70,anchor=west] at (-1.15,-1.3) {Point de friction possible : si le panier ne se remplit pas bien sur petit écran, la cliente abandonne à l'étape 3.};
+\end{tikzpicture}

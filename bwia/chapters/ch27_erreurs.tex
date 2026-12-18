@@ -1,0 +1,64 @@
+% =====================================================================
+%  Chapitre 27 : Comprendre les erreurs
+% =====================================================================
+\chapter{Comprendre les erreurs}\label{ch:erreurs}
+
+Un message d'erreur n'est pas une insulte : c'est l'indice le plus précis dont vous disposez. Le lire calmement, puis le transmettre correctement à l'IA, résout la majorité des blocages. L'erreur la plus fréquente des débutants est de coller seulement « ça ne marche pas ».
+
+\begin{objectifs}
+\begin{itemize}
+\item Reconnaître les quatre grandes familles d'erreurs et l'endroit où les lire.
+\item Extraire d'un message l'information utile : fichier, ligne, cause probable.
+\item Transmettre une erreur à l'IA sans divulguer de données sensibles.
+\end{itemize}
+\end{objectifs}
+
+\section{Où lire les erreurs}
+Les erreurs de \terme{construction} (build) surviennent quand le code ne peut pas être assemblé : elles s'affichent dans les journaux de Vercel ou de Render, avec le nom du fichier et la ligne. Les erreurs d'\terme{exécution} surviennent dans le navigateur, quand l'application tourne : elles apparaissent dans la \terme{console} du navigateur. Les erreurs \terme{réseau} se reconnaissent à un code : 401 ou 403 (accès refusé), 404 (introuvable), 500 (erreur du serveur). Les erreurs de \terme{base de données} portent souvent le mot « permission » ou « violates » (une contrainte n'est pas respectée).
+
+Un \terme{journal} (log) est la liste, datée, de ce qu'un service a fait. Sur Vercel et Render, il se consulte depuis la page du déploiement ou du service.
+
+\begin{methodemobile}
+La console du navigateur est difficile d'accès sur un téléphone. Deux solutions : afficher l'erreur directement dans l'application pendant les tests (un message avec le texte de l'erreur), et lire les journaux de construction dans les pages Vercel ou Render, qui s'ouvrent normalement sur mobile.
+\end{methodemobile}
+\begin{methodeordi}
+Ouvrez l'application, puis les outils de développement du navigateur (souvent la touche F12) et l'onglet Console. Les erreurs en rouge sont les premières à lire, en commençant par la plus ancienne.
+\end{methodeordi}
+
+\begin{table}[H]\centering
+\caption{Symptôme, cause probable et premier réflexe.}\label{tab:symptomes}
+\small\sffamily\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Symptôme} & \textbf{Cause probable} & \textbf{Premier réflexe}\\
+\midrule
+Le déploiement échoue & Une erreur de code ou une dépendance manquante & Lire la première ligne rouge du journal de construction\\
+Page blanche & Erreur d'exécution au chargement & Lire la console ou afficher l'erreur\\
+Liste de produits vide & Règles d'accès ou variables absentes & Vérifier les politiques et les variables de l'hébergeur\\
+Erreur « permission denied » & Règle d'accès manquante ou droit de table & Relire la politique concernée\\
+Fonctionne en local, pas en ligne & Variable d'environnement non déclarée sur l'hébergeur & Comparer les noms des variables\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Transmettre une erreur à l'IA}
+Une bonne demande de diagnostic contient : ce que vous vouliez faire, ce qui s'est passé, le message complet (le \emph{premier}, pas le dernier), le fichier concerné et ce que vous avez déjà essayé. Avant de coller, \textbf{masquez les informations sensibles} : clés, mots de passe, adresses e-mail, numéros de téléphone de clientes, adresse complète du projet. Remplacez-les par des repères comme \texttt{[CLE\_MASQUEE]}.
+
+\begin{erreurfrequente}
+Coller une trace d'erreur complète sans la relire. Elle contient parfois des valeurs de variables ou des adresses personnelles. Relisez-la, masquez, puis envoyez.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Construction, exécution, réseau, base de données : quatre familles, quatre endroits où chercher. Lisez le premier message, masquez les secrets, et donnez à l'IA le contexte avant de réclamer un correctif.
+\end{aretenir}
+
+\begin{exercice}
+Cassez volontairement votre application sur une copie : renommez une variable ou supprimez une virgule, puis déployez ou rechargez. Lisez l'erreur, identifiez sa famille et le fichier concerné, rédigez une demande de diagnostic avec les informations masquées, puis réparez.
+\end{exercice}
+
+\begin{promptbox}
+Je voulais [objectif]. Voici ce qui se passe : [description]. Message d'erreur (les secrets sont masqués) : [message]. Fichier concerné : [chemin et contenu]. J'ai déjà essayé : [essais]. Avant de proposer une correction, explique-moi la cause probable en deux phrases, puis modifie uniquement ce fichier.
+\notepersonnaliser{À personnaliser : tous les crochets. Résultat attendu : une explication, puis une correction limitée à un fichier.}
+\end{promptbox}
+
+\transition{Les erreurs sont comprises ; il faut maintenant conserver proprement chaque version du code. C'est le rôle de GitHub.}

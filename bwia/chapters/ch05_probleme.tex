@@ -1,0 +1,63 @@
+% =====================================================================
+%  Chapitre 5 : Identifier un problème réel
+% =====================================================================
+\setpartie{II}{Trouver et structurer son idée}{ch:probleme}
+\chapter{Identifier un problème réel}\label{ch:probleme}
+
+Les applications utiles naissent rarement d'une technologie séduisante. Elles naissent d'une gêne quotidienne que quelqu'un a fini par ne plus supporter : un cahier qui se perd, une liste qui n'est jamais à jour, une même question posée vingt fois par message. Avant de demander quoi que ce soit à une IA, il faut donc apprendre à repérer un vrai problème, et à le décrire assez précisément pour qu'on puisse le résoudre.
+
+\begin{objectifs}
+\begin{itemize}
+\item Repérer une difficulté réelle dans votre environnement, au lieu de partir d'un outil.
+\item Mesurer la fréquence et le coût d'un problème avec trois questions simples.
+\item Formuler un énoncé de problème en deux phrases, utilisable dans un prompt.
+\end{itemize}
+\end{objectifs}
+
+\section{Partir de ce que l'on observe}
+Un problème réel se reconnaît à trois signes : il se répète, il coûte quelque chose (du temps, de l'argent, de la confiance), et les personnes concernées ont déjà inventé une solution de fortune. Ce dernier signe est le plus précieux : le cahier, le tableau tracé sur un mur ou le groupe de discussion qui sert de registre montrent exactement ce que l'application devra remplacer.
+
+Pour les repérer, observez pendant une semaine, notez ce qui vous agace ou agace les autres, puis posez trois questions à chaque fois : \emph{qui} est gêné, \emph{à quelle fréquence}, et \emph{que fait-on aujourd'hui} pour s'en sortir ?
+
+\begin{table}[H]\centering
+\caption{Six situations courantes où une application peut aider, et la friction à observer.}\label{tab:problemes}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Situation} & \textbf{Friction observée} & \textbf{Coût possible}\\
+\midrule
+Inscriptions dans un établissement & Fiches papier recopiées plusieurs fois, listes différentes selon les services & Erreurs, files d'attente, retards\\
+Commandes d'une boutique & Commandes reçues par messages, stock tenu de mémoire & Doublons, ventes manquées\\
+Rendez-vous & Créneaux notés à la main, oublis, appels à répétition & Clients perdus, temps passé au téléphone\\
+Dépenses & Reçus dispersés, aucun total à la fin du mois & Décisions prises sans chiffres\\
+Réservation de services & Disponibilités confirmées par appel & Réservations croisées\\
+Suivi d'une association & Cotisations et présences dans des carnets différents & Conflits, absence d'historique\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formuler le problème en deux phrases}
+Un bon énoncé de problème ne contient aucune solution. Il suit une formule simple : \emph{[Qui] rencontre [quelle difficulté] quand [dans quelle situation], ce qui provoque [quelle conséquence].} Puis une seconde phrase décrit l'état actuel : \emph{Aujourd'hui, [comment on s'en sort].}
+
+\begin{filrouge}
+Après une semaine d'observation, Mariam note : « Je reçois mes commandes par messages, parfois à des heures où je suis avec des clientes. J'en perds quelques-unes dans la conversation, et deux clientes ont déjà réservé le même article. Aujourd'hui, je recopie tout dans un cahier le soir. » Son énoncé devient : \emph{La gérante d'une petite boutique perd ou duplique des commandes reçues par messages, ce qui coûte des ventes et de la confiance. Aujourd'hui, elle recopie les commandes dans un cahier chaque soir.}
+\end{filrouge}
+
+\begin{erreurfrequente}
+Partir de la technologie : « je veux faire une application avec l'IA ». Cette phrase décrit un moyen, pas un problème. Un autre piège est l'énoncé trop large (« améliorer la gestion de l'école ») : il est impossible à tester. Choisissez un problème assez petit pour être résolu par une première version.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un bon point de départ est une gêne répétée, coûteuse, que les gens contournent déjà. Écrivez-la en deux phrases, sans solution, avant toute demande à une IA.
+\end{aretenir}
+
+\begin{exercice}
+Pendant sept jours, notez chaque soir une difficulté rencontrée dans votre travail ou votre entourage (une ligne par jour). À la fin, choisissez celle qui revient le plus souvent. Répondez aux trois questions (qui, fréquence, solution de fortune) puis rédigez l'énoncé en deux phrases.
+\end{exercice}
+
+\begin{promptbox}
+Je veux clarifier un problème avant de penser à une solution. Voici ma description : [vos notes]. Pose-moi, cinq à la fois, les questions qui permettent de comprendre : qui est concerné, à quelle fréquence, ce qui se fait aujourd'hui, ce que cela coûte. Quand tu auras assez d'informations, reformule le problème en deux phrases, sans proposer de solution.
+\notepersonnaliser{À personnaliser : vos notes d'observation. Résultat attendu : un énoncé en deux phrases que vous pouvez corriger.}
+\end{promptbox}
+
+\transition{Le problème est posé. Il reste à imaginer l'application qui y répond, sans tomber dans le piège de vouloir tout résoudre.}

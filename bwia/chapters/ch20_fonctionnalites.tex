@@ -1,0 +1,98 @@
+% =====================================================================
+%  Chapitre 20 : Construire les fonctionnalités principales
+% =====================================================================
+\chapter{Construire les fonctionnalités principales}\label{ch:fonctionnalites-principales}
+
+Une fonctionnalité utile traverse toute l'application : un bouton, des données, des règles, une confirmation. On l'appelle une \terme{tranche verticale}. Construire par tranches plutôt que par couches (d'abord tous les écrans, puis toutes les données) donne quelque chose qui marche dès le premier jour. Ce chapitre construit la plus importante de BoutiqueFacile : envoyer une commande.
+
+\begin{objectifs}
+\begin{itemize}
+\item Décomposer une fonctionnalité en sept étapes, de l'interface à la confirmation.
+\item Demander à l'IA chaque étape en lui fournissant le bon contexte.
+\item Tester la fonctionnalité de bout en bout.
+\end{itemize}
+\end{objectifs}
+
+\section{La tranche « envoyer une commande »}
+\begin{figure}[H]\centering
+\input{images/tikz/tranche_verticale}
+\caption{La fonctionnalité traverse sept couches, de l'écran à la confirmation.}\label{fig:tranche}
+\end{figure}
+
+Partez du cas d'utilisation : « En tant que cliente, je veux envoyer ma commande en donnant mon nom et mon téléphone, afin que la boutique la reçoive. » Puis avancez couche par couche, en vérifiant chacune avant la suivante.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Les données.} Deux tables : \texttt{commandes} et \texttt{lignes\_commande} (chapitre~\chapref{ch:bdd}).
+\item \textbf{Les règles d'accès.} La visiteuse peut \emph{créer} une commande, jamais la lire ; seule l'administratrice lit les commandes (chapitre~\chapref{ch:securite}).
+\item \textbf{L'interface.} Le panier et le formulaire du chapitre~\chapref{ch:frontend}.
+\item \textbf{La logique d'envoi.} Une fonction qui enregistre la commande puis ses lignes.
+\item \textbf{La confirmation.} Un message de succès, ou d'erreur avec possibilité de réessayer.
+\end{enumerate}
+
+\section{La logique d'envoi}
+La fonction ci-dessous regroupe le panier par produit, enregistre la commande puis ses lignes. L'identifiant de la commande est créé \emph{avant} l'envoi : ainsi, la cliente n'a pas besoin de pouvoir relire la commande pour la lier à ses lignes. Le client Supabase est défini au chapitre~\chapref{ch:bdd-connexion}.
+
+\begin{lstlisting}[caption={Fichier \texttt{src/envoyerCommande.js} : enregistre une commande et ses lignes.},label={lst:envoi}]
+import { supabase } from './supabaseClient.js'
+
+export async function envoyerCommande({ nom, telephone }, panier) {
+  const id = crypto.randomUUID()
+  const total = panier.reduce((somme, p) => somme + p.prix, 0)
+
+  const { error } = await supabase.from('commandes').insert({
+    id, client_nom: nom, client_telephone: telephone, total_fcfa: total,
+  })
+  if (error) throw error
+
+  const regroupe = {}
+  for (const p of panier) {
+    regroupe[p.id] ??= { commande_id: id, produit_id: p.id, quantite: 0, prix_unitaire_fcfa: p.prix }
+    regroupe[p.id].quantite += 1
+  }
+  const { error: erreurLignes } = await supabase
+    .from('lignes_commande').insert(Object.values(regroupe))
+  if (erreurLignes) throw erreurLignes
+}
+\end{lstlisting}
+
+Cette version a deux limites qu'il faut connaître. Les deux enregistrements se font l'un après l'autre : si le second échoue, une commande sans lignes reste dans la base. Et le total est calculé par l'interface, donc modifiable par un utilisateur malveillant. La version 1 les accepte parce que la gérante vérifie chaque commande avant de la valider ; la solution propre (une fonction de base de données ou un petit serveur qui recalcule tout) est présentée au chapitre~\chapref{ch:securite}.
+
+\section{Tester de bout en bout}
+Le test de la tranche suit le parcours de la cliente (\cref{fig:parcours}) : ouvrir l'application sur un téléphone, ajouter trois articles, remplir le formulaire, envoyer, constater la confirmation, puis vérifier dans la base que la commande et ses trois lignes existent. Testez aussi les cas d'échec : champ vide, connexion coupée au moment de l'envoi, double appui rapide sur le bouton.
+
+\begin{table}[H]\centering
+\caption{Tests de la fonctionnalité « envoyer une commande ».}\label{tab:tests-commande}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{grisdoux}\textbf{Test} & \textbf{Résultat attendu}\\
+\midrule
+Trois articles, coordonnées valides & Commande et trois lignes présentes dans la base, message de succès\\
+Nom vide & Message d'erreur sous le champ, rien d'enregistré\\
+Téléphone avec des lettres & Message d'erreur, rien d'enregistré\\
+Connexion coupée à l'envoi & Message d'erreur avec possibilité de réessayer\\
+Double appui sur le bouton & Une seule commande créée\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le dernier test révèle souvent un défaut : sans précaution, deux appuis rapides créent deux commandes. La parade est simple (désactiver le bouton pendant l'envoi), et c'est précisément le genre de détail que vous découvrirez en testant sur un vrai téléphone plutôt qu'en lisant le code.
+
+\begin{erreurfrequente}
+Valider une fonctionnalité parce que « le bouton affiche un message ». Le seul test qui compte est la présence de la commande dans la base, avec les bonnes valeurs. Un message de succès affiché avant la fin de l'enregistrement est un piège classique.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Construisez par tranches verticales, du besoin jusqu'à la donnée enregistrée, et testez à chaque couche. Connaissez les limites de votre première version et notez-les dans le journal des décisions.
+\end{aretenir}
+
+\begin{exercice}
+Choisissez la fonctionnalité principale de votre projet et décomposez-la en couches comme dans la \cref{fig:tranche}. Pour chaque couche, écrivez le test qui prouve qu'elle fonctionne.
+\end{exercice}
+
+\begin{promptbox}
+[fiche de contexte] [tables existantes] Voici le composant du formulaire : [code]. Écris la fonction \texttt{envoyerCommande} dans \texttt{src/envoyerCommande.js} qui enregistre la commande puis ses lignes. Gère les erreurs en les renvoyant à l'appelant. Signale deux limites de cette approche et propose comment les traiter plus tard. Ne modifie aucun autre fichier.
+\notepersonnaliser{À personnaliser : tables, colonnes, composant. Résultat attendu : un fichier à ajouter, avec ses limites explicitées.}
+\end{promptbox}
+
+\transition{La fonctionnalité repose sur de nombreux fichiers. Avant de continuer, apprenons à les reconnaître et à les organiser.}

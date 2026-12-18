@@ -1,0 +1,205 @@
+% =====================================================================
+%  commandes.tex : titres, en-têtes, encadrés pédagogiques, commandes
+% =====================================================================
+
+% ---------- Utilitaires typographiques ----------
+\newcommand{\espace}[1]{{\addfontfeature{LetterSpace=12}#1}}
+\newcommand{\petitecap}[1]{\espace{\MakeUppercase{#1}}}
+
+% ---------- Titres de chapitre (la partie s'affiche en bandeau) ----------
+\makeatletter\newcommand{\chapapp}{\@chapapp}\makeatother
+\newcommand{\partprefix}{Partie }
+\newcommand{\partinfo}{}
+\newcommand{\setpartie}[3]{%
+  \gdef\partinfo{#1}\gdef\partinfotitre{#2}%
+  \addtocontents{toc}{\protect\contentsline{part}{\protect\numberline{#1}#2}{\protect\pageref{#3}}{}}}
+\newcommand{\chaptertitlestyle}[1]{%
+  \ifx\partinfo\empty\else
+    {\sffamily\bfseries\scriptsize\color{olive}\petitecap{\partprefix\partinfo\ \textperiodcentered\ \partinfotitre}\par}%
+    \vspace{3pt}{\color{olive}\rule{\linewidth}{0.5pt}}\par\vspace{16pt}%
+    \global\let\partinfo\empty
+  \fi
+  {\sffamily\bfseries\footnotesize\color{terre}\petitecap{\chapapp\ \thechapter}\par}\vspace{4pt}%
+  {\raggedright\fontsize{25}{29}\selectfont\bfseries\color{anthracite}#1\par}\vspace{9pt}%
+  {\color{terre}\rule{2.4cm}{2.2pt}}\par}
+\titleformat{\chapter}[block]{\normalfont}{}{0pt}{\chaptertitlestyle}
+\titlespacing*{\chapter}{0pt}{-8pt}{18pt}
+\titleformat{\section}{\sffamily\bfseries\fontsize{13}{16}\selectfont\color{anthracite}}
+  {\color{terre}\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{olive}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- En-têtes et pieds de page ----------
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ \textperiodcentered\ #1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{{\color{anthracite!25}\hrule width\headwidth height 0.4pt}\vskip 6pt}
+\fancyhead[L]{\sffamily\scriptsize\color{anthracite!65}\leftmark}
+\fancyhead[R]{\sffamily\scriptsize\color{terre}\espace{De l'idée à l'application}}
+\fancyfoot[L]{\sffamily\bfseries\fontsize{7}{9}\selectfont\color{terre}\petitecap{Build with IA Academy}}
+\fancyfoot[R]{\sffamily\bfseries\small\color{anthracite}\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\sffamily\bfseries\fontsize{7}{9}\selectfont\color{terre}\petitecap{Build with IA Academy}}%
+  \fancyfoot[R]{\sffamily\bfseries\small\color{anthracite}\thepage}}
+
+% ---------- Listes, légendes, code ----------
+\setlist{leftmargin=1.3em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize,1]{label={\color{terre}\textbullet}}
+\setlist[enumerate,1]{label={\color{terre}\bfseries\arabic*.}}
+\captionsetup{font={small,sf},labelfont={bf,color=terre},labelsep=period,
+  justification=raggedright,singlelinecheck=false,skip=6pt}
+\lstdefinestyle{bwia}{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{grisdoux},
+  keywordstyle=\color{terre}\bfseries,commentstyle=\color{olive}\itshape,
+  stringstyle=\color{ocre!70!anthracite},numbers=none,frame=single,rulecolor=\color{grisdoux},
+  framesep=6pt,breaklines=true,columns=fullflexible,showstringspaces=false,
+  aboveskip=8pt,belowskip=8pt}
+\lstset{style=bwia}
+
+% ---------- Mots et éléments en ligne ----------
+\newcommand{\terme}[1]{\textbf{#1}}                    % notion à sa première apparition
+\newcommand{\fichier}[1]{\texttt{#1}}                  % nom de fichier, de dossier, de commande
+\newcommand{\bouton}[1]{\tcbox[on line,colback=grisdoux,colframe=anthracite!30,boxrule=0.3pt,
+  arc=2pt,boxsep=1pt,left=2pt,right=2pt,top=0pt,bottom=0pt,fontupper=\sffamily\footnotesize]{#1}}
+
+% ---------- Encadrés pédagogiques ----------
+\tcbset{encadre/.style={enhanced,breakable,boxrule=0pt,arc=1.5pt,left=12pt,right=9pt,top=5pt,bottom=6pt,
+    before skip=9pt,after skip=9pt,fonttitle=\sffamily\bfseries\fontsize{7.5}{9}\selectfont\addfontfeature{LetterSpace=12},
+    toptitle=2pt,bottomtitle=0pt,titlerule=0pt,coltext=anthracite,fontupper=\small}}
+
+\newtcolorbox{objectifs}{encadre,colback=grisdoux,colframe=grisdoux,colbacktitle=grisdoux,coltitle=terre,
+  borderline west={3pt}{0pt}{terre},title={OBJECTIFS D'APPRENTISSAGE}}
+\newtcolorbox{aretenir}{encadre,colback=olive!14!ivoire,colframe=olive!14!ivoire,colbacktitle=olive!14!ivoire,
+  coltitle=olive,borderline west={3pt}{0pt}{olive},title={À RETENIR}}
+\newtcolorbox{erreurfrequente}{encadre,colback=terre!9!ivoire,colframe=terre!9!ivoire,colbacktitle=terre!9!ivoire,
+  coltitle=terre,borderline west={3pt}{0pt}{terre},title={ERREUR FRÉQUENTE}}
+\newtcolorbox{exemple}{encadre,colback=white!55!ivoire,colframe=ocre!70,boxrule=0.4pt,colbacktitle=white!55!ivoire,
+  coltitle=ocre!65!anthracite,borderline west={3pt}{0pt}{ocre},title={EXEMPLE CONCRET}}
+\newtcolorbox{attention}{encadre,colback=white!55!ivoire,colframe=terre,boxrule=0.6pt,colbacktitle=white!55!ivoire,
+  coltitle=terre,title={ATTENTION}}
+\newtcolorbox{conseil}{encadre,colback=white!55!ivoire,colframe=olive!70,boxrule=0.4pt,colbacktitle=white!55!ivoire,
+  coltitle=olive,borderline west={3pt}{0pt}{olive},title={CONSEIL}}
+\newtcolorbox{notion}[1]{encadre,colback=grisdoux,colframe=grisdoux,colbacktitle=grisdoux,coltitle=ocre!60!anthracite,
+  borderline west={3pt}{0pt}{ocre},title={NOTION : #1}}
+\newtcolorbox{synthese}{encadre,colback=anthracite,colframe=anthracite,colbacktitle=anthracite,coltitle=ocre,
+  coltext=ivoire,title={EN RÉSUMÉ}}
+\newtcolorbox{filrouge}{encadre,colback=olive!8!ivoire,colframe=olive!55,boxrule=0.4pt,colbacktitle=olive!8!ivoire,
+  coltitle=olive,title={FIL ROUGE \textperiodcentered\ BOUTIQUEFACILE}}
+\newcounter{exo}[chapter]
+\newtcolorbox{exercice}{encadre,colback=white!55!ivoire,colframe=anthracite!70,boxrule=0.5pt,colbacktitle=anthracite,
+  coltitle=ivoire,toptitle=2.5pt,bottomtitle=2.5pt,before title={\refstepcounter{exo}},
+  title={EXERCICE D'APPLICATION \thechapter.\theexo}}
+\newtcolorbox{promptbox}{encadre,colback=grisdoux,colframe=grisdoux,colbacktitle=grisdoux,coltitle=olive,
+  borderline west={3pt}{0pt}{olive},fontupper=\sffamily\small,title={PROMPT RÉUTILISABLE}}
+\newtcolorbox{methodemobile}{encadre,colback=olive!10!ivoire,colframe=olive!10!ivoire,colbacktitle=olive!10!ivoire,
+  coltitle=olive,borderline west={3pt}{0pt}{olive},title={MÉTHODE SMARTPHONE}}
+\newtcolorbox{methodeordi}{encadre,colback=grisdoux,colframe=grisdoux,colbacktitle=grisdoux,
+  coltitle=anthracite!70,borderline west={3pt}{0pt}{anthracite!50},title={MÉTHODE ORDINATEUR}}
+\newtcolorbox{promptcmp}[2]{enhanced,boxrule=0.4pt,arc=1.5pt,colback=white!55!ivoire,colframe=#2,
+  colbacktitle=#2,coltitle=white,fonttitle=\sffamily\bfseries\scriptsize,title={#1},fontupper=\sffamily\small,
+  left=7pt,right=7pt,top=4pt,bottom=5pt,toptitle=1.5pt,bottomtitle=1.5pt,
+  before skip=6pt,after skip=6pt,equal height group=cmp}
+
+% ---------- Transition en fin de chapitre ----------
+\newcommand{\notepersonnaliser}[1]{\par\smallskip{\footnotesize\itshape #1}}
+\newcommand{\transition}[1]{\par\vspace{6pt}{\small\itshape\color{anthracite!85}#1\par}}
+
+% ---------- Illustration : image réelle si fournie, sinon cadre repère ----------
+% \figureimage{fichier.png}{largeur (ex. 0.6)}{légende}{étiquette}{description de l'image à fournir}
+\newcommand{\figureimage}[5]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{images/#1}{\includegraphics[width=#2\linewidth]{images/#1}}{%
+    \begin{tcolorbox}[enhanced,width=#2\linewidth,colback=grisdoux,colframe=anthracite!40,boxrule=0.5pt,
+      frame style={dashed},arc=2pt,halign=center,valign=center,height=4.2cm]
+      {\sffamily\bfseries\small IMAGE À INSÉRER}\\[2pt]
+      {\ttfamily\footnotesize images/#1}\\[3pt]
+      {\sffamily\scriptsize #5}
+    \end{tcolorbox}}
+  \caption{#3}\label{#4}
+  \end{figure}}
+
+% ---------- Renvois vers un chapitre (repli temporaire tant que le chapitre n'existe pas) ----------
+\makeatletter
+\newcommand{\chapref}[1]{\ifcsname r@#1\endcsname\ref{#1}\else
+  \ifcsname chapnum@#1\endcsname\csname chapnum@#1\endcsname\else ??\fi\fi}
+\makeatother
+\expandafter\def\csname chapnum@ch:probleme\endcsname{5}
+\expandafter\def\csname chapnum@ch:idee\endcsname{6}
+\expandafter\def\csname chapnum@ch:fonctionnalites\endcsname{8}
+\expandafter\def\csname chapnum@ch:frontend\endcsname{18}
+\expandafter\def\csname chapnum@ch:bdd-connexion\endcsname{23}
+\expandafter\def\csname chapnum@ch:securite\endcsname{25}
+\expandafter\def\csname chapnum@ch:tests\endcsname{26}
+\expandafter\def\csname chapnum@ch:erreurs\endcsname{27}
+\expandafter\def\csname chapnum@ch:github\endcsname{28}
+\expandafter\def\csname chapnum@ch:deploiement\endcsname{29}
+\expandafter\def\csname chapnum@ch:pratique\endcsname{32}
+
+\expandafter\def\csname chapnum@ch:contexte\endcsname{12}
+\expandafter\def\csname chapnum@ch:utilisateurs\endcsname{7}
+\expandafter\def\csname chapnum@ch:cahier\endcsname{9}
+
+% ---------- Fiche de prompt complète (bibliothèque) ----------
+% \begin{fichepompt}{Titre}{Quand}{À personnaliser}{Résultat attendu} texte du prompt \end{fichepompt}
+\newtcolorbox{fichepompt}[4]{encadre,colback=grisdoux,colframe=grisdoux,colbacktitle=grisdoux,coltitle=olive,
+  borderline west={3pt}{0pt}{olive},fontupper=\sffamily\small,before skip=7pt,after skip=7pt,
+  title={PROMPT \textperiodcentered\ #1},
+  after upper={\par\smallskip{\footnotesize\itshape\rmfamily\color{anthracite!85} Quand l'utiliser : #2. À personnaliser : #3. Résultat attendu : #4.}}}
+\expandafter\def\csname chapnum@ch:auth\endcsname{24}
+\expandafter\def\csname chapnum@ch:bdd\endcsname{22}
+\expandafter\def\csname chapnum@ch:backend\endcsname{19}
+\expandafter\def\csname chapnum@ch:fichiers\endcsname{21}
+
+% ---------- Modèle de document à copier (texte brut) ----------
+\newtcolorbox{modele}[1]{enhanced,breakable,colback=white!55!ivoire,colframe=anthracite!55,boxrule=0.5pt,arc=1.5pt,
+  left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fonttitle=\sffamily\bfseries\scriptsize,coltitle=ivoire,colbacktitle=anthracite!80,title={MODÈLE : #1},
+  fontupper=\ttfamily\footnotesize,toptitle=2pt,bottomtitle=2pt}
+
+% ---------- Langage JavaScript pour listings ----------
+\lstdefinelanguage{JavaScript}{
+  keywords={const,let,var,function,return,import,export,from,async,await,if,else,for,of,new,default,throw,try,catch,true,false,null},
+  sensitive=true,comment=[l]{//},morecomment=[s]{/*}{*/},morestring=[b]',morestring=[b]"}
+
+% ---------- Trois captures d'écran de téléphone (hauteur fixe, repères si absentes) ----------
+% \figureecrans{f1.png}{légende 1}{f2.png}{légende 2}{f3.png}{légende 3}{légende générale}{étiquette}
+\newcommand{\phoneshot}[2]{%
+  \begin{minipage}[t]{0.3\linewidth}\centering
+  \IfFileExists{images/#1}{\includegraphics[height=5.3cm]{images/#1}}{%
+    \begin{tcolorbox}[enhanced,width=\linewidth,height=5.3cm,colback=grisdoux,colframe=anthracite!40,frame style={dashed},
+      boxrule=0.5pt,arc=2pt,halign=center,valign=center,left=2pt,right=2pt,before skip=0pt,after skip=0pt]
+      {\sffamily\bfseries\scriptsize IMAGE À INSÉRER}\\[2pt]{\ttfamily\tiny\detokenize{#1}}\\[2pt]{\sffamily\tiny #2}
+    \end{tcolorbox}}
+  \end{minipage}}
+\newcommand{\figureecrans}[8]{%
+  \begin{figure}[H]\centering
+  \phoneshot{#1}{#2}\hfill\phoneshot{#3}{#4}\hfill\phoneshot{#5}{#6}
+  \caption{#7}\label{#8}
+  \end{figure}}
+
+% ---------- Annexes et pages préliminaires ----------
+\newcommand{\setannexes}[2]{\gdef\partprefix{}\gdef\partinfo{Annexes}\gdef\partinfotitre{#1}%
+  \addtocontents{toc}{\protect\contentsline{part}{\protect\numberline{}Annexes}{\protect\pageref{#2}}{}}}
+\newcommand{\prelimtitre}[2]{%
+  {\sffamily\bfseries\scriptsize\color{olive}\petitecap{#1}\par}\vspace{3pt}{\color{olive}\rule{\linewidth}{0.5pt}}\par\vspace{14pt}%
+  {\raggedright\fontsize{25}{29}\selectfont\bfseries\color{anthracite}#2\par}\vspace{9pt}%
+  {\color{terre}\rule{2.4cm}{2.2pt}}\par\vspace{12pt}}
+\newcommand{\glossaire}[2]{\par\noindent{\sffamily\bfseries\small\color{terre}#1.}\ {\small #2}\par}
+% Mise en forme du sommaire
+\renewcommand{\cftpartfont}{\sffamily\bfseries\scriptsize\color{terre}}
+\renewcommand{\cftpartpagefont}{\sffamily\bfseries\scriptsize\color{terre}}
+\renewcommand{\cftchapfont}{\sffamily\bfseries\scriptsize}
+\renewcommand{\cftchappagefont}{\sffamily\bfseries\scriptsize}
+\renewcommand{\cftsecfont}{\sffamily\fontsize{7}{8.4}\selectfont}
+\renewcommand{\cftsecpagefont}{\sffamily\fontsize{7}{8.4}\selectfont}
+\setlength{\cftbeforepartskip}{7pt}\setlength{\cftbeforechapskip}{2.5pt}\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftpartnumwidth}{2.2em}\setlength{\cftchapindent}{0pt}\setlength{\cftchapnumwidth}{1.4em}
+\setlength{\cftsecindent}{1.4em}\setlength{\cftsecnumwidth}{2.1em}
+\renewcommand{\cftpartleader}{\cftdotfill{\cftdotsep}}\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{4}

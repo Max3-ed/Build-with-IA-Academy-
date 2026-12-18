@@ -1,0 +1,90 @@
+% =====================================================================
+%  Chapitre 2 : Découvrir les outils de travail
+% =====================================================================
+\chapter{Découvrir les outils de travail}\label{ch:outils}
+
+En une soirée, Mariam s'est inscrite sur cinq sites différents sans bien comprendre pourquoi. Elle a ensuite cherché sur GitHub un bouton pour « mettre son application en ligne », sans le trouver. Ce n'est pas surprenant : chaque outil a un rôle précis, et on les confond facilement. Ce chapitre remet de l'ordre.
+
+\begin{objectifs}
+\begin{itemize}
+\item Distinguer assistants IA, éditeurs de code, gestion de code, hébergeurs et services de données.
+\item Expliquer la différence entre Git et GitHub, et entre Vercel et Render.
+\item Connaître les limites réelles des offres gratuites avant de s'inscrire.
+\end{itemize}
+\end{objectifs}
+
+\section{Cinq familles d'outils, cinq rôles}
+Un projet d'application passe par cinq opérations, et chaque famille d'outils en prend une en charge (\cref{fig:carte-outils}). Le point essentiel : \emph{aucun outil ne fait tout}. L'assistant propose du code, mais ne le publie pas ; GitHub le conserve, mais ne le met pas en ligne ; l'hébergeur le publie, mais ne gère pas vos clients. Tous ces services s'ouvrent dans le navigateur d'un téléphone ; quelques écrans très denses y sont moins confortables, et le manuel le signale chaque fois.
+
+\begin{figure}[H]\centering
+\input{images/tikz/carte_outils}
+\caption{Les cinq familles d'outils et leur rôle dans un projet.}\label{fig:carte-outils}
+\end{figure}
+
+
+\section{Les paires qu'on confond}
+\textbf{Git et GitHub.} Git est un logiciel qui enregistre chaque version de vos fichiers, comme un carnet où l'on garde toutes les éditions successives d'un document. GitHub est un service en ligne qui héberge ces carnets et permet de les partager. Depuis un téléphone, on utilise l'interface web de GitHub : aucune installation de Git n'est nécessaire (chapitre~\chapref{ch:github}).
+
+\textbf{Vercel et Render.} Vercel publie des sites et des interfaces web et se met à jour à chaque modification du dépôt. Render sait aussi publier des sites statiques, mais il héberge surtout des \emph{services web} : des programmes qui tournent en continu et répondent aux demandes, comme un serveur ou une API. Le choix dépend de l'architecture du projet (chapitre~\chapref{ch:architecture}).
+
+\textbf{Supabase et Firebase.} Les deux fournissent une base de données, des comptes utilisateurs et du stockage de fichiers, sans que vous ayez à gérer un serveur. Supabase repose sur des tables liées entre elles ; Firebase organise les données en collections de documents. Notre fil rouge utilise Supabase, et Firebase est présenté en alternative (chapitre~\chapref{ch:bdd-connexion}). Il en existe d'autres, comme Netlify ou Cloudflare Pages pour l'hébergement : leurs conditions sont à vérifier de la même façon.
+
+Le \cref{tab:outils} récapitule les rôles et les confusions les plus courantes.
+
+\begin{table}[H]\centering
+\caption{Les outils présentés dans ce manuel, leur rôle et la confusion à éviter.}\label{tab:outils}
+\small\sffamily\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+\rowcolor{grisdoux}\textbf{Outil} & \textbf{Famille} & \textbf{Rôle en une phrase} & \textbf{À ne pas confondre avec}\\
+\midrule
+ChatGPT, Claude & Assistant IA & Comprendre, rédiger, générer et corriger du code à partir de vos instructions & Un hébergeur : ils ne publient rien\\
+Visual Studio Code & Éditeur de code & Ouvrir et modifier les fichiers d'un projet sur ordinateur & Un assistant IA : c'est un éditeur\\
+Git & Gestion de code & Enregistrer l'historique des modifications des fichiers & GitHub : Git est un logiciel\\
+GitHub & Gestion de code & Conserver le projet et son historique en ligne, partager, collaborer & Un hébergeur d'application\\
+Vercel & Hébergeur & Publier l'interface du site à partir du dépôt GitHub & Une base de données\\
+Render & Hébergeur & Publier des sites statiques et des services qui tournent en continu & Un simple « Vercel bis »\\
+Supabase & Données et comptes & Base de données, comptes utilisateurs, fichiers, API prête à l'emploi & Un hébergeur de site\\
+Cloudinary & Médias & Stocker les images et fournir une adresse pour chacune & Une base de données\\
+Firebase & Données et comptes & Même famille, côté Google : base documentaire, comptes, fichiers & Supabase : approche et tarifs différents\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Gratuit : oui, mais jusqu'où ?}
+Une offre gratuite n'est pas un engagement durable : elle peut changer. Les points ci-dessous ont été relevés dans les documentations officielles le 16~décembre~2026. Vérifiez-les avant de vous inscrire.
+
+\begin{itemize}
+\item \textbf{Vercel.} Le plan gratuit (Hobby) est réservé à un usage personnel et non commercial. Il convient aux exercices et aux projets d'apprentissage. Une boutique qui encaisse de vraies commandes relève d'un usage commercial : il faut alors un plan payant, ou un autre hébergeur dont on a lu les conditions.
+\item \textbf{Render.} Un service web gratuit s'endort après 15 minutes sans visite et met environ une minute à se réveiller ; ses fichiers locaux sont perdus à chaque redémarrage ; une base Postgres gratuite expire au bout de 30 jours. Render précise que ces instances ne sont pas destinées à la production.
+\item \textbf{Supabase.} Deux projets gratuits actifs au maximum. Un projet peu utilisé pendant une semaine est mis en pause. La base est limitée à 500~Mo par projet.
+\item \textbf{Firebase.} Le plan Spark est gratuit et ne demande aucun moyen de paiement. Mais certains produits, comme Cloud Storage et Cloud Functions, ne sont pas disponibles sans passer au plan Blaze, rattaché à un compte de facturation.
+\item \textbf{ChatGPT, Claude.} Les versions gratuites ont des limites d'usage qui varient et ne sont pas celles des versions payantes.
+\end{itemize}
+
+\begin{conseil}
+Créez vos comptes un par un, avec une adresse e-mail que vous contrôlez, un mot de passe différent pour chaque service et la vérification en deux étapes dès qu'elle est proposée. Notez dans un endroit privé quel service est lié à quelle adresse : vous en aurez besoin le jour où un accès sera perdu.
+\end{conseil}
+
+\begin{attention}
+Ne saisissez jamais une carte bancaire sans savoir ce qui peut être facturé, comment fixer une limite de dépense et comment résilier. Si un service exige une carte pour une fonction dont vous n'avez pas besoin, ne l'activez pas.
+\end{attention}
+
+\section{Téléphone seul, ou avec un ordinateur en appoint ?}
+Ce manuel est conçu pour qu'un smartphone Android et une connexion Internet suffisent : l'assistant, GitHub, Vercel, Render et Supabase se pilotent depuis leurs interfaces web. L'ordinateur est un confort, pas une condition. Il apporte surtout un grand écran, plusieurs fenêtres ouvertes en même temps et un copier-coller plus rapide entre l'assistant et les fichiers. Chaque fois que les deux méthodes diffèrent, deux encadrés les distinguent : \emph{Méthode smartphone} et \emph{Méthode ordinateur}.
+
+Soyons honnêtes sur les limites : sur un petit écran, certaines opérations sont plus longues, certains tableaux de bord sont moins lisibles, et une connexion instable peut interrompre une manipulation en cours. Cela demande de la patience, pas des compétences supplémentaires.
+
+\begin{erreurfrequente}
+Penser que « mettre le code sur GitHub » revient à « mettre l'application en ligne ». GitHub conserve les fichiers ; c'est un hébergeur, connecté à GitHub, qui les publie.
+\end{erreurfrequente}
+
+\begin{aretenir}
+Un outil, un rôle. Retenez la chaîne : l'assistant propose, GitHub conserve, l'hébergeur publie, la base stocke. Et lisez toujours les conditions de l'offre gratuite avant d'y bâtir un projet réel.
+\end{aretenir}
+
+\begin{exercice}
+Pour chaque situation, nommez la famille d'outil concernée. (a) « Je veux que mes clientes ouvrent l'application depuis leur téléphone. » (b) « J'ai cassé quelque chose et je veux revenir à hier. » (c) « Je veux enregistrer les commandes et les comptes clients. » (d) « Je veux qu'on m'explique ce message d'erreur. » (e) « Je veux modifier le fichier de la page d'accueil. » \emph{Réponses :} (a) hébergeur ; (b) gestion de code (Git, GitHub) ; (c) service de données ; (d) assistant IA ; (e) éditeur de code.
+\end{exercice}
+
+\transition{Ces outils travaillent ensemble selon un plan précis, appelé architecture. Voyons comment une demande circule de l'écran jusqu'à la base de données.}
