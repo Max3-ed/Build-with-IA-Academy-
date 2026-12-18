@@ -28,6 +28,17 @@ jobs:
           latexmk_shell_escape: true
           args: -interaction=nonstopmode -file-line-error
 
+      - name: Vérifier la limite de 120 pages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pages=$(pdfinfo bwia/main.pdf | awk '/^Pages:/ {print $2}')
+          echo "Nombre total de pages : $pages"
+          if [ "$pages" -gt 120 ]; then
+            echo "::error::Le document dépasse la limite de 120 pages ($pages pages)."
+            exit 1
+          fi
+
       - name: Publier le PDF
         if: success()
         uses: actions/upload-artifact@v4
