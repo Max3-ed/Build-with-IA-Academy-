@@ -1,35 +1,34 @@
-# Captures d'écran à fournir (18 emplacements)
+# Captures et illustrations du manuel
 
-Les captures doivent être réalisées depuis un téléphone Android ou un ordinateur selon l'écran présenté. **Aucun mot de passe, jeton, clé d'API, adresse e-mail personnelle ni donnée client ne doit être visible.** Utilisez des données de démonstration et masquez les valeurs sensibles. Format PNG recommandé.
+Les images doivent rester dans le dossier `images/` avec les noms exacts utilisés par les chapitres. Ne publiez jamais de mot de passe, clé API, jeton, adresse personnelle ou donnée client.
 
-## Chapitres 28, 29 et 31 (12 emplacements)
+## Chapitres 28, 29 et 31
 
-| Fichier (dans images/) | Chapitre | Ce que la capture doit montrer | État dans le dépôt |
+| Fichier | Chapitre | Contenu | État |
 |---|---:|---|---|
-| github_creer_depot.png | 28 | Écran de création d'un nouveau dépôt | Présente |
-| github_ajouter_fichier.png | 28 | Ajout ou création d'un fichier | Présente |
-| github_valider_commit.png | 28 | Enregistrement (commit) avec son message | Présente ; remplace l'ancien nom github_modifier_commit.png |
-| vercel_importer_projet.png | 29 | Import du dépôt GitHub dans Vercel | Présente |
-| vercel_variables_env.png | 29 | Variables d'environnement, valeurs masquées | Présente |
-| vercel_deploiement_reussi.png | 29 | Déploiement terminé avec l'adresse publique | Présente |
-| render_nouveau_service.png | 29 | Création d'un service web | Présente |
-| render_variables_env.png | 29 | Variables d'environnement, valeurs masquées | Présente |
-| render_logs.png | 29 | Journaux d'un service | Présente |
-| application_catalogue.png | 31 | Catalogue de BoutiqueFacile sur téléphone | Présente |
-| application_panier.png | 31 | Panier et formulaire de commande | Présente |
-| application_admin.png | 31 | Espace administrateur et commandes | Présente |
+| github_creer_depot.png | 28 | Création d'un dépôt GitHub | Présente |
+| github_ajouter_fichier.png | 28 | Ajout d'un fichier dans GitHub | Présente |
+| github_valider_commit.png | 28 | Enregistrement d'un commit | Présente |
+| vercel_importer_projet.png | 29 | Import d'un dépôt dans Vercel | Présente |
+| vercel_variables_env.png | 29 | Variables d'environnement Vercel | Présente |
+| vercel_deploiement_reussi.png | 29 | Sortie d'un déploiement Vercel | Présente |
+| render_nouveau_service.png | 29 | Création d'un service Render | Présente |
+| render_variables_env.png | 29 | Variables d'environnement Render | Présente |
+| render_logs.png | 29 | Journaux Render | Présente |
+| application_catalogue.png | 31 | Catalogue BoutiqueFacile | Présente |
+| application_panier.png | 31 | Panier BoutiqueFacile | Présente |
+| application_admin.png | 31 | Administration BoutiqueFacile | Présente |
+| github_nom_depot.png | 28 | Saisie du nom d'un dépôt | Présente, visuel complémentaire |
 
-Une capture supplémentaire, github_nom_depot.png, est déjà conservée dans le dépôt ; elle peut illustrer la saisie du nom du dépôt.
+## Partie VIII, chapitre 35
 
-## Partie VIII, chapitre 35 (6 emplacements à fournir)
-
-| Fichier (dans images/) | Section | Ce que la capture doit montrer | État |
+| Fichier | Section | Contenu | Source / nature |
 |---|---|---|---|
-| codex_connecter_github.png | 35.1 | Connexion de GitHub dans Codex | À fournir |
-| codex_environnement.png | 35.1 | Environnement créé pour le dépôt de démonstration | À fournir |
-| codex_pull_request.png | 35.1 | Différences proposées et demande de fusion | À fournir |
-| mcp_mode_developpeur.png | 35.2 | Activation du mode développeur dans ChatGPT | À fournir |
-| mcp_vercel_connecteur.png | 35.2 | Ajout du serveur Vercel (nom, adresse, OAuth) | À fournir |
-| mcp_render_connecteur.png | 35.2 | Ajout du serveur Render (adresse, clé masquée) | À fournir |
+| codex_connecter_github.png | 35.1 | Sélection d'un projet dans Codex | Visuel officiel OpenAI |
+| codex_environnement.png | 35.1 | Choix du dépôt, worktree et environnement | Visuel officiel OpenAI |
+| codex_pull_request.png | 35.1 | Relecture des différences et commentaire | Visuel officiel OpenAI ; revue de changements |
+| mcp_mode_developpeur.png | 35.2 | Activation du mode développeur dans ChatGPT | Capture d'un guide de configuration MCP |
+| mcp_vercel_connecteur.png | 35.2 | Formulaire générique de création d'un connecteur MCP dans ChatGPT | Exemple de configuration documenté, non spécifique à Vercel |
+| mcp_render_connecteur.png | 35.2 | Communication entre l'application IA, le serveur MCP Render et l'API Render | Schéma officiel Render |
 
-Les captures du chapitre 35 doivent correspondre aux interfaces réellement disponibles au moment de la prise de vue. Ne montrez jamais de secret, même partiellement.
+Les trois dernières images ne sont pas trois captures propres aux tableaux de bord Vercel et Render : elles illustrent la configuration MCP de ChatGPT et le fonctionnement du protocole. Les adresses exactes des serveurs figurent dans le tableau du chapitre 35. Les interfaces peuvent changer ; consultez les documentations officielles avant une mise en pratique.
