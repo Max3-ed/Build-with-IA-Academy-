@@ -37,14 +37,24 @@ jobs:
           curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/bfa2c8f8594e356d1f5b657c3ec3bd98238d7fc71634dea157a8679907bd6e00/env-vars-dashboard.png" -o render_variables_env.png
           curl -fL --retry 3 -A "Mozilla/5.0" "https://render.com/docs-assets/7473e5151aa94709fc26425483095c391c148df1ac169c8293394557ded7b795/log-explorer.png" -o render_logs.png
 
-          echo "Vérification des fichiers téléchargés :"
-          for f in *.png; do
+          echo "Vérification des neuf captures téléchargées :"
+          expected=(
+            github_creer_depot.png
+            github_nom_depot.png
+            github_ajouter_fichier.png
+            github_valider_commit.png
+            vercel_importer_projet.png
+            vercel_variables_env.png
+            render_nouveau_service.png
+            render_variables_env.png
+            render_logs.png
+          )
+          for f in "${expected[@]}"; do
             test -s "$f"
             mime=$(file --brief --mime-type "$f")
             echo "$f : $mime ($(stat -c%s "$f") octets)"
             test "$mime" = "image/png"
           done
-          test "$(find . -maxdepth 1 \\( -name 'github_*.png' -o -name 'vercel_*.png' -o -name 'render_*.png' \\) | wc -l)" -eq 9
 
       - name: Enregistrer les images dans GitHub
         run: |
